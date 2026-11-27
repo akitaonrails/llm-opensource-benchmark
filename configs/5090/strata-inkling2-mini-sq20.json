@@ -1,0 +1,28 @@
+{
+  "arch": "inkling2_loop",
+  "exe": "/home/akitaonrails/Projects/local-llm/strata-0.1.69/inkling/strata-inkling",
+  "lib_dirs": [
+    "/home/akitaonrails/Projects/local-llm/strata-0.1.69/inkling"
+  ],
+  "args": [
+    "--native",
+    "/mnt/gigachad/hf-cache/hub/models--strata-engine--Inkling-2-Mini-Strata/snapshots/5623ceb47d7a01db827460ce1c23e7818a75661b/Inkling-2-Mini-SQ-20.strata",
+    "--max-context",
+    "131072",
+    "--kv",
+    "fp8",
+    "--draft",
+    "dspark",
+    "--vram-reserve-mib",
+    "4096"
+  ],
+  "env": {},
+  "cwd": "/home/akitaonrails/Projects/local-llm/strata-0.1.69/control",
+  "tokenizer": "/home/akitaonrails/Projects/local-llm/strata-0.1.69/inkling2-tokenizer",
+  "model_name": "inkling-2-mini-sq20",
+  "log": "/home/akitaonrails/Projects/llm-opensource-benchmark/results/strata-inkling2-mini-sq20.engine.log",
+  "port": 18082,
+  "backend": "cuda",
+  "host": "127.0.0.1",
+  "open_browser": false
+}

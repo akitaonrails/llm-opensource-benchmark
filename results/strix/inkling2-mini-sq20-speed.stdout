@@ -1,0 +1,72 @@
+{
+  "status": "completed",
+  "gpu": {
+    "samples": 186,
+    "minimum_free_mib": 41918.0,
+    "maximum_free_mib": 62507.0,
+    "safety_violation": false
+  },
+  "system": {
+    "samples": 186,
+    "minimum_available_mib": 36296.73046875,
+    "maximum_swap_used_mib": 2281.78515625,
+    "swap_growth_mib": 1.96484375,
+    "maximum_nvme_read_mib_s": 8.104859021145897
+  },
+  "records": [
+    {
+      "name": "cold-4k",
+      "started_epoch": 1795787451.4556491,
+      "reserve_response": null,
+      "elapsed_seconds": 15.821330967999529,
+      "ttft_seconds": 5.559270728030242,
+      "prompt_tokens": 4137,
+      "completion_tokens": 256,
+      "prompt_tokens_per_second": 744.1623555300067,
+      "decode_tokens_per_second": 24.848811450824535,
+      "tpot_p50_seconds": 0.03552720899460837,
+      "tpot_p95_seconds": 0.11099664338398725,
+      "tpot_p99_seconds": 0.13083063832949848,
+      "finish_reasons": [
+        "length"
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "cold-32k",
+      "started_epoch": 1795787467.2783701,
+      "reserve_response": null,
+      "elapsed_seconds": 69.60571639798582,
+      "ttft_seconds": 51.12986499199178,
+      "prompt_tokens": 32833,
+      "completion_tokens": 256,
+      "prompt_tokens_per_second": 642.1491628257276,
+      "decode_tokens_per_second": 13.80179967875643,
+      "tpot_p50_seconds": 0.04468479799106717,
+      "tpot_p95_seconds": 0.20183562760939802,
+      "tpot_p99_seconds": 0.25360679821460497,
+      "finish_reasons": [
+        "length"
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "append-32k",
+      "started_epoch": 1795787536.887405,
+      "reserve_response": null,
+      "elapsed_seconds": 17.47258653998142,
+      "ttft_seconds": 0.6932700769975781,
+      "prompt_tokens": 32857,
+      "completion_tokens": 256,
+      "prompt_tokens_per_second": 47394.22786325564,
+      "decode_tokens_per_second": 15.197281758321024,
+      "tpot_p50_seconds": 5.5769516620785e-05,
+      "tpot_p95_seconds": 0.18988803224056028,
+      "tpot_p99_seconds": 0.2338688807009021,
+      "finish_reasons": [
+        "length"
+      ],
+      "status": "completed"
+    }
+  ]
+}

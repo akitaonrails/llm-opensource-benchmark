@@ -1,15 +1,13 @@
 # llm-opensource-benchmark
 
-**Which quantized version of Qwen3.8 Flash-Next should I run locally for coding agents?**
+**Which local open-weight model and quantization should I run for coding agents?**
 
-This repo answers that for two home machines, using [opencode](https://opencode.ai) as the coding agent. The models are served by the Strata inference engine and, on the 5090, also by [Basalt](https://github.com/jesdga95/basalt), a Strata fork tuned for RTX 50-series GPUs:
+This repo benchmarks **Qwen3.8 Flash-Next** (Q2_0, IQ3_XXS, IQ3_S, UD-Q4_K_XL) and **Inkling 2 Mini** (Thinking Machines Lab's 26.4B / 3.4B-active looped MoE transformer, native NVFP4/MXFP8) on two home machines, using [opencode](https://opencode.ai) as the coding agent. The models are served by the Strata inference engine and, on the 5090, also by [Basalt](https://github.com/jesdga95/basalt), a Strata fork tuned for RTX 50-series GPUs:
 
 | Machine | GPU memory | Notes |
 |---|---|---|
 | RTX 5090 desktop | 32 GB VRAM | 4 GB always kept free for the desktop |
 | AMD Strix Halo (headless) | 64 GB VRAM + 31 GB GTT | whole GPU available |
-
-Versions tested: **Q2_0, IQ3_XXS, IQ3_S** and **Unsloth UD-Q4_K_XL**.
 
 ## Where the local stack lives
 
@@ -36,26 +34,28 @@ the harness, configs and results.
 
 ### Strata
 
-| Version | 5090 output | 5090 first token (32k prompt) | Strix output | Hard coding test (5090) |
+| Model / Version | 5090 output | 5090 first token (32k prompt) | Strix output | Hard coding test (5090) |
 |---|---|---|---|---|
-| Q2_0 | 245–270 tok/s | 7 s | 55–65 tok/s | 100 / 100 / 100, avg 7.1 min |
-| IQ3_XXS | 200–240 tok/s | 8 s | 50–57 tok/s | — |
-| IQ3_S | 160–210 tok/s | 7 s | 47–51 tok/s | 100 / 100 / 100, avg 12.0 min |
-| UD-Q4_K_XL | 44–52 tok/s | 19 s | did not fit | did not fit |
+| Qwen3.8 Q2_0 | 245–270 tok/s | 7 s | 55–65 tok/s | 100 / 100 / 100, avg 7.1 min |
+| Qwen3.8 IQ3_XXS | 200–240 tok/s | 8 s | 50–57 tok/s | — |
+| Qwen3.8 IQ3_S | 160–210 tok/s | 7 s | 47–51 tok/s | 100 / 100 / 100, avg 12.0 min |
+| Qwen3.8 UD-Q4_K_XL | 44–52 tok/s | 19 s | did not fit | did not fit |
+| Inkling 2 Mini SQ-20 (`0.1.69`/`0.1.67`) | 110–154 tok/s | 5.1 s | 14–25 tok/s (51 s TTFT) | — |
 
 ### Basalt (5090 only)
 
-| Version | Output | First token (32k prompt) | Hard coding test |
-|---|---|---|---|
-| **Q2_0** | **377–400 tok/s** | **4.9 s** | **100 / 100 / 100, avg 5.5 min** |
-| IQ3_S | 223–231 tok/s | 5.2 s | 100 / 96* / 100, avg 9.1 min |
+| Model / Version | Output | First token (32k prompt) | RAM offload | Hard coding test |
+|---|---|---|---|---|
+| **Inkling 2 Mini (`NVFP4-MX8`, v0.5.7)** | **250–346 tok/s** | **2.1 s** | **0 GB (6.6 GiB VRAM free)** | **100 / 100 / 100, avg 9.8 min** |
+| **Qwen3.8 Q2_0 (v0.2.1)** | **377–400 tok/s** | **4.9 s** | ~30 GB | **100 / 100 / 100, avg 5.5 min** |
+| Qwen3.8 IQ3_S (v0.2.1) | 223–231 tok/s | 5.2 s | ~42 GB | 100 / 96* / 100, avg 9.1 min |
 
 \* All 36 hidden tests passed. The 4 points were lost to a false alarm in the snooping check; see [results](docs/results.md#hard-canary-on-basalt-5090-3-runs-each).
 
-**Recommendation: Q2_0 on Basalt for the 5090.**
-- Basalt is about 1.5× faster than Strata for Q2_0, and about 1.3× faster for IQ3_S, with the same coding results.
-- Q2_0 matched IQ3_S on every coding test and finished sooner.
-- If you'd rather have more accuracy headroom, use IQ3_S on Basalt. It writes output almost as fast as Q2_0 did on Strata, and reads prompts faster. Basalt's own measurements put IQ3_S closer to the full-precision model than Q2_0 (top-token agreement with Q8_0: 87% vs 78%).
+**Recommendation on the 5090: Inkling 2 Mini on Basalt `v0.5.7` (with Qwen3.8 IQ3_S / Q2_0 alongside via Basalt's multi-model router).**
+- **Inkling 2 Mini (`NVFP4-MX8`)** runs at native release precision (~97.8% top-1 vs BF16, vs 78% for Qwen Q2_0 and 87% for IQ3_S), fits **100% in 5090 VRAM** with 6.6 GiB free and **zero system RAM offload**, prefills **1.8× faster** (15.6k vs 8.6k tok/s, **2.1 s TTFT** on 32k prompts), supports up to **1M context**, and scored **100 / 100 / 100** (36/36 hidden tests) on the hard canary.
+- **Basalt beats Strata on the 5090** across every model tested: 2.2–2.5× faster than Strata `0.1.69` for Inkling 2 Mini, 1.5× faster for Qwen Q2_0, and 1.3× faster for IQ3_S.
+- **Qwen3.8 Q2_0 on Basalt** remains the fastest end-to-end on short-to-medium sessions (377–400 tok/s, 5.5 min avg hard canary) because Inkling 2 Mini generates more reasoning tokens (140k–204k vs 61k–121k).
 
 Caveat: the coding tests cover small Python projects with up to about 85k tokens of context. Very long contexts and large codebases weren't tested.
 
@@ -75,7 +75,7 @@ How they work, how they're scored, and how they're isolated: **[docs/methodology
 
 ## Quick start
 
-You need Linux with `bwrap`, `socat` and Python 3.11+, plus Strata or Basalt, opencode 2.1.4 and the model files. Details are in **[docs/setup.md](docs/setup.md)**.
+You need Linux with `bwrap`, `socat` and Python 3.11+, plus Strata or Basalt, opencode (2.1.4 for Qwen3.8 runs, 2.4.2 for Inkling 2 Mini runs) and the model files. Details are in **[docs/setup.md](docs/setup.md)**.
 
 ```sh
 # Copy and adapt a server config (model and pack paths)

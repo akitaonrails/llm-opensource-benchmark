@@ -14,7 +14,7 @@ It records time to first token, prompt tokens per second and output tokens per s
 
 ## Coding canaries
 
-Both coding tests drive [opencode](https://opencode.ai) 2.1.4 in non-interactive mode:
+Both coding tests drive [opencode](https://opencode.ai) (2.1.4 for Qwen3.8, 2.4.2 for Inkling 2 Mini) in non-interactive mode:
 - flags: `opencode run --format json --auto`;
 - one opencode session that continues across turns;
 - the model server reached through its OpenAI-compatible API.

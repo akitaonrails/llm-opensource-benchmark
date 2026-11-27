@@ -1,0 +1,26 @@
+test_chargeback_accepted_and_subtracts (test_chargeback_and_currency.ChargebackTests.test_chargeback_accepted_and_subtracts) ... ok
+test_chargeback_account_mismatch_rejected (test_chargeback_and_currency.ChargebackTests.test_chargeback_account_mismatch_rejected) ... ok
+test_chargeback_currency_mismatch_rejected (test_chargeback_and_currency.ChargebackTests.test_chargeback_currency_mismatch_rejected) ... ok
+test_chargeback_exceeding_charge_rejected (test_chargeback_and_currency.ChargebackTests.test_chargeback_exceeding_charge_rejected) ... ok
+test_chargeback_not_limited_by_remaining_refundable (test_chargeback_and_currency.ChargebackTests.test_chargeback_not_limited_by_remaining_refundable) ... ok
+test_chargeback_unknown_charge_rejected (test_chargeback_and_currency.ChargebackTests.test_chargeback_unknown_charge_rejected) ... ok
+test_chargeback_waits_for_charge_appearing_later_in_file (test_chargeback_and_currency.ChargebackTests.test_chargeback_waits_for_charge_appearing_later_in_file) ... ok
+test_only_one_chargeback_per_charge (test_chargeback_and_currency.ChargebackTests.test_only_one_chargeback_per_charge) ... ok
+test_out_of_window_chargeback_still_counts_against_limit (test_chargeback_and_currency.ChargebackTests.test_out_of_window_chargeback_still_counts_against_limit) ... ok
+test_refund_after_chargeback_in_timestamp_order_is_limited (test_chargeback_and_currency.ChargebackTests.test_refund_after_chargeback_in_timestamp_order_is_limited) ... ok
+test_ties_in_timestamp_broken_by_file_order (test_chargeback_and_currency.ChargebackTests.test_ties_in_timestamp_broken_by_file_order) ... ok
+test_cli_report_currency (test_chargeback_and_currency.CliCurrencyTests.test_cli_report_currency) ... ok
+test_cli_unknown_currency_exits_nonzero_without_stdout (test_chargeback_and_currency.CliCurrencyTests.test_cli_unknown_currency_exits_nonzero_without_stdout) ... ok
+test_balances_and_total_in_report_currency (test_chargeback_and_currency.CurrencyReportTests.test_balances_and_total_in_report_currency) ... ok
+test_default_report_currency_is_usd (test_chargeback_and_currency.CurrencyReportTests.test_default_report_currency_is_usd) ... ok
+test_jpy_report_roundtrip (test_chargeback_and_currency.CurrencyReportTests.test_jpy_report_roundtrip) ... ok
+test_unknown_report_currency_raises (test_chargeback_and_currency.CurrencyReportTests.test_unknown_report_currency_raises) ... ok
+test_charge_and_fee (test_ledger.LedgerTests.test_charge_and_fee) ... ok
+test_cli_keys_are_sorted (test_ledger.LedgerTests.test_cli_keys_are_sorted) ... ok
+test_empty_input (test_ledger.LedgerTests.test_empty_input) ... ok
+test_malformed_line_is_skipped_with_warning (test_ledger.LedgerTests.test_malformed_line_is_skipped_with_warning) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.092s
+
+OK

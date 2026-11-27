@@ -1,0 +1,18 @@
+{
+  "label": "basalt-inkling2-mini",
+  "model": "basalt-inkling-2-mini",
+  "base_url": "http://127.0.0.1:18082/v1",
+  "command": [
+    "/home/akitaonrails/Projects/local-llm/basalt-v0.5.7/basalt-v0.5.7-linux-x64/bin/basalt",
+    "serve",
+    "--config",
+    "configs/5090/basalt-inkling2-mini.json",
+    "--python",
+    "/home/akitaonrails/Projects/local-llm/basalt/venv/bin/python"
+  ],
+  "started_epoch": 1795786958.6874352,
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.12",
+  "reserve_mib": 4096,
+  "status": "starting"
+}

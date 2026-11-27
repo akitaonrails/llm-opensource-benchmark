@@ -1,0 +1,9 @@
+[strata] 2026-11-27 11:16:06 engine started: /home/akitaonrails/Projects/local-llm/strata-0.1.69/inkling/strata-inkling --serve --native /mnt/gigachad/hf-cache/hub/models--strata-engine--Inkling-2-Mini-Strata/snapshots/5623ceb47d7a01db827460ce1c23e7818a75661b/Inkling-2-Mini-SQ-20.strata --max-context 131072 --kv fp8 --draft dspark --vram-reserve-mib 4096
+[InkCUDA] expert codecs (gate_up/down code: count, mean MB): 15/15: 2560, 4.48; 16/16: 512, 8.21;
+[InkCUDA] Loaded /mnt/gigachad/hf-cache/hub/models--strata-engine--Inkling-2-Mini-Strata/snapshots/5623ceb47d7a01db827460ce1c23e7818a75661b/Inkling-2-Mini-SQ-20.strata (SQ-20): trunk=3.67 GB (8.95s), experts=3072 VRAM / 0 host (31.31s, hyb=0, promo=0, pf_buf=0MB), sm120_tc=1, screen=1
+[InkCUDA] prefill chunk 2048 (auto: 8733 MiB free after the experts, 1980 MiB of K/V still to grow, 1 slot(s); --chunk N sets it)
+[InkCUDA] memory: 8733 MiB free after load, runner+KV took 2465 MiB (max_batch=2048), DSpark took 644 MiB, 5624 MiB free now
+[InkCUDA] Elastic global KV grown: 8192 -> 16384 tokens (max_ctx=131072)
+[InkCUDA] Elastic global KV grown: 16384 -> 24576 tokens (max_ctx=131072)
+[InkCUDA] Elastic global KV grown: 24576 -> 32768 tokens (max_ctx=131072)
+[InkCUDA] Elastic global KV grown: 32768 -> 40960 tokens (max_ctx=131072)

@@ -1,0 +1,19 @@
+{
+  "engine": {
+    "vram-reserve-mib": 4608
+  },
+  "models": [
+    {
+      "alias": "basalt-inkling-2-mini",
+      "gpu": "0",
+      "kv": "fp8",
+      "max-context": 131072,
+      "model": "/mnt/gigachad/hf-cache/hub/models--jesdga--Inkling-2-Mini-Basalt/snapshots/c2afac3adb772e14d77b2ea2ac7068ad4460e932/Inkling-2-Mini-NVFP4-MX8.basalt"
+    }
+  ],
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18082
+  },
+  "version": 2
+}

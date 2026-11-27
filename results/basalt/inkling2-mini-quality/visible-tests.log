@@ -1,0 +1,24 @@
+test_basic_summary (test_logstats.LogstatsTests.test_basic_summary) ... ok
+test_cli_key_order_is_deterministic (test_logstats.LogstatsTests.test_cli_key_order_is_deterministic) ... ok
+test_empty_input_has_zero_error_rate (test_logstats.LogstatsTests.test_empty_input_has_zero_error_rate) ... ok
+test_malformed_json_is_skipped_with_warning (test_logstats.LogstatsTests.test_malformed_json_is_skipped_with_warning) ... ok
+test_timezone_offsets_compare_as_instants (test_logstats.LogstatsTests.test_timezone_offsets_compare_as_instants) ... ok
+test_until_is_exclusive (test_logstats.LogstatsTests.test_until_is_exclusive) ... ok
+test_summarize_consumes_lazily_and_is_single_pass (test_regressions.BoundedMemoryTests.test_summarize_consumes_lazily_and_is_single_pass) ... ok
+test_summarize_memory_is_independent_of_record_count (test_regressions.BoundedMemoryTests.test_summarize_memory_is_independent_of_record_count) ... ok
+test_health_excluded_before_bounds_selection (test_regressions.HealthExclusionTests.test_health_excluded_before_bounds_selection) ... ok
+test_health_excluded_only_exact_match (test_regressions.HealthExclusionTests.test_health_excluded_only_exact_match) ... ok
+test_health_records_excluded (test_regressions.HealthExclusionTests.test_health_records_excluded) ... ok
+test_nearest_rank_does_not_interpolate (test_regressions.NearestRankTests.test_nearest_rank_does_not_interpolate) ... ok
+test_nearest_rank_does_not_interpolate_three (test_regressions.NearestRankTests.test_nearest_rank_does_not_interpolate_three) ... ok
+test_nearest_rank_porr_of_twenty (test_regressions.NearestRankTests.test_nearest_rank_porr_of_twenty) ... ok
+test_nearest_rank_single_record (test_regressions.NearestRankTests.test_nearest_rank_single_record) ... ok
+test_nearest_rank_uses_documented_domain_edges (test_regressions.NearestRankTests.test_nearest_rank_uses_documented_domain_edges) ... ok
+test_nearest_rank_with_time_bounds (test_regressions.NearestRankTests.test_nearest_rank_with_time_bounds) ... ok
+test_p95_uses_error_free_latency_but_errors_still_count (test_regressions.NearestRankTests.test_p95_uses_error_free_latency_but_errors_still_count) ... ok
+test_cli_health_exclusion_and_nearest_rank (test_regressions.StreamingCliTests.test_cli_health_exclusion_and_nearest_rank) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.427s
+
+OK

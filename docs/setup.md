@@ -4,9 +4,9 @@
 
 - **OS:** Linux, with [bubblewrap](https://github.com/containers/bubblewrap) (`bwrap`), `socat`, `git`, `curl`, `rsync` and Python 3.11 or newer.
 - **Strata:** installed. These runs used control 0.1.51 on the 5090, and 0.1.45.3 `hip-halo` on the Strix Halo.
-- **Basalt** (optional, 5090 only): see [Basalt on the 5090](#basalt-on-the-5090) below.
-- **opencode:** version 2.1.4. The sandbox binds the native binary, not the Node launcher. Its default path assumes a [mise](https://mise.jdx.dev) install; point `OPENCODE_BINARY` at your own copy if it lives elsewhere.
-- **Model files:** the GGUF files for each version, plus the Strata MTP draft (`--mtp`).
+- **Basalt (`v0.5.7` for Inkling 2 Mini + Qwen3.8):** see [Basalt on the 5090](#basalt-on-the-5090) below.
+- **opencode:** version 2.1.4 (Qwen3.8 runs) or 2.4.2 (Inkling 2 Mini runs). The sandbox binds the native binary, not the Node launcher. Its default path assumes a [mise](https://mise.jdx.dev) install; point `OPENCODE_BINARY` at your own copy if it lives elsewhere.
+- **Model files:** GGUF + Strata MTP draft for Qwen3.8; single-file `.basalt` (`jesdga/Inkling-2-Mini-Basalt`) or `.strata` (`strata-engine/Inkling-2-Mini-Strata`, `SQ-20`) for Inkling 2 Mini.
 
 ## Environment overrides
 
@@ -70,7 +70,12 @@ mv models/Qwen3.8-FN-GSQ-RCO-IQ3_S.basalt{,.v1.bak}   # keep until verified
 mv models/IQ3_S.v2.basalt models/Qwen3.8-FN-GSQ-RCO-IQ3_S.basalt
 ```
 
-The `Q2_0` pack is still v1 — migrate it the same way before serving it on a v0.2.x engine.
+The `Q2_0` pack is still v1 — migrate it the same way before serving it on a v0.2.x+ engine.
+
+### Inkling 2 Mini on Basalt `v0.5.7` and Strata `v0.2.22`
+
+- **Basalt `v0.5.7` (5090):** prebuilt Linux x64 binaries (`basalt-v0.5.7-linux-x64.tar.gz`) support `jesdga/Inkling-2-Mini-Basalt` (`Inkling-2-Mini-NVFP4-MX8.basalt`, 19.6 GB) with `--kv fp8`, built-in DSpark drafting, and `--vision dynamic`. Basalt `v0.5.x` requires **v2 config files** (`"version": 2`, `"models": [...]`) and supports serving multiple models on one port with on-demand swapping. See [`configs/5090/basalt-inkling2-mini.json`](../configs/5090/basalt-inkling2-mini.json).
+- **Strata `v0.2.22` (5090 & Strix Halo):** uses the dedicated `strata-inkling` shape engine (`0.1.69` CUDA 13 on the 5090, `0.1.67` `hip-halo` on Strix Halo) with `strata-engine/Inkling-2-Mini-Strata` (`Inkling-2-Mini-SQ-20.strata`, 19.35 GB). Export the chat template (`strata-inkling --export-tokenizer`) and build Strata's serve tokenizer directory with `tools/inkling_tokenizer.py --hf-json tokenizer.json --template chat_template.jinja --out <dir>`. See [`configs/5090/strata-inkling2-mini-sq20.json`](../configs/5090/strata-inkling2-mini-sq20.json) and [`configs/strix/inkling2-mini-sq20.json`](../configs/strix/inkling2-mini-sq20.json).
 
 The server configs are [`configs/5090/basalt-q2_0.json`](../configs/5090/basalt-q2_0.json) and [`basalt-iq3_s.json`](../configs/5090/basalt-iq3_s.json). Model paths in them are relative to the config file. The key settings:
 - `kv: int8` and `max-context: 131072`, the same as the Strata runs;
@@ -107,32 +112,7 @@ This survives `idle-unload`: after the engine unloads and the next request reloa
 
 ### Running it as a user service
 
-For a server you keep around (rather than a session-bound shell), run it under systemd so it is
-independent of any terminal/agent session, restarts on failure, and comes back after a reboot. Unit at
-`~/.config/systemd/user/basalt.service`:
-
-```ini
-[Service]
-Type=simple
-WorkingDirectory=/mnt/data/Projects/llm-opensource-benchmark/.basalt/src
-Environment=PATH=/opt/cuda/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/mnt/data/Projects/llm-opensource-benchmark/.basalt/src/bin/basalt serve \
-  --config /home/akitaonrails/.config/basalt/qwen-iq3_s.json \
-  --python /mnt/data/Projects/llm-opensource-benchmark/.basalt/venv/bin/python
-Restart=on-failure
-RestartSec=5
-[Install]
-WantedBy=default.target
-```
-
-```sh
-systemctl --user enable --now basalt.service
-loginctl enable-linger "$USER"      # keep it running without an active login / across reboots
-```
-
-CUDA runtime libs resolve via `ldconfig` (`/opt/cuda/lib64`), so no `LD_LIBRARY_PATH` is needed.
-`Restart=on-failure` also covers the brief case where a previous instance has not yet released port
-8080 — the unit simply retries until the port is free.
+Live serving on this machine runs in the hardened `local/basalt:0.5.7` Docker container managed by `~/Projects/local-llm/basalt/compose.yaml` and supervised by `~/.config/systemd/user/basalt.service` (`docker compose up -d`). It serves both `inkling-2-mini` and `qwen3.8-flash-next-iq3_s` on `127.0.0.1:8080` via Basalt's v2 multi-model config (`~/.config/basalt/qwen-iq3_s.json`) with `vision: dynamic` and `idle-unload: 1800`. See `~/Projects/local-llm/README.md` for the container recipe and hardening details.
 
 ## Building packs
 

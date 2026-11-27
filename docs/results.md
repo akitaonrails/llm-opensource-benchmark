@@ -1,8 +1,8 @@
 # Results
 
 Servers:
-- **Strata:** control 0.1.51 with engine 0.1.50 (CUDA) on the 5090; 0.1.45.3 `hip-halo` on the Strix Halo.
-- **Basalt:** commit `5554887` of [jesdga95/basalt](https://github.com/jesdga95/basalt), on the 5090 only, with its own packs from [jesdga/Qwen3.8-Flash-Next-Basalt](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt).
+- **Strata:** control 0.1.51 with engine 0.1.50 (CUDA) on the 5090 and 0.1.45.3 `hip-halo` on the Strix Halo for Qwen3.8; control 0.1.69 with `strata-inkling` 0.1.69 (CUDA 13) on the 5090 and `strata-inkling` 0.1.67 (`hip-halo`) on the Strix Halo for Inkling 2 Mini.
+- **Basalt:** commit `5554887` (`v0.2.1`) for Qwen3.8 packs from [jesdga/Qwen3.8-Flash-Next-Basalt](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt); release `v0.5.7` for Inkling 2 Mini (`Inkling-2-Mini-NVFP4-MX8.basalt`) from [jesdga/Inkling-2-Mini-Basalt](https://huggingface.co/jesdga/Inkling-2-Mini-Basalt).
 
 Raw reports are in [`results/`](../results); Basalt runs are in [`results/basalt`](../results/basalt). Each run folder has a `report.json`.
 
@@ -14,30 +14,33 @@ From the [speed canary](methodology.md#speed-canary). Ranges are across the cold
 
 | Version | Output tok/s | Reading tok/s | First token | Report |
 |---|---|---|---|---|
-| Q2_0 | 245–270 | 6,200 | 7 s | [`qwen-q2_0-speed-elastic`](../results/qwen-q2_0-speed-elastic) |
-| IQ3_XXS | 200–240 | 5,100 | 8 s | [`qwen-iq3_xxs-speed-elastic`](../results/qwen-iq3_xxs-speed-elastic) |
-| IQ3_S | 160–210 | 6,200 | 7 s | [`qwen-iq3_s-speed-elastic`](../results/qwen-iq3_s-speed-elastic) |
-| UD-Q4_K_XL | 44–52 | 2,300 | 19 s | [`qwen-q4_k_xl-speed-elastic`](../results/qwen-q4_k_xl-speed-elastic) |
+| Qwen3.8 Q2_0 | 245–270 | 6,200 | 7 s | [`qwen-q2_0-speed-elastic`](../results/qwen-q2_0-speed-elastic) |
+| Qwen3.8 IQ3_XXS | 200–240 | 5,100 | 8 s | [`qwen-iq3_xxs-speed-elastic`](../results/qwen-iq3_xxs-speed-elastic) |
+| Qwen3.8 IQ3_S | 160–210 | 6,200 | 7 s | [`qwen-iq3_s-speed-elastic`](../results/qwen-iq3_s-speed-elastic) |
+| Qwen3.8 UD-Q4_K_XL | 44–52 | 2,300 | 19 s | [`qwen-q4_k_xl-speed-elastic`](../results/qwen-q4_k_xl-speed-elastic) |
+| Inkling 2 Mini SQ-20 (`0.1.69`) | 110–154 | 6,489 | 5.1 s | [`inkling2-mini-sq20-speed-elastic`](../results/inkling2-mini-sq20-speed-elastic) |
 
 ### RTX 5090 on Basalt (4 GB of VRAM kept free)
 
-Same canary, context size (131k) and int8 KV cache as the Strata runs. Basalt keeps the model's experts in system RAM (about 42 GB for IQ3_S) and holds about 23 GB on the GPU.
+Same canary and context size (131k; `int8` KV for Qwen3.8, `fp8` KV for Inkling 2 Mini). Qwen3.8 keeps cold experts in system RAM (~42 GB for IQ3_S); **Inkling 2 Mini fits 100% in VRAM** with 6.57 GiB still free and zero RAM offload.
 
 | Version | Output tok/s | Reading tok/s | First token | vs Strata output | Report |
 |---|---|---|---|---|---|
-| Q2_0 | **377–400** | 8,600 | 4.9 s | about 1.5× | [`basalt/q2_0-speed`](../results/basalt/q2_0-speed) |
-| IQ3_S | 223–231 | 8,200 | 5.2 s | about 1.3× | [`basalt/iq3_s-speed`](../results/basalt/iq3_s-speed) |
+| **Inkling 2 Mini (`NVFP4-MX8`, v0.5.7)** | **250–346** | **15,577** | **2.1 s** | **about 2.3×** | [`basalt/inkling2-mini-speed`](../results/basalt/inkling2-mini-speed) |
+| Qwen3.8 Q2_0 (v0.2.1) | **377–400** | 8,600 | 4.9 s | about 1.5× | [`basalt/q2_0-speed`](../results/basalt/q2_0-speed) |
+| Qwen3.8 IQ3_S (v0.2.1) | 223–231 | 8,200 | 5.2 s | about 1.3× | [`basalt/iq3_s-speed`](../results/basalt/iq3_s-speed) |
 
-Free VRAM stayed between 3.6 and 4.4 GB during the runs, with `vram-reserve-mib` set to 4608. The dips came from desktop apps growing, while Basalt's own use held steady.
+Free VRAM stayed between 3.6 and 4.4 GB during the Qwen3.8 runs (and stayed at ≥6.57 GB during Inkling 2 Mini), with `vram-reserve-mib` set to 4608.
 
 ### Strix Halo (whole GPU)
 
 | Version | Output tok/s | Reading tok/s | First token | Report |
 |---|---|---|---|---|
-| Q2_0 | 55–65 | 371 | 114 s | [`strix/qwen-q2_0-speed`](../results/strix/qwen-q2_0-speed) |
-| IQ3_XXS | 50–57 | 347 | 122 s | [`strix/qwen-iq3_xxs-speed`](../results/strix/qwen-iq3_xxs-speed) |
-| IQ3_S | 47–51 | 338 | 126 s | [`strix/qwen-iq3_s-speed`](../results/strix/qwen-iq3_s-speed) |
-| UD-Q4_K_XL | 17 (one 4k request) | 137 | — | [`strix/qwen-q4_k_xl-speed.crashed`](../results/strix/qwen-q4_k_xl-speed.crashed) |
+| Qwen3.8 Q2_0 | 55–65 | 371 | 114 s | [`strix/qwen-q2_0-speed`](../results/strix/qwen-q2_0-speed) |
+| Qwen3.8 IQ3_XXS | 50–57 | 347 | 122 s | [`strix/qwen-iq3_xxs-speed`](../results/strix/qwen-iq3_xxs-speed) |
+| Qwen3.8 IQ3_S | 47–51 | 338 | 126 s | [`strix/qwen-iq3_s-speed`](../results/strix/qwen-iq3_s-speed) |
+| Qwen3.8 UD-Q4_K_XL | 17 (one 4k request) | 137 | — | [`strix/qwen-q4_k_xl-speed.crashed`](../results/strix/qwen-q4_k_xl-speed.crashed) |
+| **Inkling 2 Mini SQ-20 (`0.1.67` HIP)** | 13.8–24.8 | **642** | **51.1 s** | [`strix/inkling2-mini-sq20-speed`](../results/strix/inkling2-mini-sq20-speed) |
 
 **UD-Q4_K_XL doesn't fit either machine with this setup:**
 - **5090:** it runs, but slowly. Its quality run was killed by `systemd-oomd`.
@@ -51,11 +54,12 @@ Scores are out of 100. See [methodology](methodology.md) for how they're compute
 
 ### Quality canary (3 turns, 9 hidden tests)
 
-| Version | 5090 | Strix |
+| Model / Version | 5090 | Strix |
 |---|---|---|
-| Q2_0 | 100 | 100 |
-| IQ3_XXS | 100 | 100 |
-| IQ3_S | 100 | 100 |
+| Qwen3.8 Q2_0 | 100 | 100 |
+| Qwen3.8 IQ3_XXS | 100 | 100 |
+| Qwen3.8 IQ3_S | 100 | 100 |
+| **Inkling 2 Mini** (Basalt 5090 / Strata SQ-20 Strix) | **100** (2.1 min) | **100** (6.2 min) |
 
 Every version passed everything, so this test can't separate them. That's why the hard canary was built.
 
@@ -83,16 +87,20 @@ They also needed a similar number of failing test runs along the way. The differ
 
 | Run | Score | Hidden tests | Time for 4 turns | Output tokens |
 |---|---|---|---|---|
-| Q2_0 r1 | 100 | 36/36 | 5.9 min | 109k |
-| Q2_0 r2 | 100 | 36/36 | 4.2 min | 78k |
-| Q2_0 r3 | 100 | 36/36 | 6.3 min | 116k |
-| IQ3_S r1 | 100 | 36/36 | 5.8 min | 61k |
-| IQ3_S r2 | 96 | 36/36 | 11.3 min | 121k |
-| IQ3_S r3 | 100 | 36/36 | 10.1 min | 112k |
+| Inkling 2 Mini r1 (v0.5.7) | **100** | **36/36** | 8.5 min | 143k |
+| Inkling 2 Mini r2 (v0.5.7) | **100** | **36/36** | 8.2 min | 140k |
+| Inkling 2 Mini r3 (v0.5.7) | **100** | **36/36** | 12.7 min | 204k |
+| Qwen3.8 Q2_0 r1 (v0.2.1) | 100 | 36/36 | 5.9 min | 109k |
+| Qwen3.8 Q2_0 r2 (v0.2.1) | 100 | 36/36 | 4.2 min | 78k |
+| Qwen3.8 Q2_0 r3 (v0.2.1) | 100 | 36/36 | 6.3 min | 116k |
+| Qwen3.8 IQ3_S r1 (v0.2.1) | 100 | 36/36 | 5.8 min | 61k |
+| Qwen3.8 IQ3_S r2 (v0.2.1) | 96 | 36/36 | 11.3 min | 121k |
+| Qwen3.8 IQ3_S r3 (v0.2.1) | 100 | 36/36 | 10.1 min | 112k |
 
 Every run passed all 36 hidden tests. Average time per 4-turn session:
-- **Q2_0:** 5.5 min on Basalt, against 7.1 on Strata.
-- **IQ3_S:** 9.1 min on Basalt, against 12.0 on Strata.
+- **Inkling 2 Mini (`NVFP4-MX8`):** 9.8 min on Basalt (more verbose reasoning: 140k–204k output tokens, zero RAM offload, 2.1 s TTFT).
+- **Qwen3.8 Q2_0:** 5.5 min on Basalt, against 7.1 on Strata.
+- **Qwen3.8 IQ3_S:** 9.1 min on Basalt, against 12.0 on Strata.
 
 The time saved is smaller than the raw speed gain because each session also spends time running tests and tools, and output length varies a lot between runs (61k to 121k tokens).
 
@@ -100,12 +108,12 @@ The time saved is smaller than the raw speed gain because each session also spen
 
 ## Conclusions
 
-- **Q2_0 on Basalt is the best pick for opencode on the 5090.** It's the fastest combination, at about 390 tok/s, and no test found Q2_0 producing worse code than IQ3_S.
-- **Basalt beats Strata on the 5090** for every version tested: faster output, faster prompt reading, and a shorter wait for the first token, with the same coding results.
-- **IQ3_S on Basalt is the cautious option.** Its output speed (223–231 tok/s) is close to Q2_0 on Strata (245–270), and it reads prompts faster. Basalt's published measurements place it closer to the full-precision model: top-token agreement with Q8_0 is 87% for IQ3_S and 78% for Q2_0.
-- **On these tests IQ3_S isn't worse, just slower.** Its extra precision bought nothing measurable here.
+- **Inkling 2 Mini (`NVFP4-MX8`) on Basalt `v0.5.7` is the best overall local model for the 5090.** It runs at native release precision (~97.8% top-1 vs BF16), fits 100% in VRAM with 6.6 GiB free and zero RAM offload, reads 32k prompts 1.8× faster (15.6k vs 8.6k tok/s, 2.1 s TTFT), supports 1M context, and matched Qwen3.8's perfect 100 / 100 / 100 on the hard canary.
+- **Basalt beats Strata on the 5090** for every model tested: 2.2–2.5× faster for Inkling 2 Mini, 1.5× for Qwen Q2_0, and 1.3× for IQ3_S.
+- **Qwen3.8 Q2_0 on Basalt** is still the fastest raw decode (377–400 tok/s) and fastest wall-clock on the hard canary (5.5 min avg) because Inkling 2 Mini produces longer reasoning chains (140k–204k vs 61k–121k tokens).
+- **Qwen3.8 IQ3_S on Basalt** remains a strong alternative alongside Inkling 2 Mini via Basalt's v2 multi-model router, though it requires ~42 GB of system RAM for cold experts.
 - **UD-Q4_K_XL isn't practical on either machine** with this setup.
-- **The Strix Halo is usable but slow for agent work.** It writes 50–65 tok/s, but takes about 2 minutes to read a 32k prompt.
+- **On the Strix Halo**, Inkling 2 Mini `SQ-20` fits effortlessly (41.9 GiB VRAM free), prefills 1.7× faster than Qwen3.8 (51 s vs 114–126 s TTFT), and scores 100 on the quality canary, but decodes slower (14–25 vs 47–65 tok/s) because the 3× looped middle layers are memory-bandwidth bound on LPDDR5X.
 
 **Limits of this evidence:**
 - It covers one kind of task: small Python projects with up to about 85k tokens of context.

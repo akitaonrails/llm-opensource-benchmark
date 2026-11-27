@@ -1,0 +1,16 @@
+test_basic_summary (test_logstats.LogstatsTests.test_basic_summary) ... ok
+test_cli_key_order_is_deterministic (test_logstats.LogstatsTests.test_cli_key_order_is_deterministic) ... ok
+test_empty_input_has_zero_error_rate (test_logstats.LogstatsTests.test_empty_input_has_zero_error_rate) ... ok
+test_malformed_json_is_skipped_with_warning (test_logstats.LogstatsTests.test_malformed_json_is_skipped_with_warning) ... ok
+test_timezone_offsets_compare_as_instants (test_logstats.LogstatsTests.test_timezone_offsets_compare_as_instants) ... ok
+test_until_is_exclusive (test_logstats.LogstatsTests.test_until_is_exclusive) ... ok
+test_empty_stream_zero_error_rate_and_null_p95 (test_regression.RegressionTests.test_empty_stream_zero_error_rate_and_null_p95) ... ok
+test_health_path_excluded (test_regression.RegressionTests.test_health_path_excluded) ... ok
+test_p95_nearest_rank (test_regression.RegressionTests.test_p95_nearest_rank) ... ok
+test_p95_nearest_rank_single (test_regression.RegressionTests.test_p95_nearest_rank_single) ... ok
+test_summarize_streams_without_materializing (test_regression.RegressionTests.test_summarize_streams_without_materializing) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.030s
+
+OK

@@ -1,0 +1,24 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] basalt-inkling-2-mini  reserve=4608MiB kv=fp8 ctx=131072 spec=8 temp=1.0
+[server] engine log: /home/akitaonrails/.cache/basalt/7d8d9b7ffc130ba5/engine.log
+[server] totals   persistent, /mnt/data/Projects/llm-opensource-benchmark/configs/5090/basalt-inkling2-mini.totals.json
+[server] ready    http://127.0.0.1:18082/v1  openai+anthropic  stats http://127.0.0.1:18082/
+[server] planning weight allocation
+[server] placed   ram 1.0GiB 2.4s
+[server] loading model weights [=================>      ]  12.7/17.0 GiB  1047 MB/s
+[server] placed   cuda0 16.0GiB 23.5s
+[server] loaded   17.0GiB 24.1s  cuda0=16.0GiB ram=1.0GiB
+[server] weights  loaded, ctx=131072 images=off
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] live | s1 tg=1/256 | total 0t/s
+[server] thinking budget reached (128 tokens), wrapping up
+[server] s1 done  pp=4137/0c 1.5s 2768t/s  tg=256 172.9t/s acc=59% dl=2.4  ttft=2.2s  end=length  hit=100.0%  pcie=0.0%
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] live | s1 tg=1/256 | total 0t/s
+[server] thinking budget reached (128 tokens), wrapping up
+[server] s1 done  pp=32833/0c 2.1s 15746t/s  tg=256 280.0t/s acc=53% dl=2.2  ttft=2.1s  end=length  hit=100.0%  pcie=0.0%
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] thinking budget reached (128 tokens), wrapping up
+[server] s1 done  pp=32857/32832c 0.1s  tg=256 302.6t/s acc=58% dl=2.2  ttft=0.1s  end=length  hit=100.0%  pcie=0.0%
+[server] stopping (Ctrl+C again to force)
+[server] stopped

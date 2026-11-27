@@ -1,0 +1,29 @@
+loading the model (the first start takes a minute or two) ...
+[strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] starting the engine: reading the model's weights ...
+[strata] still starting (20 s) - please wait ...
+[strata] still starting (40 s) - please wait ...
+[strata] pictures: scaled down to at most 0.80 MP before the engine reads them (inkling_image_max_mp in the run config, in megapixels, sets another size, 0 turns it off)
+[strata] thinking level: low (the Inkling default, no reasoning_effort in the config; a request, or the Chat settings shared with other apps, can set its own)
+[strata] Monitor: watching GPU 0 (main) (as nvidia-smi numbers them)
+ready: http://127.0.0.1:18082/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 131072 tokens)
+       open http://127.0.0.1:18082/ in a browser to chat; close this window to stop the model
+[strata] thinking: 71 of budget 128 (max 256) tokens, 163.5 tok/s, 1 s
+[strata] thinking budget reached (128 tokens): wrapping up the thinking
+[strata] answering: 225 of max 256 tokens, 156.0 tok/s, 2 s
+[strata] done: 256 tokens in 2 s (145.2 tok/s) (length, cancel=False)
+[strata] reading the prompt: 10,240 of 32,833 tokens, 1 s so far
+[strata] reading the prompt: 18,432 of 32,833 tokens, 2 s so far
+[strata] reading the prompt: 24,576 of 32,833 tokens, 3 s so far
+[strata] reading the prompt: 30,720 of 32,833 tokens, 5 s so far
+[strata] thinking: 60 of budget 128 (max 256) tokens, 118.4 tok/s, 6 s
+[strata] thinking budget reached (128 tokens): wrapping up the thinking
+[strata] answering: 167 of max 256 tokens, 109.4 tok/s, 7 s
+[strata] done: 256 tokens in 7 s (106.8 tok/s) (length, cancel=False)
+[strata] thinking: 117 of budget 128 (max 256) tokens, 128.7 tok/s, 1 s
+[strata] thinking budget reached (128 tokens): wrapping up the thinking
+[strata] answering: 228 of max 256 tokens, 118.5 tok/s, 2 s
+[strata] done: 256 tokens in 2 s (116.3 tok/s) (length, cancel=False)
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

@@ -1,0 +1,3 @@
+[strata] 2026-11-27 13:49:29 engine started: /var/strata-models/osb/strata-0.1.69/inkling/strata-inkling --serve --native /var/mnt/gigachad/hf-cache/hub/models--strata-engine--Inkling-2-Mini-Strata/snapshots/5623ceb47d7a01db827460ce1c23e7818a75661b/Inkling-2-Mini-SQ-20.strata --max-context 131072 --kv fp8 --draft dspark
+[ink-hip] SWA KV ring 1536 positions (window 1024, forward_batch span cap 512)
+[ink-hip] expert arena budget 116.09 GiB -> 87.24 GiB: only 89.59 GiB of the card is free now (other programs hold the rest)
