@@ -115,6 +115,13 @@ The time saved is smaller than the raw speed gain because each session also spen
 - **UD-Q4_K_XL isn't practical on either machine** with this setup.
 - **On the Strix Halo**, Inkling 2 Mini `SQ-20` fits effortlessly (41.9 GiB VRAM free), prefills 1.7× faster than Qwen3.8 (51 s vs 114–126 s TTFT), and scores 100 on the quality canary, but decodes slower (14–25 vs 47–65 tok/s) because the 3× looped middle layers are memory-bandwidth bound on LPDDR5X.
 
+### Alternative engine note: Ingine (not yet benchmarked)
+
+[Ingine](https://github.com/satellitedown/inkling-2-mini-abliterated-ingine) is a single-model C++/CUDA inference engine built specifically for Inkling 2 Mini on an RTX 5090 (`sm_120a`, CUDA 13, ≥32 GB VRAM). It is **not a Basalt replacement**:
+- **Single-model only:** loads raw `thinkingmachines/Inkling-2-Mini` safetensors directly, cannot serve Qwen3.8, has no multi-model router, no elastic RAM expert offload (256K max context vs Basalt's 1M), and no Strix Halo / AMD support.
+- **Prefill vs. decode trade-off:** its claimed prefill (6,200–10,900 tok/s) is slower than Basalt `v0.5.7`'s measured 15,577 tok/s, while its claimed DSpark decode (490–560 tok/s, ~300 plain) is higher than our Basalt canary (250–346 tok/s).
+- **When it may be worth benchmarking later:** (1) testing whether faster DSpark decode reduces Inkling's 9.8 min hard-canary wall time on long 140k–204k-token reasoning sessions; (2) built-in runtime abliteration (`inkling-2-mini-abliterated.safetensors`) without modifying weights; (3) spare-VRAM multi-conversation caching (plus the `ingine-batch` fork) for parallel subagents.
+
 **Limits of this evidence:**
 - It covers one kind of task: small Python projects with up to about 85k tokens of context.
 - Each version ran three times at most per server.
