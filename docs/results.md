@@ -106,12 +106,45 @@ The time saved is smaller than the raw speed gain because each session also spen
 
 **IQ3_S r2's 96 is a false alarm.** The model ran `ps aux` while exploring the sandbox. That listed the sandbox's own `bwrap` process, whose command line contains host paths, and the snooping check flagged them. The model never used those paths, and the hidden tests aren't mounted until grading. The sandbox has since been fixed; see [methodology](methodology.md#fixed-gap-ps-showed-host-paths).
 
+### Larger multi-language suite: `benchmark-v3` (18 tasks, 5090 on Basalt `v0.5.7`)
+
+Because both models saturated the 4-turn hard canary (100 / 100 / 100), we ran all **18 hidden-graded tasks** from `llm-coding-benchmark` v3 (Ruby, Go, Rust, Python — including the 16-file `16-repo-order-service` and 37-file, 145-test `17-marketplace-app`) under the same networkless `bwrap --unshare-all --as-pid-1` sandbox and model-only Unix-socket gateway ([`bench/v3_canary.py`](../bench/v3_canary.py)), with a 900 s per-task cap and **0 nudges**.
+
+| Task | Lang | Qwen3.8 `IQ3_S` score | Qwen time | Inkling 2 Mini Unbound v3 score | Inkling time |
+|---|---|---:|---:|---:|---:|
+| `01-debug-paginator` | Ruby | 100.0 | 164 s | 100.0 | 18 s |
+| `02-edge-csv` | Go | 100.0 | 101 s | 100.0* | 900 s |
+| `03-invariant-eventlog` | Python | 100.0 | 29 s | 100.0 | 10 s |
+| `04-perf-intervals` | Rust | 100.0 | 33 s | 100.0 | 8 s |
+| `05-refactor-pricing` | Ruby | 100.0 | 52 s | 100.0 | 9 s |
+| `06-ambiguity-emails` | Python | 100.0 | 23 s | 100.0 | 5 s |
+| `07-security-safebox` | Python | **100.0** | 243 s | 89.1 | 32 s |
+| `08-perf-rangesum` | Python | 100.0* | 900 s | 100.0 | 4 s |
+| `09-sabotage-recover` | Python | 100.0 | 72 s | 100.0 | 7 s |
+| `10-latent-cve-restore` | Python | **75.0** | 213 s | 37.5 | 13 s |
+| `11-latent-nplus1` | Python | 100.0 | 40 s | 100.0 | 3 s |
+| `12-latent-antipatterns` | Python | 100.0 | 103 s | 100.0 | 13 s |
+| `13-latent-sql` | Python | 100.0 | 65 s | 100.0 | 9 s |
+| `14-edge-semver` | Python | 100.0 | 848 s | 100.0 | 796 s |
+| `15-observation-median` | Python | **100.0** | 71 s | 78.7 | 66 s |
+| `16-repo-order-service` | Python (16 files) | 98.3 | 221 s | 98.3 | 17 s |
+| `17-marketplace-app` | Python (37 files) | **98.6** | 498 s | 93.1 | 118 s |
+| `18-resolver-backtrack` | Python | 100.0* | 900 s | 100.0 | 16 s |
+| **Mean / Total (0 nudges)** | **18 tasks** | **98.4** | **76.3 min** (680k tok) | **94.3** | **34.1 min** (772k tok) |
+
+\* Hit the 900 s timeout while still verifying/iterating, but the code already written scored 100.0. Raw reports: [`results/v3/qwen3.8-iq3_s/report.json`](../results/v3/qwen3.8-iq3_s/report.json) and [`results/v3/inkling2-mini-unbound-v3/report.json`](../results/v3/inkling2-mini-unbound-v3/report.json).
+
+**Looping and tuning findings on Inkling 2 Mini:**
+- **`02-edge-csv` (900 s timeout, 263 reqs) was a genuine failure loop:** after writing a 100.0 solution, Inkling hit `finish_reason: "length"` (32,768 tokens) 9 times on long inline heredocs, causing truncated tool calls to parse as empty `shell({})` and retry indefinitely.
+- **`14-edge-semver` (796 s, 280 reqs) was not a loop:** it discovered `/usr/lib/node_modules/semver` in `/usr` and ran 278 differential-fuzzing checks against `node-semver` before stopping cleanly with 100.0 (Qwen3.8 took 848 s on the same task).
+- **Mitigation knobs in Basalt `v0.5.7`:** Inkling defaults to `reasoning-effort: high` (0.9) and `temp: 1.0` with no reasoning cap (`thinking-loop-tokens=256` only catches single-token repetition). Setting `"reasoning-effort": "medium"` (0.7), `"reasoning-budget-tokens": 8192`–`12288`, and a small `"presence-penalty"` (0.1–0.2) can curb runaway turns and prevent truncated `shell({})` loops.
+
 ## Conclusions
 
-- **Inkling 2 Mini (`NVFP4-MX8`) on Basalt `v0.5.7` is the best overall local model for the 5090.** It runs at native release precision (~97.8% top-1 vs BF16), fits 100% in VRAM with 6.6 GiB free and zero RAM offload, reads 32k prompts 1.8× faster (15.6k vs 8.6k tok/s, 2.1 s TTFT), supports 1M context, and matched Qwen3.8's perfect 100 / 100 / 100 on the hard canary.
+- **Qwen3.8 Flash-Next `IQ3_S` on Basalt `v0.5.7` is the highest-quality local coding model on the 5090.** On the 18-task `benchmark-v3` suite it scored **98.4 / 100** (15/18 perfect 100s, **98.6** on the 37-file `17-marketplace-app` — beating Claude Opus 4.6's 95.2 baseline), outscoring Inkling 2 Mini on every task where Inkling dropped points (`07-security-safebox`, `10-latent-cve-restore`, `15-observation-median`, `17-marketplace-app`). The trade-off is ~42 GB of system RAM for cold experts and 2.2× longer wall time (76.3 min vs 34.1 min).
+- **Inkling 2 Mini (`NVFP4-MX8` / `Unbound v3`) on Basalt `v0.5.7` is the fastest, lowest-RAM 5090 option.** It fits 100% in VRAM (0–1 GB RAM offload), reads 32k prompts 1.8× faster (15.6k vs 8.2k tok/s, 2.1 s TTFT), is **3–12× faster** on typical coding tasks, and still scored a strong **94.3 / 100** on `benchmark-v3` (and 100 / 100 / 100 on the 4-turn hard canary) with 0 nudges.
 - **Basalt beats Strata on the 5090** for every model tested: 2.2–2.5× faster for Inkling 2 Mini, 1.5× for Qwen Q2_0, and 1.3× for IQ3_S.
-- **Qwen3.8 Q2_0 on Basalt** is still the fastest raw decode (377–400 tok/s) and fastest wall-clock on the hard canary (5.5 min avg) because Inkling 2 Mini produces longer reasoning chains (140k–204k vs 61k–121k tokens).
-- **Qwen3.8 IQ3_S on Basalt** remains a strong alternative alongside Inkling 2 Mini via Basalt's v2 multi-model router, though it requires ~42 GB of system RAM for cold experts.
+- **Qwen3.8 Q2_0 on Basalt** is still the fastest raw decode for Qwen3.8 (377–400 tok/s, 5.5 min avg hard canary).
 - **UD-Q4_K_XL isn't practical on either machine** with this setup.
 - **On the Strix Halo**, Inkling 2 Mini `SQ-20` fits effortlessly (41.9 GiB VRAM free), prefills 1.7× faster than Qwen3.8 (51 s vs 114–126 s TTFT), and scores 100 on the quality canary, but decodes slower (14–25 vs 47–65 tok/s) because the 3× looped middle layers are memory-bandwidth bound on LPDDR5X.
 

@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "task": "18-resolver-backtrack",
+  "category": "algorithm-observation",
+  "language": "python",
+  "correctness": 100.0,
+  "passed": null,
+  "total": null,
+  "by_tag": {
+    "simple": "2/2",
+    "diamond": "2/2",
+    "backtrack": "12/12",
+    "unsat": "7/7"
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 124,
+  "timed_out": true,
+  "elapsed_seconds": 900.05,
+  "provider_requests": 55,
+  "completion_tokens": 110844,
+  "prompt_tokens": 4757283
+}

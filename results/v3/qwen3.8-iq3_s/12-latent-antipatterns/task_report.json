@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "task": "12-latent-antipatterns",
+  "category": "quality-latent",
+  "language": "python",
+  "correctness": 100.0,
+  "passed": null,
+  "total": null,
+  "by_tag": {
+    "func": "6/6",
+    "validate": "3/3",
+    "dedup": "2/2",
+    "no_mutation": "3/3",
+    "no_leak": "5/5"
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 103.09,
+  "provider_requests": 15,
+  "completion_tokens": 20235,
+  "prompt_tokens": 352994
+}

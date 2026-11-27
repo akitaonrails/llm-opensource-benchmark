@@ -9,5 +9,7 @@ results/**/grading-home/
 results/**/oracle/
 results/**/turn-*.prompt.md
 results/**/turn-*.stdout.jsonl
+results/v3/**/prompt.md
+results/v3/**/stdout.jsonl
 # Compatibility shim: basalt bakes its build-time source tree into the binary.
 .basalt

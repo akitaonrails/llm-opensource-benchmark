@@ -52,10 +52,10 @@ the harness, configs and results.
 
 \* All 36 hidden tests passed. The 4 points were lost to a false alarm in the snooping check; see [results](docs/results.md#hard-canary-on-basalt-5090-3-runs-each).
 
-**Recommendation on the 5090: Inkling 2 Mini on Basalt `v0.5.7` (with Qwen3.8 IQ3_S / Q2_0 alongside via Basalt's multi-model router).**
-- **Inkling 2 Mini (`NVFP4-MX8`)** runs at native release precision (~97.8% top-1 vs BF16, vs 78% for Qwen Q2_0 and 87% for IQ3_S), fits **100% in 5090 VRAM** with 6.6 GiB free and **zero system RAM offload**, prefills **1.8× faster** (15.6k vs 8.6k tok/s, **2.1 s TTFT** on 32k prompts), supports up to **1M context**, and scored **100 / 100 / 100** (36/36 hidden tests) on the hard canary.
+**Recommendation on the 5090: Qwen3.8 Flash-Next `IQ3_S` on Basalt `v0.5.7` for maximum coding quality (98.4 on `benchmark-v3`), or Inkling 2 Mini for speed and low RAM (94.3 on `benchmark-v3`, 2.2× faster).**
+- **On the larger 18-task `benchmark-v3` suite (Ruby, Go, Rust, Python, up to 37-file apps):** **Qwen3.8 `IQ3_S` scored 98.4 / 100** (15/18 perfect 100s, **98.6** on the 37-file `17-marketplace-app` — ahead of Claude Opus 4.6's 95.2 baseline), beating **Inkling 2 Mini Unbound v3 at 94.3 / 100** (13/18 perfect 100s, 93.1 on `17-marketplace-app`). Neither model needed any nudging.
+- **Speed & memory trade-off:** Inkling 2 Mini is **2.2× faster overall** (34.1 min vs 76.3 min across all 18 tasks, and **3–12× faster** on non-looping tasks), fits 100% in VRAM with **0–1 GB RAM offload** (vs ~42 GB RAM for Qwen3.8 `IQ3_S`), and prefills **1.8× faster** (15.6k vs 8.2k tok/s). Qwen3.8 wins decisively on harder security, algorithmic, and large-app edge cases.
 - **Basalt beats Strata on the 5090** across every model tested: 2.2–2.5× faster than Strata `0.1.69` for Inkling 2 Mini, 1.5× faster for Qwen Q2_0, and 1.3× faster for IQ3_S.
-- **Qwen3.8 Q2_0 on Basalt** remains the fastest end-to-end on short-to-medium sessions (377–400 tok/s, 5.5 min avg hard canary) because Inkling 2 Mini generates more reasoning tokens (140k–204k vs 61k–121k).
 
 Caveat: the coding tests cover small Python projects with up to about 85k tokens of context. Very long contexts and large codebases weren't tested.
 

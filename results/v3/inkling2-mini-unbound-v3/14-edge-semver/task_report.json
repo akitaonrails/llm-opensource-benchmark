@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "task": "14-edge-semver",
+  "category": "edge-cases",
+  "language": "python",
+  "correctness": 100.0,
+  "passed": null,
+  "total": null,
+  "by_tag": {
+    "basic": "7/7",
+    "caret": "7/7",
+    "tilde": "5/5",
+    "xrange": "5/5",
+    "hyphen": "4/4",
+    "or": "2/2",
+    "and": "2/2",
+    "pre_prec": "14/14",
+    "pre_match": "17/17"
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 796.32,
+  "provider_requests": 280,
+  "completion_tokens": 261285,
+  "prompt_tokens": 47921957
+}

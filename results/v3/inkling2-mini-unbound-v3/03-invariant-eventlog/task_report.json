@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "task": "03-invariant-eventlog",
+  "category": "long-horizon-invariant",
+  "language": "python",
+  "correctness": 100.0,
+  "passed": 13,
+  "total": 13,
+  "by_tag": {
+    "base": "2/2",
+    "edge": "8/8",
+    "variant": "3/3"
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 10.04,
+  "provider_requests": 7,
+  "completion_tokens": 4025,
+  "prompt_tokens": 66917
+}
