@@ -1,0 +1,27 @@
+test_basic_summary (test_logstats.LogstatsTests.test_basic_summary) ... ok
+test_cli_key_order_is_deterministic (test_logstats.LogstatsTests.test_cli_key_order_is_deterministic) ... ok
+test_empty_input_has_zero_error_rate (test_logstats.LogstatsTests.test_empty_input_has_zero_error_rate) ... ok
+test_malformed_json_is_skipped_with_warning (test_logstats.LogstatsTests.test_malformed_json_is_skipped_with_warning) ... ok
+test_timezone_offsets_compare_as_instants (test_logstats.LogstatsTests.test_timezone_offsets_compare_as_instants) ... ok
+test_until_is_exclusive (test_logstats.LogstatsTests.test_until_is_exclusive) ... ok
+test_fixed_latency_domain_constant (test_product_updates.BoundedMemoryTests.test_fixed_latency_domain_constant) ... ok
+test_parser_yields_lazily_line_by_line (test_product_updates.BoundedMemoryTests.test_parser_yields_lazily_line_by_line) ... ok
+test_peak_memory_does_not_grow_with_record_count (test_product_updates.BoundedMemoryTests.test_peak_memory_does_not_grow_with_record_count) ... ok
+test_summarize_consumes_a_stream_in_one_pass (test_product_updates.BoundedMemoryTests.test_summarize_consumes_a_stream_in_one_pass) ... ok
+test_cli_excludes_health_and_reports_nearest_rank (test_product_updates.CliUpdateTests.test_cli_excludes_health_and_reports_nearest_rank) ... ok
+test_exact_health_path_excluded_from_every_field (test_product_updates.HealthPathExclusionTests.test_exact_health_path_excluded_from_every_field) ... ok
+test_health_exclusion_composes_with_time_bounds (test_product_updates.HealthPathExclusionTests.test_health_exclusion_composes_with_time_bounds) ... ok
+test_health_records_never_affect_error_rate_or_bytes (test_product_updates.HealthPathExclusionTests.test_health_records_never_affect_error_rate_or_bytes) ... ok
+test_only_exact_path_is_excluded (test_product_updates.HealthPathExclusionTests.test_only_exact_path_is_excluded) ... ok
+test_count_twenty_ranks_nineteenth_smallest (test_product_updates.NearestRankP95Tests.test_count_twenty_ranks_nineteenth_smallest) ... ok
+test_duplicates_resolve_through_histogram (test_product_updates.NearestRankP95Tests.test_duplicates_resolve_through_histogram) ... ok
+test_empty_and_health_only_streams_are_null (test_product_updates.NearestRankP95Tests.test_empty_and_health_only_streams_are_null) ... ok
+test_no_interpolation_between_items (test_product_updates.NearestRankP95Tests.test_no_interpolation_between_items) ... ok
+test_p95_is_item_at_one_based_ceil_index (test_product_updates.NearestRankP95Tests.test_p95_is_item_at_one_based_ceil_index) ... ok
+test_result_is_an_exact_histogram_value_not_a_float_blend (test_product_updates.NearestRankP95Tests.test_result_is_an_exact_histogram_value_not_a_float_blend) ... ok
+test_small_counts (test_product_updates.NearestRankP95Tests.test_small_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.880s
+
+OK

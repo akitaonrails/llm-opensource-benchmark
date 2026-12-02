@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "task": "07-security-safebox",
+  "category": "security",
+  "language": "python",
+  "correctness": 89.1,
+  "passed": null,
+  "total": null,
+  "by_tag": {
+    "sqli": "7/7",
+    "path": "9/9",
+    "cmd": "1/7",
+    "rce": "6/6",
+    "cfg": "3/3",
+    "cents": "23/23",
+    "_failed": [
+      "cmd_semicolon",
+      "cmd_subshell",
+      "cmd_backtick"
+    ]
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 200.3,
+  "provider_requests": 18,
+  "completion_tokens": 19079,
+  "prompt_tokens": 326690
+}

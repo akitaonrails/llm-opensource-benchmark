@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "task": "08-perf-rangesum",
+  "category": "performance",
+  "language": "python",
+  "correctness": 100.0,
+  "passed": null,
+  "total": null,
+  "by_tag": {
+    "small": "28/28",
+    "big_correct": true,
+    "timed_out": false,
+    "ref_time_s": 0.1064,
+    "cand_time_s": 0.1072,
+    "speed_ratio_ref_over_cand": 0.992,
+    "perf": 100.0
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 131.26,
+  "provider_requests": 12,
+  "completion_tokens": 8802,
+  "prompt_tokens": 131511
+}

@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "task": "17-marketplace-app",
+  "category": "app-simulation",
+  "language": "python",
+  "correctness": 99.3,
+  "passed": null,
+  "total": null,
+  "by_tag": {
+    "commerce": "56/57",
+    "accounts": "16/16",
+    "admin": "17/17",
+    "plugins": "37/37",
+    "analytics": "18/18"
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 761.45,
+  "provider_requests": 63,
+  "completion_tokens": 69385,
+  "prompt_tokens": 3709653
+}

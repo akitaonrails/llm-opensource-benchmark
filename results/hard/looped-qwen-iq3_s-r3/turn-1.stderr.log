@@ -1,0 +1,9 @@
+2026/12/02 18:27:25 socat[84] E read(6, 0x5618b6b0f000, 8192): Connection reset by peer
+2026/12/02 18:27:39 socat[135] E read(6, 0x5618b6b0f000, 8192): Connection reset by peer
+2026/12/02 18:27:49 socat[153] E read(6, 0x5618b6b0f000, 8192): Connection reset by peer
+2026/12/02 18:28:10 socat[168] E read(6, 0x5618b6b0f000, 8192): Connection reset by peer
+2026/12/02 18:28:27 socat[209] E read(6, 0x5618b6b0f000, 8192): Connection reset by peer
+2026/12/02 18:28:40 socat[227] E read(6, 0x5618b6b0f000, 8192): Connection reset by peer
+2026/12/02 18:29:03 socat[251] E read(6, 0x5618b6b0f000, 8192): Connection reset by peer
+2026/12/02 18:29:14 socat[272] E read(6, 0x5618b6b0f000, 8192): Connection reset by peer
+2026/12/02 18:29:14 socat[2] W exiting on signal 15
