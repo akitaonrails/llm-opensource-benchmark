@@ -124,7 +124,7 @@ This survives `idle-unload`: after the engine unloads and the next request reloa
 
 ### Running it as a user service
 
-Live serving on this machine runs in the hardened `local/basalt:0.5.7` Docker container managed by `~/Projects/local-llm/basalt/compose.yaml` and supervised by `~/.config/systemd/user/basalt.service` (`docker compose up -d`). It serves both `inkling-2-mini` and `qwen3.8-flash-next-iq3_s` on `127.0.0.1:8080` via Basalt's v2 multi-model config (`~/.config/basalt/qwen-iq3_s.json`) with `vision: dynamic` and `idle-unload: 1800`. See `~/Projects/local-llm/README.md` for the container recipe and hardening details.
+Live serving on this machine now runs `Qwen4-35B-A3B UD-IQ4_NL` + Vision (`mmproj-BF16.gguf`) in the hardened `local/llamacpp:qwen4` Docker container managed by `~/Projects/local-llm/llamacpp/compose.yaml` and supervised by `~/.config/systemd/user/llamacpp.service` (`docker compose up -d`). Configured via `~/.config/llamacpp/qwen4.ini` (`llama-server --models-preset`), it serves `qwen4-35b-a3b-ud-iq4_nl` on `127.0.0.1:8080` at **256K (`262,144`) context** (`q4_0` KV, `n-cpu-moe = 1`, `--no-mmproj-offload`, keeping ~4.3 GiB desktop VRAM free at ~204 tok/s), starts unloaded at boot (`load-on-startup = false`), and sleeps/frees VRAM after 30 idle minutes (`sleep-idle-seconds = 1800`). See `~/Projects/local-llm/README.md` for the container recipe and hardening details.
 
 ## Building packs
 
