@@ -1,7 +1,7 @@
 # Results
 
 Servers:
-- **Mainline `llama.cpp`:** `1.1.0-dev` (commit `59b7165`, CUDA 13 `sm_120`) on the 5090 for **`Qwen4-35B-A3B` (`UD-IQ4_NL`)** from [`unsloth/Qwen4-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), with built-in 2B MTP drafting (`--spec-type draft-mtp --spec-draft-n-max 2`), 131k `q8_0` KV cache (`-np 1`), and the 20B Engram (`11.52 GB`) `mmap`-resident on CPU/NVMe (`--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU`). (At release time, Strata `v0.2.25` had no Qwen4 support and Basalt `v0.6.2` / PR `#1242` had only pre-weight scaffolding.)
+- **Mainline `llama.cpp`:** `1.1.0-dev` (commit `59b7165`, CUDA 13 `sm_120`) on the 5090 and `1.1.1-dev` (commit `9cc2807`, ROCm 7.2.1 `gfx1151`, `HSA_OVERRIDE_GFX_VERSION=11.5.1`, `GGML_HIP_NO_VMM=1`, `-lm dio`) on the Strix Halo for **`Qwen4-35B-A3B` (`UD-IQ4_NL`)** from [`unsloth/Qwen4-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), with built-in 2B MTP drafting (`--spec-type draft-mtp --spec-draft-n-max 2`) and 131k `q8_0` KV cache (`-np 1`). (At release time, Strata `v0.2.25` had no Qwen4 support and Basalt `v0.6.2` / PR `#1242` had only pre-weight scaffolding.)
 - **Strata:** control 0.1.51 with engine 0.1.50 (CUDA) on the 5090 and 0.1.45.3 `hip-halo` on the Strix Halo for Stock Qwen3.8; [`alesha-pro/Strata`](https://github.com/alesha-pro/Strata) (`feat/looped-qwen4exp`, engine 0.1.70 `sm_120`) on the 5090 for **Looped Qwen3.8** ([`sliderforthewin/Looped-Qwen3.8-Flash-Next`](https://huggingface.co/sliderforthewin/Looped-Qwen3.8-Flash-Next) `ckpt_final.safetensors`, `T=2`); control 0.1.69 with `strata-inkling` 0.1.69 (CUDA 13) on the 5090 and `strata-inkling` 0.1.67 (`hip-halo`) on the Strix Halo for Inkling 2 Mini.
 - **Basalt:** commit `5554887` (`v0.2.1`) for Qwen3.8 packs from [jesdga/Qwen3.8-Flash-Next-Basalt](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt); release `v0.5.7` for Inkling 2 Mini (`Inkling-2-Mini-NVFP4-MX8.basalt`) from [jesdga/Inkling-2-Mini-Basalt](https://huggingface.co/jesdga/Inkling-2-Mini-Basalt).
 
@@ -46,11 +46,17 @@ Free VRAM stayed between 3.6 and 4.4 GB during the Qwen3.8 runs (and stayed at �
 
 | Version | Output tok/s | Reading tok/s | First token | Report |
 |---|---|---|---|---|
+| **`Qwen4-35B-A3B UD-IQ4_NL` (`llama.cpp` ROCm `gfx1151`, `draft-mtp`)** | **44.9–65.2** | **974** (`1,157` @ 4k) | **43.5 s** (`4.6 s` @ 4k; `0.25 s` cached) | [`strix/qwen4-35b-a3b-iq4_nl-speed`](../results/strix/qwen4-35b-a3b-iq4_nl-speed) |
 | Qwen3.8 Q2_0 | 55–65 | 371 | 114 s | [`strix/qwen-q2_0-speed`](../results/strix/qwen-q2_0-speed) |
 | Qwen3.8 IQ3_XXS | 50–57 | 347 | 122 s | [`strix/qwen-iq3_xxs-speed`](../results/strix/qwen-iq3_xxs-speed) |
 | Qwen3.8 IQ3_S | 47–51 | 338 | 126 s | [`strix/qwen-iq3_s-speed`](../results/strix/qwen-iq3_s-speed) |
 | Qwen3.8 UD-Q4_K_XL | 17 (one 4k request) | 137 | — | [`strix/qwen-q4_k_xl-speed.crashed`](../results/strix/qwen-q4_k_xl-speed.crashed) |
 | **Inkling 2 Mini SQ-20 (`0.1.67` HIP)** | 13.8–24.8 | **642** | **51.1 s** | [`strix/inkling2-mini-sq20-speed`](../results/strix/inkling2-mini-sq20-speed) |
+
+**`Qwen4-35B-A3B UD-IQ4_NL` on Strix Halo (`gfx1151`):**
+- **Fits effortlessly in 4.5-bit precision:** uses `26.7 GiB` of the 64 GiB VRAM carveout (**37.6 GiB minimum free VRAM**) with the 20B Engram in host RAM (**28.0 GiB minimum free RAM**, `0.55 MiB` swap delta), whereas 4-bit Qwen3.8 `UD-Q4_K_XL` exhausted VRAM and hung the machine.
+- **MTP speculative decoding boosts Strix Halo decode by `+40.5%`:** calibration on a short generation measured `62.9 tok/s` with `--spec-type draft-mtp --spec-draft-n-max 2` (`59.2%` draft acceptance) vs `44.8 tok/s` with `--spec-type none`.
+- **Fastest Strix Halo prefill (`974–1,157 tok/s`) and instant cached turns (`0.25 s`):** `2.9×` faster 32k prefill than Qwen3.8 `IQ3_S` (`43.5 s` vs `126 s` TTFT) and `1.5×` faster than Inkling 2 Mini (`51.1 s`), while matching 2-bit Qwen3.8 `Q2_0`'s top decode speed (`65.2 tok/s` @ 4k, `47.2 tok/s` @ 32k, and `~33–35 tok/s` sustained even at **101K context**).
 
 **UD-Q4_K_XL doesn't fit either machine with this setup:**
 - **5090:** it runs, but slowly. Its quality run was killed by `systemd-oomd`.
@@ -70,7 +76,7 @@ Scores are out of 100. See [methodology](methodology.md) for how they're compute
 | Qwen3.8 IQ3_XXS | 100 | 100 |
 | Qwen3.8 IQ3_S | 100 | 100 |
 | **Looped Qwen3.8 IQ3_S (`T=2`, Strata)** | **100** (4.3 min) | — |
-| **`Qwen4-35B-A3B UD-IQ4_NL` (`llama.cpp` 5090)** | **100** (3.9 min) | — |
+| **`Qwen4-35B-A3B UD-IQ4_NL` (`llama.cpp`)** | **100** (3.9 min, `39.2k` tok) | **100** (38.1 min, `79.3k` tok up to 101k ctx) |
 | **Inkling 2 Mini** (Basalt 5090 / Strata SQ-20 Strix) | **100** (2.1 min) | **100** (6.2 min) |
 
 Every version passed everything, so this test can't separate them. That's why the hard canary was built.
@@ -183,7 +189,7 @@ Because all models saturated the 4-turn hard canary (100 / 100 / 100), we ran al
 - **Basalt beats Strata on raw tok/s on the 5090** for every stock model tested: 2.2–2.5× faster for Inkling 2 Mini, 1.5× for Qwen Q2_0, and 1.3× for IQ3_S.
 - **Qwen3.8 Q2_0 on Basalt** is still the fastest raw decode for Qwen3.8 (377–400 tok/s, 5.5 min avg hard canary).
 - **UD-Q4_K_XL isn't practical on either machine** with this setup.
-- **On the Strix Halo**, Inkling 2 Mini `SQ-20` fits effortlessly (41.9 GiB VRAM free), prefills 1.7× faster than Qwen3.8 (51 s vs 114–126 s TTFT), and scores 100 on the quality canary, but decodes slower (14–25 vs 47–65 tok/s) because the 3× looped middle layers are memory-bandwidth bound on LPDDR5X.
+- **On the Strix Halo**, **`Qwen4-35B-A3B UD-IQ4_NL` (`llama.cpp` ROCm `gfx1151`) is the clear winner as well:** it fits easily in 4.5-bit precision (**37.6 GiB VRAM free**, **28.0 GiB RAM free**), prefills **2.9× faster** than Qwen3.8 `IQ3_S` (`974` vs `338 tok/s`, `43.5 s` vs `126 s` TTFT, `0.25 s` cached append TTFT), decodes at **45–65 tok/s** (`+40.5%` from MTP; `~33–35 tok/s` at 101k context), and scored **100 / 100** on the quality canary ([`strix/qwen4-35b-a3b-iq4_nl-quality`](../results/strix/qwen4-35b-a3b-iq4_nl-quality)). Inkling 2 Mini `SQ-20` also fits effortlessly (41.9 GiB VRAM free) and prefills in 51 s, but decodes slower (14–25 tok/s) because its 3× looped middle layers are memory-bandwidth bound on LPDDR5X.
 
 ### Alternative engine note: Ingine (not yet benchmarked)
 

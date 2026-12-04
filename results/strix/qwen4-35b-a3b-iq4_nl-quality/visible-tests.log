@@ -1,0 +1,25 @@
+test_basic_summary (test_logstats.LogstatsTests.test_basic_summary) ... ok
+test_cli_key_order_is_deterministic (test_logstats.LogstatsTests.test_cli_key_order_is_deterministic) ... ok
+test_empty_input_has_zero_error_rate (test_logstats.LogstatsTests.test_empty_input_has_zero_error_rate) ... ok
+test_malformed_json_is_skipped_with_warning (test_logstats.LogstatsTests.test_malformed_json_is_skipped_with_warning) ... ok
+test_timezone_offsets_compare_as_instants (test_logstats.LogstatsTests.test_timezone_offsets_compare_as_instants) ... ok
+test_until_is_exclusive (test_logstats.LogstatsTests.test_until_is_exclusive) ... ok
+test_memory_does_not_grow_with_record_count (test_regression.BoundedMemoryTests.test_memory_does_not_grow_with_record_count) ... ok
+test_summarize_consumes_a_lazy_generator (test_regression.BoundedMemoryTests.test_summarize_consumes_a_lazy_generator) ... ok
+test_exact_health_path_is_excluded_from_every_statistic (test_regression.HealthExclusionTests.test_exact_health_path_is_excluded_from_every_statistic) ... ok
+test_excluded_path_constant_is_exact_health (test_regression.HealthExclusionTests.test_excluded_path_constant_is_exact_health) ... ok
+test_health_exclusion_is_independent_of_time_bounds (test_regression.HealthExclusionTests.test_health_exclusion_is_independent_of_time_bounds) ... ok
+test_only_health_paths_yields_empty_summary (test_regression.HealthExclusionTests.test_only_health_paths_yields_empty_summary) ... ok
+test_paths_that_only_look_like_health_are_included (test_regression.HealthExclusionTests.test_paths_that_only_look_like_health_are_included) ... ok
+test_p95_is_the_observed_value_not_an_interpolation (test_regression.NearestRankP95Tests.test_p95_is_the_observed_value_not_an_interpolation) ... ok
+test_p95_matches_nearest_rank_of_sorted_latencies (test_regression.NearestRankP95Tests.test_p95_matches_nearest_rank_of_sorted_latencies) ... ok
+test_p95_rank_is_ceil_of_95_percent_of_count (test_regression.NearestRankP95Tests.test_p95_rank_is_ceil_of_95_percent_of_count) ... ok
+test_cli_empty_stream_reports_zero_error_rate (test_regression.StreamRobustnessTests.test_cli_empty_stream_reports_zero_error_rate) ... ok
+test_cli_excludes_health_and_reports_nearest_rank_p95 (test_regression.StreamRobustnessTests.test_cli_excludes_health_and_reports_nearest_rank_p95) ... ok
+test_non_object_and_malformed_lines_never_abort_the_stream (test_regression.StreamRobustnessTests.test_non_object_and_malformed_lines_never_abort_the_stream) ... ok
+test_since_bound_is_inclusive (test_regression.StreamRobustnessTests.test_since_bound_is_inclusive) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.399s
+
+OK

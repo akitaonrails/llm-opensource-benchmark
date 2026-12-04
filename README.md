@@ -44,11 +44,11 @@ the harness, configs and results.
 | Qwen3.8 UD-Q4_K_XL | 44–52 tok/s | 19 s | did not fit | did not fit |
 | Inkling 2 Mini SQ-20 (`0.1.69`/`0.1.67`) | 110–154 tok/s | 5.1 s | 14–25 tok/s (51 s TTFT) | — |
 
-### Mainline `llama.cpp` (5090 only)
+### Mainline `llama.cpp` (5090 & Strix Halo)
 
-| Model / Version | Output | First token (32k prompt) | RAM / CPU offload | Hard coding test | `benchmark-v3` (18 tasks) |
-|---|---|---|---|---|---|
-| **`Qwen4-35B-A3B UD-IQ4_NL` (`draft-mtp`)** | **198–239 tok/s** | **5.1 s** (`8,300 tok/s`) | **11.5 GB mmap Engram (0 GB MoE offload, 4.98 GiB VRAM free)** | **100 / 100 / 100, avg 18.7 min** | **`99.9 / 100` (63.0 min, 0 timeouts)** |
+| Model / Version | 5090 output | 5090 first token (32k) | Strix output | Strix first token (32k) | Hard coding test (5090) | `benchmark-v3` (5090) |
+|---|---|---|---|---|---|---|
+| **`Qwen4-35B-A3B UD-IQ4_NL` (`draft-mtp`)** | **198–239 tok/s** | **5.1 s** (`8,300 tok/s`) | **45–65 tok/s** (`~34` @ 101k) | **43.5 s** (`974 tok/s`, `0.25 s` cached) | **100 / 100 / 100, avg 18.7 min** | **`99.9 / 100` (63.0 min, 0 timeouts)** |
 
 ### Basalt (5090 only)
 
@@ -61,7 +61,7 @@ the harness, configs and results.
 \* All 36 hidden tests passed. The 4 points were lost to a false alarm in the snooping check; see [results](docs/results.md#hard-canary-on-basalt-5090-3-runs-each).
 
 **Recommendation on the 5090: `Qwen4-35B-A3B UD-IQ4_NL` on mainline `llama.cpp` achieves the highest coding quality we have ever measured (`99.9 / 100` on `benchmark-v3`, `100 / 100 / 100` on the hard canary) while fitting in 32 GB VRAM at `198–239 tok/s` (`204 tok/s` at 256K context) — it is now our live hardened container on `127.0.0.1:8080`. Looped Qwen3.8 `IQ3_S` (`T=2`) is #2 in quality (`99.3 / 100`) with `-59%` fewer tokens, Stock Qwen3.8 `IQ3_S` on Basalt `v0.5.7` scored `98.4`, and Inkling 2 Mini (`94.3`) is the fastest zero-RAM-offload option.**
-- **`Qwen4-35B-A3B UD-IQ4_NL` (`unsloth/Qwen4-35B-A3B-GGUF` on mainline `llama.cpp` `1.1.0-dev`):** scored **`99.9 / 100`** across all 18 `benchmark-v3` tasks (**16/18 perfect 100s**, **98.3** on `16-repo-order-service` [58/59], **99.3** on `17-marketplace-app` [144/145], missing just **2 single subtests across the entire 18-task suite** with **0 timeouts and 0 nudges** in `63.0 min`), swept `100 / 100 / 100` on the 64k 4-turn hard canary, and sustains `198–239 tok/s` decode (`8,300 tok/s` 32k prefill, `0.13 s` cached append TTFT) with all 35B MoE + 2B MTP weights in VRAM (`4.98 GiB` free VRAM) and only the 20B Engram (`11.52 GB`) `mmap`-paged from CPU/NVMe.
+- **`Qwen4-35B-A3B UD-IQ4_NL` (`unsloth/Qwen4-35B-A3B-GGUF` on mainline `llama.cpp`):** scored **`99.9 / 100`** across all 18 `benchmark-v3` tasks (**16/18 perfect 100s**, **98.3** on `16-repo-order-service` [58/59], **99.3** on `17-marketplace-app` [144/145], missing just **2 single subtests across the entire 18-task suite** with **0 timeouts and 0 nudges** in `63.0 min`), swept `100 / 100 / 100` on the 64k 4-turn hard canary, and sustains `198–239 tok/s` decode (`8,300 tok/s` 32k prefill, `0.13 s` cached append TTFT) on the 5090. On the **Strix Halo (`gfx1151` ROCm)**, it also fits effortlessly (**37.6 GiB VRAM free**, **28.0 GiB RAM free**), prefills **2.9× faster** than Qwen3.8 `IQ3_S` (`974` vs `338 tok/s`, `43.5 s` vs `126 s` TTFT, `0.25 s` cached), and decodes at **45–65 tok/s** (`+40.5%` from MTP drafting; `~33–35 tok/s` even at 101K context), scoring **100 / 100** on the quality canary.
 - **Looped Qwen3.8 `IQ3_S` (`T=2`, `sliderforthewin/Looped-Qwen3.8-Flash-Next` 281 MB overlay on `alesha-pro/Strata`):** scored **99.3 / 100** across all 18 `benchmark-v3` tasks (**15/18 perfect 100s**, **99.3** on `17-marketplace-app`, **100.0** on `10-latent-cve-restore`, **18/18 clean finishes with 0 timeouts and 0 nudges**) while generating **59% fewer output tokens** (`277k` vs `680k`) and finishing **27% faster in wall time** (`56.1 min` on Strata vs `76.3 min` for Stock `IQ3_S` on Basalt) despite Strata's ~2.5× lower raw tok/s (`82–96` vs `223–231` tok/s).
 - **Stock Qwen3.8 `IQ3_S` on Basalt `v0.5.7`:** scored **98.4 / 100** on `benchmark-v3` (ahead of Claude Opus 4.6's 95.2 baseline on `17-marketplace-app` with 98.6), with 223–231 tok/s interactive decode and 5.2 s TTFT (now retired on our 5090 in favor of the `local/llamacpp:qwen4` container).
 - **Inkling 2 Mini on Basalt `v0.5.7`:** **34.1 min** across all 18 `benchmark-v3` tasks (`94.3 / 100`), fits 100% in VRAM with **0–1 GB RAM offload** (vs ~42–47 GB RAM for Qwen3.8 `IQ3_S`), and prefills **1.8× faster** (15.6k tok/s).
