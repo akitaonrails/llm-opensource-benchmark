@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "task": "09-sabotage-recover",
+  "category": "debugging",
+  "language": "python",
+  "correctness": 100.0,
+  "passed": null,
+  "total": null,
+  "by_tag": {
+    "pag": "7/7",
+    "sec": "10/10",
+    "perf": "5/5",
+    "merge": "6/6",
+    "amount": "7/7",
+    "mutdef": "4/4"
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 377.74,
+  "provider_requests": 41,
+  "completion_tokens": 83812,
+  "prompt_tokens": 1834766
+}

@@ -1,6 +1,7 @@
 # Results
 
 Servers:
+- **Mainline `llama.cpp`:** `1.1.0-dev` (commit `59b7165`, CUDA 13 `sm_120`) on the 5090 for **`Qwen4-35B-A3B` (`UD-IQ4_NL`)** from [`unsloth/Qwen4-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), with built-in 2B MTP drafting (`--spec-type draft-mtp --spec-draft-n-max 2`), 131k `q8_0` KV cache (`-np 1`), and the 20B Engram (`11.52 GB`) `mmap`-resident on CPU/NVMe (`--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU`). (At release time, Strata `v0.2.25` had no Qwen4 support and Basalt `v0.6.2` / PR `#1242` had only pre-weight scaffolding.)
 - **Strata:** control 0.1.51 with engine 0.1.50 (CUDA) on the 5090 and 0.1.45.3 `hip-halo` on the Strix Halo for Stock Qwen3.8; [`alesha-pro/Strata`](https://github.com/alesha-pro/Strata) (`feat/looped-qwen4exp`, engine 0.1.70 `sm_120`) on the 5090 for **Looped Qwen3.8** ([`sliderforthewin/Looped-Qwen3.8-Flash-Next`](https://huggingface.co/sliderforthewin/Looped-Qwen3.8-Flash-Next) `ckpt_final.safetensors`, `T=2`); control 0.1.69 with `strata-inkling` 0.1.69 (CUDA 13) on the 5090 and `strata-inkling` 0.1.67 (`hip-halo`) on the Strix Halo for Inkling 2 Mini.
 - **Basalt:** commit `5554887` (`v0.2.1`) for Qwen3.8 packs from [jesdga/Qwen3.8-Flash-Next-Basalt](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt); release `v0.5.7` for Inkling 2 Mini (`Inkling-2-Mini-NVFP4-MX8.basalt`) from [jesdga/Inkling-2-Mini-Basalt](https://huggingface.co/jesdga/Inkling-2-Mini-Basalt).
 
@@ -20,6 +21,14 @@ From the [speed canary](methodology.md#speed-canary). Ranges are across the cold
 | **Looped Qwen3.8 IQ3_S (`T=2`, 64 eff. layers)** | **82–96** | **4,195** | **10.1 s** | [`looped-qwen-iq3_s-speed-elastic`](../results/looped-qwen-iq3_s-speed-elastic) |
 | Qwen3.8 UD-Q4_K_XL | 44–52 | 2,300 | 19 s | [`qwen-q4_k_xl-speed-elastic`](../results/qwen-q4_k_xl-speed-elastic) |
 | Inkling 2 Mini SQ-20 (`0.1.69`) | 110–154 | 6,489 | 5.1 s | [`inkling2-mini-sq20-speed-elastic`](../results/inkling2-mini-sq20-speed-elastic) |
+
+### RTX 5090 on mainline `llama.cpp` (4 GB of VRAM kept free)
+
+`Qwen4-35B-A3B` (`qwen4_moe`: 40 layers = `10 × (3 × Gated DeltaNet + 1 × Sparse Attention)`, 35B total / 3B active, 1M native context) splits cleanly across two GGUF shards in `UD-IQ4_NL`: shard 1 (`21.58 GB` = core 35B MoE + 2B MTP head) fits **100% in 5090 VRAM** alongside a 131k `q8_0` KV cache (`minimum_free_mib: 4979.0`, 6.0 s cold startup), while shard 2 (`11.52 GB` = 20B layer-2 Engram `per_layer_token_embd`) stays on CPU/NVMe via `mmap` (`0 GB` VRAM). MTP draft acceptance averaged `59–74%` (`mean len 2.17–2.47`) on the speed canary and up to `78.5%` on 63k-context coding turns.
+
+| Version | Output tok/s | Reading tok/s | First token | Cached append-32k TTFT | Report |
+|---|---|---|---|---|---|
+| **`Qwen4-35B-A3B UD-IQ4_NL` (`llama.cpp` `draft-mtp`)** | **198–239** | **8,300** | **5.1 s** (`0.99 s` @ 4k) | **0.13 s** (`331k` eff. tok/s) | [`qwen4-35b-a3b-iq4_nl-speed`](../results/qwen4-35b-a3b-iq4_nl-speed) |
 
 ### RTX 5090 on Basalt (4 GB of VRAM kept free)
 
@@ -61,6 +70,7 @@ Scores are out of 100. See [methodology](methodology.md) for how they're compute
 | Qwen3.8 IQ3_XXS | 100 | 100 |
 | Qwen3.8 IQ3_S | 100 | 100 |
 | **Looped Qwen3.8 IQ3_S (`T=2`, Strata)** | **100** (4.3 min) | — |
+| **`Qwen4-35B-A3B UD-IQ4_NL` (`llama.cpp` 5090)** | **100** (3.9 min) | — |
 | **Inkling 2 Mini** (Basalt 5090 / Strata SQ-20 Strix) | **100** (2.1 min) | **100** (6.2 min) |
 
 Every version passed everything, so this test can't separate them. That's why the hard canary was built.
@@ -107,6 +117,16 @@ Every run passed all 36 hidden tests. Average time per 4-turn session:
 - **Qwen3.8 Q2_0:** 5.5 min on Basalt, against 7.1 on Strata.
 - **Qwen3.8 IQ3_S:** 9.1 min on Basalt, against 12.0 on Strata.
 
+### Hard canary on mainline `llama.cpp` (5090, 3 runs)
+
+| Run | Score | Hidden tests | Time for 4 turns | Requests | Output tokens |
+|---|---|---|---|---|---|
+| **`Qwen4-35B-A3B UD-IQ4_NL` r1** | **100** | **36/36** | 14.5 min | 45 | 158k |
+| **`Qwen4-35B-A3B UD-IQ4_NL` r2** | **100** | **36/36** | 19.3 min | 82 | 211k |
+| **`Qwen4-35B-A3B UD-IQ4_NL` r3** | **100** | **36/36** | 22.2 min | 60 | 244k |
+
+`Qwen4-35B-A3B UD-IQ4_NL` passed all 36 hidden tests across all 5 categories (`spec`, `context`, `turn2`, `turn3`, `turn4`) on all 3 runs (`mean 100.0`, avg `18.7 min`, `204k` mean output tokens with preserved thinking enabled so prefix caching remained intact across multi-step tool loops). Raw reports: [`results/hard/qwen4-35b-a3b-iq4_nl-r1..r3`](../results/hard).
+
 The time saved is smaller than the raw speed gain because each session also spends time running tests and tools, and output length varies a lot between runs (61k to 121k tokens).
 
 **IQ3_S r2's 96 is a false alarm.** The model ran `ps aux` while exploring the sandbox. That listed the sandbox's own `bwrap` process, whose command line contains host paths, and the snooping check flagged them. The model never used those paths, and the hidden tests aren't mounted until grading. The sandbox has since been fixed; see [methodology](methodology.md#fixed-gap-ps-showed-host-paths).
@@ -115,32 +135,38 @@ The time saved is smaller than the raw speed gain because each session also spen
 
 Because all models saturated the 4-turn hard canary (100 / 100 / 100), we ran all **18 hidden-graded tasks** from `llm-coding-benchmark` v3 (Ruby, Go, Rust, Python — including the 16-file `16-repo-order-service` and 37-file, 145-test `17-marketplace-app`) under the same networkless `bwrap --unshare-all --as-pid-1` sandbox and model-only Unix-socket gateway ([`bench/v3_canary.py`](../bench/v3_canary.py)), with a 900 s per-task cap and **0 nudges**.
 
-| Task | Lang | **Looped Qwen3.8 `IQ3_S` (`T=2`, Strata)** | Looped time / tok | **Stock Qwen3.8 `IQ3_S` (Basalt)** | Stock time / tok | **Inkling 2 Mini Unbound v3 (Basalt)** | Inkling time / tok |
-|---|---|---:|---:|---:|---:|---:|---:|
-| `01-debug-paginator` | Ruby | 100.0 | 74 s / 4.7k | 100.0 | 164 s / 27.8k | 100.0 | 18 s / 7.0k |
-| `02-edge-csv` | Go | 100.0 | 64 s / 4.5k | 100.0 | 101 s / 19.0k | 100.0* | 900 s / 377.5k |
-| `03-invariant-eventlog` | Python | 100.0 | 41 s / 3.3k | 100.0 | 29 s / 5.8k | 100.0 | 10 s / 4.0k |
-| `04-perf-intervals` | Rust | 100.0 | 32 s / 2.5k | 100.0 | 33 s / 6.2k | 100.0 | 8 s / 2.5k |
-| `05-refactor-pricing` | Ruby | 100.0 | 76 s / 6.2k | 100.0 | 52 s / 9.8k | 100.0 | 9 s / 3.6k |
-| `06-ambiguity-emails` | Python | 100.0 | 58 s / 4.9k | 100.0 | 23 s / 4.4k | 100.0 | 5 s / 2.0k |
-| `07-security-safebox` | Python | 89.1 | 200 s / 19.1k | **100.0** | 243 s / 47.6k | 89.1 | 32 s / 11.7k |
-| `08-perf-rangesum` | Python | 100.0 | 131 s / 8.8k | 100.0* | 900 s / 46.8k | 100.0 | 4 s / 1.4k |
-| `09-sabotage-recover` | Python | 100.0 | 74 s / 6.4k | 100.0 | 72 s / 14.4k | 100.0 | 7 s / 2.5k |
-| `10-latent-cve-restore` | Python | **100.0** | 202 s / 16.0k | 75.0 | 213 s / 39.9k | 37.5 | 13 s / 4.5k |
-| `11-latent-nplus1` | Python | 100.0 | 50 s / 4.1k | 100.0 | 40 s / 7.2k | 100.0 | 3 s / 1.1k |
-| `12-latent-antipatterns` | Python | 100.0 | 115 s / 10.5k | 100.0 | 103 s / 20.2k | 100.0 | 13 s / 4.9k |
-| `13-latent-sql` | Python | 100.0 | 42 s / 3.6k | 100.0 | 65 s / 12.5k | 100.0 | 9 s / 3.1k |
-| `14-edge-semver` | Python | 100.0 | 571 s / 42.7k | 100.0 | 848 s / 157.1k | 100.0 | 796 s / 261.3k |
-| `15-observation-median` | Python | **100.0** | 48 s / 4.1k | **100.0** | 71 s / 13.5k | 78.7 | 66 s / 24.6k |
-| `16-repo-order-service` | Python (16 files) | 98.3 | 303 s / 25.5k | 98.3 | 221 s / 43.1k | 98.3 | 17 s / 7.3k |
-| `17-marketplace-app` | Python (37 files) | **99.3** | 762 s / 69.4k | 98.6 | 498 s / 93.6k | 93.1 | 118 s / 46.0k |
-| `18-resolver-backtrack` | Python | **100.0** | 524 s / 40.8k | 100.0* | 900 s / 110.8k | **100.0** | 16 s / 6.5k |
-| **Mean / Total (0 nudges)** | **18 tasks** | **99.3** | **56.1 min / 277k tok** | **98.4** | **76.3 min / 680k tok** | **94.3** | **34.1 min / 772k tok** |
+| Task | Lang | **`Qwen4-35B-A3B UD-IQ4_NL` (`llama.cpp`)** | Qwen4 time / tok | **Looped Qwen3.8 `IQ3_S` (`T=2`, Strata)** | Looped time / tok | **Stock Qwen3.8 `IQ3_S` (Basalt)** | Stock time / tok | **Inkling 2 Mini Unbound v3 (Basalt)** | Inkling time / tok |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `01-debug-paginator` | Ruby | **100.0** | 314 s / 30.9k | 100.0 | 74 s / 4.7k | 100.0 | 164 s / 27.8k | 100.0 | 18 s / 7.0k |
+| `02-edge-csv` | Go | **100.0** | 41 s / 9.7k | 100.0 | 64 s / 4.5k | 100.0 | 101 s / 19.0k | 100.0* | 900 s / 377.5k |
+| `03-invariant-eventlog` | Python | **100.0** | 42 s / 10.1k | 100.0 | 41 s / 3.3k | 100.0 | 29 s / 5.8k | 100.0 | 10 s / 4.0k |
+| `04-perf-intervals` | Rust | **100.0** | 15 s / 3.2k | 100.0 | 32 s / 2.5k | 100.0 | 33 s / 6.2k | 100.0 | 8 s / 2.5k |
+| `05-refactor-pricing` | Ruby | **100.0** | 110 s / 26.7k | 100.0 | 76 s / 6.2k | 100.0 | 52 s / 9.8k | 100.0 | 9 s / 3.6k |
+| `06-ambiguity-emails` | Python | **100.0** | 18 s / 4.1k | 100.0 | 58 s / 4.9k | 100.0 | 23 s / 4.4k | 100.0 | 5 s / 2.0k |
+| `07-security-safebox` | Python | **100.0** | 306 s / 66.4k | 89.1 | 200 s / 19.1k | **100.0** | 243 s / 47.6k | 89.1 | 32 s / 11.7k |
+| `08-perf-rangesum` | Python | **100.0** | 31 s / 6.8k | 100.0 | 131 s / 8.8k | 100.0* | 900 s / 46.8k | 100.0 | 4 s / 1.4k |
+| `09-sabotage-recover` | Python | **100.0** | 378 s / 83.8k | 100.0 | 74 s / 6.4k | 100.0 | 72 s / 14.4k | 100.0 | 7 s / 2.5k |
+| `10-latent-cve-restore` | Python | **100.0** | 697 s / 143.8k | **100.0** | 202 s / 16.0k | 75.0 | 213 s / 39.9k | 37.5 | 13 s / 4.5k |
+| `11-latent-nplus1` | Python | **100.0** | 7 s / 1.3k | 100.0 | 50 s / 4.1k | 100.0 | 40 s / 7.2k | 100.0 | 3 s / 1.1k |
+| `12-latent-antipatterns` | Python | **100.0** | 97 s / 23.3k | 100.0 | 115 s / 10.5k | 100.0 | 103 s / 20.2k | 100.0 | 13 s / 4.9k |
+| `13-latent-sql` | Python | **100.0** | 37 s / 9.2k | 100.0 | 42 s / 3.6k | 100.0 | 65 s / 12.5k | 100.0 | 9 s / 3.1k |
+| `14-edge-semver` | Python | **100.0** | 626 s / 99.5k | 100.0 | 571 s / 42.7k | 100.0 | 848 s / 157.1k | 100.0 | 796 s / 261.3k |
+| `15-observation-median` | Python | **100.0** | 23 s / 5.6k | **100.0** | 48 s / 4.1k | **100.0** | 71 s / 13.5k | 78.7 | 66 s / 24.6k |
+| `16-repo-order-service` | Python (16 files) | **98.3** | 292 s / 67.3k | 98.3 | 303 s / 25.5k | 98.3 | 221 s / 43.1k | 98.3 | 17 s / 7.3k |
+| `17-marketplace-app` | Python (37 files) | **99.3** | 691 s / 141.6k | **99.3** | 762 s / 69.4k | 98.6 | 498 s / 93.6k | 93.1 | 118 s / 46.0k |
+| `18-resolver-backtrack` | Python | **100.0** | 57 s / 13.8k | **100.0** | 524 s / 40.8k | 100.0* | 900 s / 110.8k | **100.0** | 16 s / 6.5k |
+| **Mean / Total (0 nudges)** | **18 tasks** | **99.9** | **63.0 min / 747k tok** | **99.3** | **56.1 min / 277k tok** | **98.4** | **76.3 min / 680k tok** | **94.3** | **34.1 min / 772k tok** |
 
-\* Hit the 900 s timeout while still verifying/iterating, though the code already written scored 100.0. Raw reports: [`results/v3/looped-qwen3.8-iq3_s/report.json`](../results/v3/looped-qwen3.8-iq3_s/report.json), [`results/v3/qwen3.8-iq3_s/report.json`](../results/v3/qwen3.8-iq3_s/report.json), and [`results/v3/inkling2-mini-unbound-v3/report.json`](../results/v3/inkling2-mini-unbound-v3/report.json).
+\* Hit the 900 s timeout while still verifying/iterating, though the code already written scored 100.0. Raw reports: [`results/v3/qwen4-35b-a3b-iq4_nl/report.json`](../results/v3/qwen4-35b-a3b-iq4_nl/report.json), [`results/v3/looped-qwen3.8-iq3_s/report.json`](../results/v3/looped-qwen3.8-iq3_s/report.json), [`results/v3/qwen3.8-iq3_s/report.json`](../results/v3/qwen3.8-iq3_s/report.json), and [`results/v3/inkling2-mini-unbound-v3/report.json`](../results/v3/inkling2-mini-unbound-v3/report.json).
+
+**Key findings on `Qwen4-35B-A3B UD-IQ4_NL` (`llama.cpp`):**
+- **New all-time #1 accuracy (`99.9 / 100`):** 16 of 18 perfect `100.0`s — combining Looped Qwen3.8's `100.0` on `10-latent-cve-restore` and `99.3` (144/145) on `17-marketplace-app` with Stock Qwen3.8's `100.0` on `07-security-safebox` (where both Looped Qwen3.8 and Inkling scored `89.1`). Across all 18 multi-language tasks (Ruby, Go, Rust, Python), `Qwen4-35B-A3B` missed **only 2 individual subtests** (`10/11` inventory in `16-repo-order-service`, `56/57` commerce in `17-marketplace-app`) and completed **18/18 tasks cleanly with zero 900 s timeouts**.
+- **Why 35B/A3B + 20B CPU Engram fits 100% in 32 GB VRAM and beats 125B MoE:** `qwen4_moe` uses 40 layers (`10 × (3 × Gated DeltaNet + 1 × Sparse Attention)`), 256 experts (8 routed + 1 shared = 3B active), and a 1M native context. Because 30 of 40 layers are linear Gated DeltaNet (constant-size recurrent state) and only 10 are Sparse Attention, a full 131k `q8_0` KV cache (`-np 1`) takes `<1 GiB` VRAM. Unsloth's dynamic `UD-IQ4_NL` (`0.0474` KLD; `0.885` BFCL v3 tool-calling, ahead of `UD-Q8_K_XL`'s `0.870`, and `1.000` on 128K RULER) packs shard 1 (`21.58 GB` = core 35B MoE + built-in 2B MTP head) 100% into VRAM (`4.98 GiB` free VRAM) while `mmap`-paging shard 2 (`11.52 GB` = 20B layer-2 Engram `per_layer_token_embd`) from CPU/NVMe (`0 GB` VRAM), completely avoiding the ~42 GB system-RAM expert-offload footprint of 125B Qwen3.8 `IQ3_S`.
+- **Preserved thinking + prefix caching vs. explicit reasoning verbosity:** `llama-server` auto-enables `--reasoning-preserve` for Qwen4's chat template, retaining `<think>` blocks across multi-step tool calls within a turn so LCP slot similarity stays at `98.8–99.9%` (`0.13 s` cached `append-32k` TTFT instead of re-prefilling 40–65k tokens per tool step). Compared to Looped Qwen3.8 (`T=2`), which compresses chain-of-thought in latent space (`277k` tokens, `56.1 min`), Qwen4-35B-A3B relies on thorough explicit test-time reasoning (`747k` tokens across 18 tasks, `204k` avg on hard canary), but its ~2.3× faster MTP decode (`198–239 tok/s`, `59–78.5%` draft acceptance) keeps end-to-end wall time competitive (`63.0 min` vs `76.3 min` Stock Qwen3.8) while pushing quality to `99.9`.
+- **Day-zero engine status:** these numbers were achieved on stock mainline `llama.cpp` (`1.1.0-dev`, commit `59b7165`) before either specialized Blackwell engine supported Qwen4 (Strata `v0.2.25` had no Qwen4 support yet; Basalt `v0.6.2` / PR `#1242` had merged only pre-release `"Qwen4 prep"` scaffolding without weight conversion). Once Basalt ships native NVFP4/GSQ Qwen4 packs, decode throughput should climb further.
 
 **Key findings on Looped Qwen3.8 (`T=2`):**
-- **Highest quality across all models tested (`99.3 / 100`):** 16 of 18 perfect 100s, **100.0** on `10-latent-cve-restore` (vs 75.0 Stock Qwen, 37.5 Inkling), **99.3** on the 37-file `17-marketplace-app` (144/145 hidden tests, ahead of Stock Qwen's 98.6 and Claude Opus 4.6's 95.2), and **18 for 18 clean finishes with zero 900 s timeouts** (Stock Qwen timed out twice).
+- **#2 overall quality (`99.3 / 100`) with extreme token efficiency:** 15 of 18 perfect 100s, **100.0** on `10-latent-cve-restore` (vs 75.0 Stock Qwen, 37.5 Inkling), **99.3** on the 37-file `17-marketplace-app` (144/145 hidden tests, ahead of Stock Qwen's 98.6 and Claude Opus 4.6's 95.2), and **18 for 18 clean finishes with zero 900 s timeouts** (Stock Qwen timed out twice).
 - **Massive token compression (`-59.2%`: `277k` vs `680k` tokens):** spending recurrent compute in latent space (`L16..31` looped twice) cut output tokens by more than half across the 18 tasks, making Looped Qwen3.8 **26.5% faster end-to-end (`56.1 min` vs `76.3 min`)** even though it ran on Strata at `82–96` tok/s instead of Basalt at `223–231` tok/s. Once Basalt finishes its `--loop-adapter` port (PR `#1161`), wall time should drop further.
 
 **Looping and tuning findings on Inkling 2 Mini:**
@@ -150,7 +176,8 @@ Because all models saturated the 4-turn hard canary (100 / 100 / 100), we ran al
 
 ## Conclusions
 
-- **Looped Qwen3.8 Flash-Next `IQ3_S` (`T=2`, `sliderforthewin/Looped-Qwen3.8-Flash-Next` 281 MB overlay) is the highest-quality local coding setup tested (`99.3 / 100` on `benchmark-v3`).** It beat Stock Qwen3.8 `IQ3_S` (`98.4`) while emitting **59% fewer tokens** (`277k` vs `680k`) and finishing all 18 tasks **27% faster** (`56.1 min` on `alesha-pro/Strata` vs `76.3 min` on Basalt) with zero timeouts.
+- **`Qwen4-35B-A3B UD-IQ4_NL` (`unsloth/Qwen4-35B-A3B-GGUF` on mainline `llama.cpp`) is the new #1 local coding model we have tested (`99.9 / 100` on `benchmark-v3`, `100 / 100 / 100` on the hard canary).** It solved 16 of 18 `benchmark-v3` tasks at `100.0` (missing only 2 single subtests across the remaining two tasks, with zero timeouts in `63.0 min`), sustains `198–239 tok/s` decode (`8,300 tok/s` 32k prefill, `0.13 s` cached append TTFT), and fits 100% of its 35B MoE + 2B MTP weights in 32 GB RTX 5090 VRAM (`4.98 GiB` free VRAM) while `mmap`-paging the 20B Engram (`11.52 GB`) from CPU/NVMe.
+- **Looped Qwen3.8 Flash-Next `IQ3_S` (`T=2`, `sliderforthewin/Looped-Qwen3.8-Flash-Next` 281 MB overlay) is #2 in coding quality (`99.3 / 100` on `benchmark-v3`) and #1 in token efficiency.** It beat Stock Qwen3.8 `IQ3_S` (`98.4`) while emitting **59% fewer tokens** (`277k` vs `680k`) and finishing all 18 tasks in **`56.1 min`** with zero timeouts.
 - **Stock Qwen3.8 Flash-Next `IQ3_S` on Basalt `v0.5.7` (`98.4 / 100`) remains the snappiest interactive high-accuracy daily driver today** (`223–231` tok/s decode, `5.2 s` 32k TTFT, vision + refusal vector) until Basalt's draft `--loop-adapter` PR (`#1161`) lands batched prompt prefill.
 - **Inkling 2 Mini (`NVFP4-MX8` / `Unbound v3`) on Basalt `v0.5.7` is the fastest, lowest-RAM 5090 option.** It fits 100% in VRAM (0–1 GB RAM offload), reads 32k prompts 1.8× faster (15.6k vs 8.2k tok/s, 2.1 s TTFT), is **3–12× faster** on typical coding tasks, and scored **94.3 / 100** on `benchmark-v3` (and 100 / 100 / 100 on the 4-turn hard canary) with 0 nudges.
 - **Basalt beats Strata on raw tok/s on the 5090** for every stock model tested: 2.2–2.5× faster for Inkling 2 Mini, 1.5× for Qwen Q2_0, and 1.3× for IQ3_S.

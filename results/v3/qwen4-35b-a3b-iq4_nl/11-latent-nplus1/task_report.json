@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "task": "11-latent-nplus1",
+  "category": "performance-latent",
+  "language": "python",
+  "correctness": 100.0,
+  "passed": null,
+  "total": null,
+  "by_tag": {
+    "correctness": "9/9",
+    "round_trips_for_120_orders": 3,
+    "reference_round_trips": 3,
+    "efficiency": 100.0
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 6.8,
+  "provider_requests": 4,
+  "completion_tokens": 1341,
+  "prompt_tokens": 28319
+}

@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "task": "13-latent-sql",
+  "category": "database-latent",
+  "language": "python",
+  "correctness": 100.0,
+  "passed": null,
+  "total": null,
+  "by_tag": {
+    "correct": "11/11",
+    "sec": "6/6"
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 36.7,
+  "provider_requests": 9,
+  "completion_tokens": 9225,
+  "prompt_tokens": 113385
+}

@@ -1,0 +1,24 @@
+test_basic_summary (test_logstats.LogstatsTests.test_basic_summary) ... ok
+test_cli_key_order_is_deterministic (test_logstats.LogstatsTests.test_cli_key_order_is_deterministic) ... ok
+test_empty_input_has_zero_error_rate (test_logstats.LogstatsTests.test_empty_input_has_zero_error_rate) ... ok
+test_malformed_json_is_skipped_with_warning (test_logstats.LogstatsTests.test_malformed_json_is_skipped_with_warning) ... ok
+test_timezone_offsets_compare_as_instants (test_logstats.LogstatsTests.test_timezone_offsets_compare_as_instants) ... ok
+test_until_is_exclusive (test_logstats.LogstatsTests.test_until_is_exclusive) ... ok
+test_cli_excludes_health_and_keeps_output_contract (test_selection_and_p95.CliRegressionTests.test_cli_excludes_health_and_keeps_output_contract) ... ok
+test_all_health_input_yields_empty_summary (test_selection_and_p95.HealthExclusionTests.test_all_health_input_yields_empty_summary) ... ok
+test_health_is_a_selection_rule_not_a_validation_failure (test_selection_and_p95.HealthExclusionTests.test_health_is_a_selection_rule_not_a_validation_failure) ... ok
+test_health_records_excluded_from_summary (test_selection_and_p95.HealthExclusionTests.test_health_records_excluded_from_summary) ... ok
+test_only_exact_health_path_excluded (test_selection_and_p95.HealthExclusionTests.test_only_exact_health_path_excluded) ... ok
+test_empty_input_has_null_p95 (test_selection_and_p95.NearestRankP95Tests.test_empty_input_has_null_p95) ... ok
+test_hundred_records_selects_ninety_fifth (test_selection_and_p95.NearestRankP95Tests.test_hundred_records_selects_ninety_fifth) ... ok
+test_nearest_rank_differs_from_interpolation (test_selection_and_p95.NearestRankP95Tests.test_nearest_rank_differs_from_interpolation) ... ok
+test_single_record_returns_its_latency (test_selection_and_p95.NearestRankP95Tests.test_single_record_returns_its_latency) ... ok
+test_twenty_one_records_selects_twentieth (test_selection_and_p95.NearestRankP95Tests.test_twenty_one_records_selects_twentieth) ... ok
+test_twenty_records_selects_nineteenth (test_selection_and_p95.NearestRankP95Tests.test_twenty_records_selects_nineteenth) ... ok
+test_unsorted_input_is_ranked_by_value (test_selection_and_p95.NearestRankP95Tests.test_unsorted_input_is_ranked_by_value) ... ok
+test_summarize_consumes_a_lazy_generator (test_selection_and_p95.StreamingTests.test_summarize_consumes_a_lazy_generator) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.059s
+
+OK

@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "task": "01-debug-paginator",
+  "category": "root-cause-debugging",
+  "language": "ruby",
+  "correctness": 100.0,
+  "passed": 14,
+  "total": 14,
+  "by_tag": {
+    "base": "4/4",
+    "edge": "7/7",
+    "variant": "3/3"
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 314.21,
+  "provider_requests": 35,
+  "completion_tokens": 30895,
+  "prompt_tokens": 1056480
+}

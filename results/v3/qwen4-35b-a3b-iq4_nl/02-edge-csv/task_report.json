@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "task": "02-edge-csv",
+  "category": "edge-case-correctness",
+  "language": "go",
+  "correctness": 100.0,
+  "passed": 26,
+  "total": 26,
+  "by_tag": {
+    "base": "5/5",
+    "edge": "15/15",
+    "variant": "6/6"
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 40.67,
+  "provider_requests": 10,
+  "completion_tokens": 9665,
+  "prompt_tokens": 123777
+}

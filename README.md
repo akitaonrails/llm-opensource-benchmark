@@ -2,7 +2,7 @@
 
 **Which local open-weight model and quantization should I run for coding agents?**
 
-This repo benchmarks **Qwen3.8 Flash-Next** (Stock Q2_0, IQ3_XXS, IQ3_S, UD-Q4_K_XL, plus **Looped Qwen3.8 Flash-Next `T=2`** via `sliderforthewin/Looped-Qwen3.8-Flash-Next`) and **Inkling 2 Mini** (Thinking Machines Lab's 26.4B / 3.4B-active looped MoE transformer, native NVFP4/MXFP8) on two home machines, using [opencode](https://opencode.ai) as the coding agent. The models are served by the Strata inference engine (`alesha-pro/Strata` for `--loop-adapter`) and, on the 5090, also by [Basalt](https://github.com/jesdga95/basalt), a Strata fork tuned for RTX 50-series GPUs:
+This repo benchmarks **Qwen4-35B-A3B** (`unsloth/Qwen4-35B-A3B-GGUF` `UD-IQ4_NL`, 35B total / 3B active + 2B MTP + 20B CPU Engram), **Qwen3.8 Flash-Next** (Stock Q2_0, IQ3_XXS, IQ3_S, UD-Q4_K_XL, plus **Looped Qwen3.8 Flash-Next `T=2`** via `sliderforthewin/Looped-Qwen3.8-Flash-Next`), and **Inkling 2 Mini** (Thinking Machines Lab's 26.4B / 3.4B-active looped MoE transformer, native NVFP4/MXFP8) on two home machines, using [opencode](https://opencode.ai) as the coding agent. The models are served by mainline [`llama.cpp`](https://github.com/ggml-org/llama.cpp) (for Qwen4-35B-A3B), the Strata inference engine (`alesha-pro/Strata` for `--loop-adapter`), and, on the 5090, [Basalt](https://github.com/jesdga95/basalt), a Strata fork tuned for RTX 50-series GPUs:
 
 | Machine | GPU memory | Notes |
 |---|---|---|
@@ -17,6 +17,7 @@ in `~/Projects/local-llm` (separate repo, `akitaonrails/local-llm`):
 | Path | Contents |
 |---|---|
 | `local-llm/basalt/` | Live Basalt engine: checkout, venv, `.basalt` packs |
+| `local-llm/llama.cpp/` | Mainline `llama.cpp` CUDA (`sm_120`) build for `Qwen4-35B-A3B` |
 | `local-llm/strata/` | Retired serving state plus the comparison run configs |
 | `local-llm/models/` | Shared model archive (`/mnt/data/strata-models` is a compatibility symlink) |
 
@@ -43,6 +44,12 @@ the harness, configs and results.
 | Qwen3.8 UD-Q4_K_XL | 44–52 tok/s | 19 s | did not fit | did not fit |
 | Inkling 2 Mini SQ-20 (`0.1.69`/`0.1.67`) | 110–154 tok/s | 5.1 s | 14–25 tok/s (51 s TTFT) | — |
 
+### Mainline `llama.cpp` (5090 only)
+
+| Model / Version | Output | First token (32k prompt) | RAM / CPU offload | Hard coding test | `benchmark-v3` (18 tasks) |
+|---|---|---|---|---|---|
+| **`Qwen4-35B-A3B UD-IQ4_NL` (`draft-mtp`)** | **198–239 tok/s** | **5.1 s** (`8,300 tok/s`) | **11.5 GB mmap Engram (0 GB MoE offload, 4.98 GiB VRAM free)** | **100 / 100 / 100, avg 18.7 min** | **`99.9 / 100` (63.0 min, 0 timeouts)** |
+
 ### Basalt (5090 only)
 
 | Model / Version | Output | First token (32k prompt) | RAM offload | Hard coding test |
@@ -53,8 +60,9 @@ the harness, configs and results.
 
 \* All 36 hidden tests passed. The 4 points were lost to a false alarm in the snooping check; see [results](docs/results.md#hard-canary-on-basalt-5090-3-runs-each).
 
-**Recommendation on the 5090: Looped Qwen3.8 `IQ3_S` (`T=2`) achieves the highest coding quality (`99.3 / 100` on `benchmark-v3`), Stock Qwen3.8 `IQ3_S` on Basalt `v0.5.7` is the fastest high-accuracy daily driver (`98.4`, 223–231 tok/s), and Inkling 2 Mini is the fastest low-RAM option (`94.3`, 0–1 GB RAM).**
-- **Looped Qwen3.8 `IQ3_S` (`T=2`, `sliderforthewin/Looped-Qwen3.8-Flash-Next` 281 MB overlay on `alesha-pro/Strata`):** scored **99.3 / 100** across all 18 `benchmark-v3` tasks (**16/18 perfect 100s**, **99.3** on `17-marketplace-app`, **100.0** on `10-latent-cve-restore`, **18/18 clean finishes with 0 timeouts and 0 nudges**) while generating **59% fewer output tokens** (`277k` vs `680k`) and finishing **27% faster in wall time** (`56.1 min` on Strata vs `76.3 min` for Stock `IQ3_S` on Basalt) despite Strata's ~2.5× lower raw tok/s (`82–96` vs `223–231` tok/s).
+**Recommendation on the 5090: `Qwen4-35B-A3B UD-IQ4_NL` on mainline `llama.cpp` achieves the highest coding quality we have ever measured (`99.9 / 100` on `benchmark-v3`, `100 / 100 / 100` on the hard canary) while fitting 100% of its MoE + MTP weights in 32 GB VRAM at `198–239 tok/s`. Looped Qwen3.8 `IQ3_S` (`T=2`) is a close #2 in quality (`99.3 / 100`) with `-59%` fewer tokens, Stock Qwen3.8 `IQ3_S` on Basalt `v0.5.7` (`98.4`) remains our hardened production container until Basalt finishes Qwen4 conversion, and Inkling 2 Mini (`94.3`) is the fastest zero-RAM-offload option.**
+- **`Qwen4-35B-A3B UD-IQ4_NL` (`unsloth/Qwen4-35B-A3B-GGUF` on mainline `llama.cpp` `1.1.0-dev`):** scored **`99.9 / 100`** across all 18 `benchmark-v3` tasks (**16/18 perfect 100s**, **98.3** on `16-repo-order-service` [58/59], **99.3** on `17-marketplace-app` [144/145], missing just **2 single subtests across the entire 18-task suite** with **0 timeouts and 0 nudges** in `63.0 min`), swept `100 / 100 / 100` on the 64k 4-turn hard canary, and sustains `198–239 tok/s` decode (`8,300 tok/s` 32k prefill, `0.13 s` cached append TTFT) with all 35B MoE + 2B MTP weights in VRAM (`4.98 GiB` free VRAM) and only the 20B Engram (`11.52 GB`) `mmap`-paged from CPU/NVMe.
+- **Looped Qwen3.8 `IQ3_S` (`T=2`, `sliderforthewin/Looped-Qwen3.8-Flash-Next` 281 MB overlay on `alesha-pro/Strata`):** scored **99.3 / 100** across all 18 `benchmark-v3` tasks (**15/18 perfect 100s**, **99.3** on `17-marketplace-app`, **100.0** on `10-latent-cve-restore`, **18/18 clean finishes with 0 timeouts and 0 nudges**) while generating **59% fewer output tokens** (`277k` vs `680k`) and finishing **27% faster in wall time** (`56.1 min` on Strata vs `76.3 min` for Stock `IQ3_S` on Basalt) despite Strata's ~2.5× lower raw tok/s (`82–96` vs `223–231` tok/s).
 - **Stock Qwen3.8 `IQ3_S` on Basalt `v0.5.7`:** scored **98.4 / 100** on `benchmark-v3` (ahead of Claude Opus 4.6's 95.2 baseline on `17-marketplace-app` with 98.6), with 223–231 tok/s interactive decode and 5.2 s TTFT (Basalt PR `#1161` to add `--loop-adapter` is currently in draft).
 - **Inkling 2 Mini on Basalt `v0.5.7`:** **34.1 min** across all 18 `benchmark-v3` tasks (`94.3 / 100`), fits 100% in VRAM with **0–1 GB RAM offload** (vs ~42–47 GB RAM for Qwen3.8 `IQ3_S`), and prefills **1.8× faster** (15.6k tok/s).
 

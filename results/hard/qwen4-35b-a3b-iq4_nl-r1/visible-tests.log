@@ -1,0 +1,36 @@
+test_charge_accepts_at_most_one_chargeback (test_chargeback_and_currency.ChargebackTests.test_charge_accepts_at_most_one_chargeback) ... ok
+test_chargeback_account_case_insensitive (test_chargeback_and_currency.ChargebackTests.test_chargeback_account_case_insensitive) ... ok
+test_chargeback_before_charge_in_file (test_chargeback_and_currency.ChargebackTests.test_chargeback_before_charge_in_file) ... ok
+test_chargeback_consumes_refundable_amount (test_chargeback_and_currency.ChargebackTests.test_chargeback_consumes_refundable_amount) ... ok
+test_chargeback_duplicate_id_is_rejected (test_chargeback_and_currency.ChargebackTests.test_chargeback_duplicate_id_is_rejected) ... ok
+test_chargeback_equal_to_charge_amount_is_accepted (test_chargeback_and_currency.ChargebackTests.test_chargeback_equal_to_charge_amount_is_accepted) ... ok
+test_chargeback_is_not_limited_by_remaining_amount (test_chargeback_and_currency.ChargebackTests.test_chargeback_is_not_limited_by_remaining_amount) ... ok
+test_chargeback_must_match_currency_and_account (test_chargeback_and_currency.ChargebackTests.test_chargeback_must_match_currency_and_account) ... ok
+test_chargeback_over_charge_amount_is_rejected (test_chargeback_and_currency.ChargebackTests.test_chargeback_over_charge_amount_is_rejected) ... ok
+test_chargeback_requires_charge_id (test_chargeback_and_currency.ChargebackTests.test_chargeback_requires_charge_id) ... ok
+test_chargeback_subtracts_from_account (test_chargeback_and_currency.ChargebackTests.test_chargeback_subtracts_from_account) ... ok
+test_chargeback_unknown_charge_rejected (test_chargeback_and_currency.ChargebackTests.test_chargeback_unknown_charge_rejected) ... ok
+test_claims_evaluated_together_in_timestamp_order (test_chargeback_and_currency.ChargebackTests.test_claims_evaluated_together_in_timestamp_order) ... ok
+test_out_of_window_chargeback_consumes_without_affecting_balance (test_chargeback_and_currency.ChargebackTests.test_out_of_window_chargeback_consumes_without_affecting_balance) ... ok
+test_refund_after_full_chargeback_is_rejected (test_chargeback_and_currency.ChargebackTests.test_refund_after_full_chargeback_is_rejected) ... ok
+test_rejected_chargeback_does_not_block_a_later_one (test_chargeback_and_currency.ChargebackTests.test_rejected_chargeback_does_not_block_a_later_one) ... ok
+test_ties_broken_by_file_order (test_chargeback_and_currency.ChargebackTests.test_ties_broken_by_file_order) ... ok
+test_cli_reports_in_requested_currency (test_chargeback_and_currency.ReportCurrencyTests.test_cli_reports_in_requested_currency) ... ok
+test_cli_unknown_currency_fails_without_stdout (test_chargeback_and_currency.ReportCurrencyTests.test_cli_unknown_currency_fails_without_stdout) ... ok
+test_default_report_currency_is_usd (test_chargeback_and_currency.ReportCurrencyTests.test_default_report_currency_is_usd) ... ok
+test_house_accounts_excluded_from_total_in_report_currency (test_chargeback_and_currency.ReportCurrencyTests.test_house_accounts_excluded_from_total_in_report_currency) ... ok
+test_per_currency_sums_converted_once (test_chargeback_and_currency.ReportCurrencyTests.test_per_currency_sums_converted_once) ... ok
+test_report_currency_never_shows_negative_zero (test_chargeback_and_currency.ReportCurrencyTests.test_report_currency_never_shows_negative_zero) ... ok
+test_report_in_eur_round_trips (test_chargeback_and_currency.ReportCurrencyTests.test_report_in_eur_round_trips) ... ok
+test_unknown_report_currency_raises (test_chargeback_and_currency.ReportCurrencyTests.test_unknown_report_currency_raises) ... ok
+test_usd_balance_converted_to_eur (test_chargeback_and_currency.ReportCurrencyTests.test_usd_balance_converted_to_eur) ... ok
+test_usd_balance_converted_to_jpy (test_chargeback_and_currency.ReportCurrencyTests.test_usd_balance_converted_to_jpy) ... ok
+test_charge_and_fee (test_ledger.LedgerTests.test_charge_and_fee) ... ok
+test_cli_keys_are_sorted (test_ledger.LedgerTests.test_cli_keys_are_sorted) ... ok
+test_empty_input (test_ledger.LedgerTests.test_empty_input) ... ok
+test_malformed_line_is_skipped_with_warning (test_ledger.LedgerTests.test_malformed_line_is_skipped_with_warning) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.093s
+
+OK
