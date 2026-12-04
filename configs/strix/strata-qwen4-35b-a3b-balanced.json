@@ -1,0 +1,30 @@
+{
+  "arch": "qwen4exp_q4_lite",
+  "exe": "/var/strata-models/osb/strata-0.1.74/q4-lite/strata-q4-lite",
+  "lib_dirs": [
+    "/var/strata-models/osb/strata-0.1.74/q4-lite"
+  ],
+  "args": [
+    "--model",
+    "/var/strata-models/osb/strata-0.1.74/models/Qwen4-35B-A3B-Balanced.strata",
+    "--ple-gguf",
+    "/var/strata-models/osb/strata-0.1.74/models/Qwen4-35B-A3B-PLE-Q4.gguf",
+    "--max-ctx",
+    "131072",
+    "--kv",
+    "int8"
+  ],
+  "qwen4_mtp": "/var/strata-models/osb/strata-0.1.74/models/Qwen4-35B-A3B-MTP.strata",
+  "qwen4_mtp_mode": "on",
+  "effort": "high",
+  "thinking": "on",
+  "drafting": "off",
+  "cwd": "/var/strata-models/osb/strata-0.1.74/control",
+  "tokenizer": "/var/strata-models/osb/strata-0.1.74/qwen4-tokenizer/tokenizer",
+  "model_name": "qwen4-35b-a3b-balanced",
+  "log": "/var/strata-models/osb/logs/strata-qwen4-balanced.engine.log",
+  "port": 18083,
+  "backend": "hip",
+  "host": "127.0.0.1",
+  "open_browser": false
+}

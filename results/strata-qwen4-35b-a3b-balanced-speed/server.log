@@ -1,0 +1,51 @@
+loading the model (the first start takes a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+[strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] thinking level: high (reasoning_effort in the config; a request, or the Chat settings shared with other apps, can set its own)
+[strata] Monitor: watching GPU 0 (main) (as nvidia-smi numbers them)
+ready: http://127.0.0.1:18082/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 131072 tokens)
+       open http://127.0.0.1:18082/ in a browser to chat; close this window to stop the model
+[strata] reading the prompt: 256 of 5,338 tokens, 2 s so far
+[strata] reading the prompt: 3,328 of 5,338 tokens, 3 s so far
+[strata] thinking: 2 of max 256 tokens, 2.6 tok/s, 4 s
+[strata] thinking: 160 of max 256 tokens, 90.0 tok/s, 5 s
+[strata] done: 256 tokens in 6 s (112.1 tok/s) (length, cancel=False)
+[strata] the reply reached max tokens while still thinking, so it has no answer: a thinking budget (reasoning_budget_tokens, in the request or in strata-<model>.json for every request) leaves room to answer
+[strata] reading the prompt: 3,072 of 42,370 tokens, 1 s so far
+[strata] reading the prompt: 6,144 of 42,370 tokens, 2 s so far
+[strata] reading the prompt: 9,216 of 42,370 tokens, 3 s so far
+[strata] reading the prompt: 12,288 of 42,370 tokens, 4 s so far
+[strata] reading the prompt: 15,360 of 42,370 tokens, 5 s so far
+[strata] reading the prompt: 18,432 of 42,370 tokens, 6 s so far
+[strata] reading the prompt: 21,504 of 42,370 tokens, 7 s so far
+[strata] reading the prompt: 24,576 of 42,370 tokens, 8 s so far
+[strata] reading the prompt: 27,648 of 42,370 tokens, 9 s so far
+[strata] reading the prompt: 30,720 of 42,370 tokens, 10 s so far
+[strata] reading the prompt: 33,536 of 42,370 tokens, 11 s so far
+[strata] reading the prompt: 36,352 of 42,370 tokens, 12 s so far
+[strata] reading the prompt: 38,912 of 42,370 tokens, 13 s so far
+[strata] reading the prompt: 41,472 of 42,370 tokens, 14 s so far
+[strata] thinking: 92 of max 256 tokens, 147.5 tok/s, 16 s
+[strata] done: 256 tokens in 16 s (162.7 tok/s) (length, cancel=False)
+[strata] the reply reached max tokens while still thinking, so it has no answer: a thinking budget (reasoning_budget_tokens, in the request or in strata-<model>.json for every request) leaves room to answer
+[strata] reading the prompt: 3,072 of 42,399 tokens, 1 s so far
+[strata] reading the prompt: 6,144 of 42,399 tokens, 2 s so far
+[strata] reading the prompt: 8,960 of 42,399 tokens, 3 s so far
+[strata] reading the prompt: 11,776 of 42,399 tokens, 4 s so far
+[strata] reading the prompt: 14,848 of 42,399 tokens, 5 s so far
+[strata] reading the prompt: 17,664 of 42,399 tokens, 6 s so far
+[strata] reading the prompt: 20,480 of 42,399 tokens, 7 s so far
+[strata] reading the prompt: 23,552 of 42,399 tokens, 8 s so far
+[strata] reading the prompt: 26,624 of 42,399 tokens, 9 s so far
+[strata] reading the prompt: 29,440 of 42,399 tokens, 10 s so far
+[strata] reading the prompt: 32,256 of 42,399 tokens, 12 s so far
+[strata] reading the prompt: 35,072 of 42,399 tokens, 13 s so far
+[strata] reading the prompt: 37,888 of 42,399 tokens, 14 s so far
+[strata] reading the prompt: 40,704 of 42,399 tokens, 15 s so far
+[strata] thinking: 43 of max 256 tokens, 134.4 tok/s, 16 s
+[strata] thinking: 189 of max 256 tokens, 142.9 tok/s, 17 s
+[strata] done: 256 tokens in 17 s (147.4 tok/s) (length, cancel=False)
+[strata] the reply reached max tokens while still thinking, so it has no answer: a thinking budget (reasoning_budget_tokens, in the request or in strata-<model>.json for every request) leaves room to answer
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

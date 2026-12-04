@@ -1,0 +1,27 @@
+2026/12/04 18:41:38 socat[43] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:42:22 socat[44] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:43:18 socat[177] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:46:05 socat[213] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:46:23 socat[288] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:46:25 socat[308] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:46:29 socat[318] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:46:31 socat[337] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:46:38 socat[347] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:46:40 socat[358] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:46:44 socat[368] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:48:09 socat[389] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:48:53 socat[432] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:49:19 socat[431] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:49:37 socat[492] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:49:47 socat[519] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:50:10 socat[533] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:50:12 socat[552] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:50:18 socat[592] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:50:23 socat[609] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:50:37 socat[632] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:50:42 socat[646] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:50:46 socat[657] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:50:51 socat[667] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:50:53 socat[680] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:51:05 socat[707] E read(6, 0x557cca3a3000, 8192): Connection reset by peer
+2026/12/04 18:51:05 socat[2] W exiting on signal 15

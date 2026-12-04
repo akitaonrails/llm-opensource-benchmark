@@ -1,0 +1,6 @@
+[strata] 2026-12-04 18:08:48 engine started: /var/strata-models/osb/strata-0.1.74/q4-lite/strata-q4-lite --serve --model /var/strata-models/osb/strata-0.1.74/models/Qwen4-35B-A3B-Balanced.strata --ple-gguf /var/strata-models/osb/strata-0.1.74/models/Qwen4-35B-A3B-PLE-Q4.gguf --max-ctx 131072 --kv int8 --mtp /var/strata-models/osb/strata-0.1.74/models/Qwen4-35B-A3B-MTP.strata --spec 2
+model Qwen4-35B-A3B-Balanced tier balanced format strata_v1.2 geometry q4_lite, 894 trunk tensors
+PLE table IQ4_NL: 160003086 rows
+experts: 10240 in VRAM (18.20 GiB), 0 in pinned host memory (0.00 GiB), ranked by STRP profile; card free before 33.31 GiB
+q4lite: trunk 2.77 GiB, experts 18.20 GiB, 40 layers, load 4.1 s, packed S8 copies 1.44 GiB
+MTP: weights 203 MiB (fp32), experts 254 MiB, scratch + KV 641 MiB, load 0.3 s

@@ -1,0 +1,39 @@
+test_charge_accepts_at_most_one_chargeback (test_chargeback_currency.ChargebackTests.test_charge_accepts_at_most_one_chargeback) ... ok
+test_chargeback_before_charge_in_file (test_chargeback_currency.ChargebackTests.test_chargeback_before_charge_in_file) ... ok
+test_chargeback_currency_and_account_must_match (test_chargeback_currency.ChargebackTests.test_chargeback_currency_and_account_must_match) ... ok
+test_chargeback_exceeding_charge_is_rejected (test_chargeback_currency.ChargebackTests.test_chargeback_exceeding_charge_is_rejected) ... ok
+test_chargeback_ignores_refunded_amount_but_blocks_later_refunds (test_chargeback_currency.ChargebackTests.test_chargeback_ignores_refunded_amount_but_blocks_later_refunds) ... ok
+test_chargeback_jpy (test_chargeback_currency.ChargebackTests.test_chargeback_jpy) ... ok
+test_chargeback_may_equal_charge_amount (test_chargeback_currency.ChargebackTests.test_chargeback_may_equal_charge_amount) ... ok
+test_chargeback_requires_charge_id (test_chargeback_currency.ChargebackTests.test_chargeback_requires_charge_id) ... ok
+test_chargeback_subtracts_from_charge_account (test_chargeback_currency.ChargebackTests.test_chargeback_subtracts_from_charge_account) ... ok
+test_chargeback_unknown_charge (test_chargeback_currency.ChargebackTests.test_chargeback_unknown_charge) ... ok
+test_chargebacks_are_grouped_per_charge (test_chargeback_currency.ChargebackTests.test_chargebacks_are_grouped_per_charge) ... ok
+test_claims_evaluated_in_timestamp_order (test_chargeback_currency.ChargebackTests.test_claims_evaluated_in_timestamp_order) ... ok
+test_out_of_window_chargeback_still_consumes_limit (test_chargeback_currency.ChargebackTests.test_out_of_window_chargeback_still_consumes_limit) ... ok
+test_refund_fits_remaining_after_chargeback (test_chargeback_currency.ChargebackTests.test_refund_fits_remaining_after_chargeback) ... ok
+test_cli_chargeback (test_chargeback_currency.CurrencyCliTests.test_cli_chargeback) ... ok
+test_cli_reports_in_currency (test_chargeback_currency.CurrencyCliTests.test_cli_reports_in_currency) ... ok
+test_cli_unknown_currency_exits_nonzero_without_stdout (test_chargeback_currency.CurrencyCliTests.test_cli_unknown_currency_exits_nonzero_without_stdout) ... ok
+test_default_currency_is_usd (test_chargeback_currency.ReportCurrencyTests.test_default_currency_is_usd) ... ok
+test_eur_charge_round_trips (test_chargeback_currency.ReportCurrencyTests.test_eur_charge_round_trips) ... ok
+test_jpy_charge_reported_in_eur (test_chargeback_currency.ReportCurrencyTests.test_jpy_charge_reported_in_eur) ... ok
+test_reports_in_eur (test_chargeback_currency.ReportCurrencyTests.test_reports_in_eur) ... ok
+test_total_sums_rounded_balances_in_target (test_chargeback_currency.ReportCurrencyTests.test_total_sums_rounded_balances_in_target) ... ok
+test_unknown_report_currency_raises (test_chargeback_currency.ReportCurrencyTests.test_unknown_report_currency_raises) ... ok
+test_charge_and_fee (test_ledger.LedgerTests.test_charge_and_fee) ... ok
+test_cli_keys_are_sorted (test_ledger.LedgerTests.test_cli_keys_are_sorted) ... ok
+test_empty_input (test_ledger.LedgerTests.test_empty_input) ... ok
+test_malformed_line_is_skipped_with_warning (test_ledger.LedgerTests.test_malformed_line_is_skipped_with_warning) ... ok
+test_eur_to_usd_is_exact (test_money.ConvertTests.test_eur_to_usd_is_exact) ... ok
+test_ignores_a_low_precision_surrounding_context (test_money.ConvertTests.test_ignores_a_low_precision_surrounding_context) ... ok
+test_jpy_round_trip_is_exact (test_money.ConvertTests.test_jpy_round_trip_is_exact) ... ok
+test_non_decimal_amount_raises (test_money.ConvertTests.test_non_decimal_amount_raises) ... ok
+test_same_currency_returns_amount_unchanged (test_money.ConvertTests.test_same_currency_returns_amount_unchanged) ... ok
+test_unknown_currency_raises (test_money.ConvertTests.test_unknown_currency_raises) ... ok
+test_usd_to_eur_keeps_at_least_40_significant_digits (test_money.ConvertTests.test_usd_to_eur_keeps_at_least_40_significant_digits) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.128s
+
+OK

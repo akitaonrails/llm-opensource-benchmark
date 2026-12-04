@@ -1,0 +1,32 @@
+{
+  "arch": "qwen4exp_q4_lite",
+  "exe": "/home/akitaonrails/Projects/local-llm/strata-0.1.74/q4-lite/strata-q4-lite",
+  "lib_dirs": [
+    "/home/akitaonrails/Projects/local-llm/strata-0.1.74/q4-lite"
+  ],
+  "args": [
+    "--model",
+    "/home/akitaonrails/Projects/local-llm/strata-0.1.74/models/Qwen4-35B-A3B-Balanced.strata",
+    "--ple-gguf",
+    "/home/akitaonrails/Projects/local-llm/strata-0.1.74/models/Qwen4-35B-A3B-PLE-Q4.gguf",
+    "--max-ctx",
+    "131072",
+    "--kv",
+    "int8",
+    "--vram-reserve",
+    "4608"
+  ],
+  "qwen4_mtp": "/home/akitaonrails/Projects/local-llm/strata-0.1.74/models/Qwen4-35B-A3B-MTP.strata",
+  "qwen4_mtp_mode": "on",
+  "effort": "high",
+  "thinking": "on",
+  "drafting": "off",
+  "cwd": "/home/akitaonrails/Projects/local-llm/strata-0.1.74/control",
+  "tokenizer": "/home/akitaonrails/Projects/local-llm/strata-0.1.74/qwen4-tokenizer/tokenizer",
+  "model_name": "qwen4-35b-a3b-balanced",
+  "log": "/home/akitaonrails/Projects/llm-opensource-benchmark/results/strata-qwen4-balanced.engine.log",
+  "port": 18082,
+  "backend": "cuda",
+  "host": "127.0.0.1",
+  "open_browser": false
+}

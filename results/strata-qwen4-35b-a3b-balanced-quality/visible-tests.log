@@ -1,0 +1,25 @@
+test_basic_summary (test_logstats.LogstatsTests.test_basic_summary) ... ok
+test_cli_key_order_is_deterministic (test_logstats.LogstatsTests.test_cli_key_order_is_deterministic) ... ok
+test_empty_input_has_zero_error_rate (test_logstats.LogstatsTests.test_empty_input_has_zero_error_rate) ... ok
+test_malformed_json_is_skipped_with_warning (test_logstats.LogstatsTests.test_malformed_json_is_skipped_with_warning) ... ok
+test_timezone_offsets_compare_as_instants (test_logstats.LogstatsTests.test_timezone_offsets_compare_as_instants) ... ok
+test_until_is_exclusive (test_logstats.LogstatsTests.test_until_is_exclusive) ... ok
+test_cli_bounds_still_apply (test_regression.CliRegressionTests.test_cli_bounds_still_apply) ... ok
+test_cli_excludes_health_and_keeps_output_contract (test_regression.CliRegressionTests.test_cli_excludes_health_and_keeps_output_contract) ... ok
+test_all_health_records_yield_empty_summary (test_regression.HealthExclusionTests.test_all_health_records_yield_empty_summary) ... ok
+test_exact_health_path_is_excluded (test_regression.HealthExclusionTests.test_exact_health_path_is_excluded) ... ok
+test_health_records_do_not_affect_error_rate_or_bounds (test_regression.HealthExclusionTests.test_health_records_do_not_affect_error_rate_or_bounds) ... ok
+test_only_exact_match_is_excluded (test_regression.HealthExclusionTests.test_only_exact_match_is_excluded) ... ok
+test_p95_is_nearest_rank_not_interpolated (test_regression.NearestRankPercentileTests.test_p95_is_nearest_rank_not_interpolated) ... ok
+test_p95_is_null_when_nothing_selected (test_regression.NearestRankPercentileTests.test_p95_is_null_when_nothing_selected) ... ok
+test_p95_is_order_independent (test_regression.NearestRankPercentileTests.test_p95_is_order_independent) ... ok
+test_p95_rank_at_twenty_records (test_regression.NearestRankPercentileTests.test_p95_rank_at_twenty_records) ... ok
+test_p95_uses_selected_records_only (test_regression.NearestRankPercentileTests.test_p95_uses_selected_records_only) ... ok
+test_single_record_p95 (test_regression.NearestRankPercentileTests.test_single_record_p95) ... ok
+test_parser_is_lazy_and_warns_per_malformed_line (test_regression.StreamingTests.test_parser_is_lazy_and_warns_per_malformed_line) ... ok
+test_summarize_accepts_lazy_iterables (test_regression.StreamingTests.test_summarize_accepts_lazy_iterables) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.090s
+
+OK

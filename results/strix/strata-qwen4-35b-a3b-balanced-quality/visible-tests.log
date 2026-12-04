@@ -1,0 +1,23 @@
+test_basic_summary (test_logstats.LogstatsTests.test_basic_summary) ... ok
+test_cli_key_order_is_deterministic (test_logstats.LogstatsTests.test_cli_key_order_is_deterministic) ... ok
+test_empty_input_has_zero_error_rate (test_logstats.LogstatsTests.test_empty_input_has_zero_error_rate) ... ok
+test_malformed_json_is_skipped_with_warning (test_logstats.LogstatsTests.test_malformed_json_is_skipped_with_warning) ... ok
+test_timezone_offsets_compare_as_instants (test_logstats.LogstatsTests.test_timezone_offsets_compare_as_instants) ... ok
+test_until_is_exclusive (test_logstats.LogstatsTests.test_until_is_exclusive) ... ok
+test_peak_memory_does_not_scale_with_record_count (test_regression.BoundedMemoryTests.test_peak_memory_does_not_scale_with_record_count) ... ok
+test_cli_excludes_health_and_reports_nearest_rank_p95 (test_regression.CliRegressionTests.test_cli_excludes_health_and_reports_nearest_rank_p95) ... ok
+test_exact_health_path_is_excluded (test_regression.HealthExclusionTests.test_exact_health_path_is_excluded) ... ok
+test_health_failures_do_not_affect_error_rate (test_regression.HealthExclusionTests.test_health_failures_do_not_affect_error_rate) ... ok
+test_only_health_records_yields_empty_summary (test_regression.HealthExclusionTests.test_only_health_records_yields_empty_summary) ... ok
+test_similar_paths_are_included (test_regression.HealthExclusionTests.test_similar_paths_are_included) ... ok
+test_fractional_rank_rounds_up (test_regression.NearestRankP95Tests.test_fractional_rank_rounds_up) ... ok
+test_nearest_rank_ignores_far_tail (test_regression.NearestRankP95Tests.test_nearest_rank_ignores_far_tail) ... ok
+test_no_linear_interpolation (test_regression.NearestRankP95Tests.test_no_linear_interpolation) ... ok
+test_p95_excludes_health_latencies (test_regression.NearestRankP95Tests.test_p95_excludes_health_latencies) ... ok
+test_rank_is_ceil_of_quantile_times_count (test_regression.NearestRankP95Tests.test_rank_is_ceil_of_quantile_times_count) ... ok
+test_single_record_returns_its_latency (test_regression.NearestRankP95Tests.test_single_record_returns_its_latency) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.237s
+
+OK

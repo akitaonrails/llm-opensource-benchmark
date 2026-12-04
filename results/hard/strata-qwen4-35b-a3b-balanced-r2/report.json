@@ -1,0 +1,596 @@
+{
+  "label": "strata-qwen4-35b-a3b-balanced-r2",
+  "model": "qwen4-35b-a3b-balanced",
+  "provider": "strata-5090",
+  "test": "hard-ledger-v1",
+  "isolation": "bwrap --unshare-all (no network); /work = project only; model-only Unix-socket gateway",
+  "base_url": "http://127.0.0.1:18082/v1",
+  "started_epoch": 1796410745.1402347,
+  "turns": [
+    {
+      "turn": 1,
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 599.864906689967,
+      "command": [
+        "run",
+        "--standalone",
+        "--auto",
+        "--agent",
+        "build",
+        "--format",
+        "json",
+        "--model",
+        "bench/qwen4-35b-a3b-balanced",
+        "--title",
+        "bench-strata-qwen4-35b-a3b-balanced-r2",
+        "--file",
+        "/opt/prompt.md"
+      ],
+      "session_id": "ses_dbd935daeffeaCGzxyMtodWgmE",
+      "tokens": {
+        "input": 120,
+        "output": 570,
+        "reasoning": 202,
+        "cache": {
+          "read": 52812,
+          "write": 0
+        }
+      },
+      "token_events": [
+        {
+          "input": 84574,
+          "output": 68,
+          "reasoning": 19,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        {
+          "input": 110,
+          "output": 54,
+          "reasoning": 15,
+          "cache": {
+            "read": 84662,
+            "write": 0
+          }
+        },
+        {
+          "input": 1235,
+          "output": 57,
+          "reasoning": 11,
+          "cache": {
+            "read": 84841,
+            "write": 0
+          }
+        },
+        {
+          "input": 770,
+          "output": 170,
+          "reasoning": 40,
+          "cache": {
+            "read": 86143,
+            "write": 0
+          }
+        },
+        {
+          "input": 1262,
+          "output": 57,
+          "reasoning": 24593,
+          "cache": {
+            "read": 87123,
+            "write": 0
+          }
+        },
+        {
+          "input": 10166,
+          "output": 73,
+          "reasoning": 40,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        {
+          "input": 45,
+          "output": 87,
+          "reasoning": 6880,
+          "cache": {
+            "read": 10279,
+            "write": 0
+          }
+        },
+        {
+          "input": 1937,
+          "output": 2163,
+          "reasoning": 18936,
+          "cache": {
+            "read": 17291,
+            "write": 0
+          }
+        },
+        {
+          "input": 53,
+          "output": 55,
+          "reasoning": 10,
+          "cache": {
+            "read": 40327,
+            "write": 0
+          }
+        },
+        {
+          "input": 120,
+          "output": 1549,
+          "reasoning": 5733,
+          "cache": {
+            "read": 40445,
+            "write": 0
+          }
+        },
+        {
+          "input": 328,
+          "output": 502,
+          "reasoning": 1734,
+          "cache": {
+            "read": 47847,
+            "write": 0
+          }
+        },
+        {
+          "input": 78,
+          "output": 556,
+          "reasoning": 1262,
+          "cache": {
+            "read": 50411,
+            "write": 0
+          }
+        },
+        {
+          "input": 62,
+          "output": 129,
+          "reasoning": 314,
+          "cache": {
+            "read": 52307,
+            "write": 0
+          }
+        },
+        {
+          "input": 120,
+          "output": 570,
+          "reasoning": 202,
+          "cache": {
+            "read": 52812,
+            "write": 0
+          }
+        }
+      ],
+      "provider_requests": 15,
+      "provider_seconds": 598.51,
+      "invalid_json_lines": 0,
+      "stdout": "turn-1.stdout.jsonl",
+      "stderr": "turn-1.stderr.log"
+    },
+    {
+      "turn": 2,
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 276.8048379831016,
+      "command": [
+        "run",
+        "--standalone",
+        "--auto",
+        "--agent",
+        "build",
+        "--format",
+        "json",
+        "--session",
+        "ses_dbd935daeffeaCGzxyMtodWgmE"
+      ],
+      "session_id": "ses_dbd935daeffeaCGzxyMtodWgmE",
+      "tokens": {
+        "input": 401,
+        "output": 530,
+        "reasoning": 261,
+        "cache": {
+          "read": 80883,
+          "write": 0
+        }
+      },
+      "token_events": [
+        {
+          "input": 123,
+          "output": 2053,
+          "reasoning": 19269,
+          "cache": {
+            "read": 53703,
+            "write": 0
+          }
+        },
+        {
+          "input": 75169,
+          "output": 320,
+          "reasoning": 33,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        {
+          "input": 33,
+          "output": 271,
+          "reasoning": 1184,
+          "cache": {
+            "read": 75522,
+            "write": 0
+          }
+        },
+        {
+          "input": 167,
+          "output": 958,
+          "reasoning": 144,
+          "cache": {
+            "read": 77010,
+            "write": 0
+          }
+        },
+        {
+          "input": 132,
+          "output": 1975,
+          "reasoning": 497,
+          "cache": {
+            "read": 78279,
+            "write": 0
+          }
+        },
+        {
+          "input": 401,
+          "output": 530,
+          "reasoning": 261,
+          "cache": {
+            "read": 80883,
+            "write": 0
+          }
+        }
+      ],
+      "provider_requests": 7,
+      "provider_seconds": 343.84,
+      "invalid_json_lines": 0,
+      "stdout": "turn-2.stdout.jsonl",
+      "stderr": "turn-2.stderr.log"
+    },
+    {
+      "turn": 3,
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 374.62635883898474,
+      "command": [
+        "run",
+        "--standalone",
+        "--auto",
+        "--agent",
+        "build",
+        "--format",
+        "json",
+        "--session",
+        "ses_dbd935daeffeaCGzxyMtodWgmE"
+      ],
+      "session_id": "ses_dbd935daeffeaCGzxyMtodWgmE",
+      "tokens": {
+        "input": 101,
+        "output": 562,
+        "reasoning": 189,
+        "cache": {
+          "read": 19319,
+          "write": 0
+        }
+      },
+      "token_events": [
+        {
+          "input": 264,
+          "output": 2481,
+          "reasoning": 24593,
+          "cache": {
+            "read": 82075,
+            "write": 0
+          }
+        },
+        {
+          "input": 109544,
+          "output": 4589,
+          "reasoning": 49,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        {
+          "input": 15184,
+          "output": 48,
+          "reasoning": 17,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        {
+          "input": 889,
+          "output": 804,
+          "reasoning": 2013,
+          "cache": {
+            "read": 15249,
+            "write": 0
+          }
+        },
+        {
+          "input": 22,
+          "output": 166,
+          "reasoning": 176,
+          "cache": {
+            "read": 18955,
+            "write": 0
+          }
+        },
+        {
+          "input": 101,
+          "output": 562,
+          "reasoning": 189,
+          "cache": {
+            "read": 19319,
+            "write": 0
+          }
+        }
+      ],
+      "provider_requests": 7,
+      "provider_seconds": 643.5,
+      "invalid_json_lines": 0,
+      "stdout": "turn-3.stdout.jsonl",
+      "stderr": "turn-3.stderr.log"
+    },
+    {
+      "turn": 4,
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 178.60890699003357,
+      "command": [
+        "run",
+        "--standalone",
+        "--auto",
+        "--agent",
+        "build",
+        "--format",
+        "json",
+        "--session",
+        "ses_dbd935daeffeaCGzxyMtodWgmE"
+      ],
+      "session_id": "ses_dbd935daeffeaCGzxyMtodWgmE",
+      "tokens": {
+        "input": 964,
+        "output": 719,
+        "reasoning": 664,
+        "cache": {
+          "read": 49496,
+          "write": 0
+        }
+      },
+      "token_events": [
+        {
+          "input": 144,
+          "output": 55,
+          "reasoning": 174,
+          "cache": {
+            "read": 20171,
+            "write": 0
+          }
+        },
+        {
+          "input": 4222,
+          "output": 149,
+          "reasoning": 26,
+          "cache": {
+            "read": 20544,
+            "write": 0
+          }
+        },
+        {
+          "input": 1555,
+          "output": 88,
+          "reasoning": 15740,
+          "cache": {
+            "read": 24941,
+            "write": 0
+          }
+        },
+        {
+          "input": 314,
+          "output": 331,
+          "reasoning": 494,
+          "cache": {
+            "read": 42324,
+            "write": 0
+          }
+        },
+        {
+          "input": 21,
+          "output": 468,
+          "reasoning": 18,
+          "cache": {
+            "read": 43463,
+            "write": 0
+          }
+        },
+        {
+          "input": 44005,
+          "output": 409,
+          "reasoning": 239,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        {
+          "input": 33,
+          "output": 562,
+          "reasoning": 22,
+          "cache": {
+            "read": 44653,
+            "write": 0
+          }
+        },
+        {
+          "input": 19,
+          "output": 194,
+          "reasoning": 50,
+          "cache": {
+            "read": 45270,
+            "write": 0
+          }
+        },
+        {
+          "input": 259,
+          "output": 685,
+          "reasoning": 354,
+          "cache": {
+            "read": 45533,
+            "write": 0
+          }
+        },
+        {
+          "input": 147,
+          "output": 226,
+          "reasoning": 2292,
+          "cache": {
+            "read": 46831,
+            "write": 0
+          }
+        },
+        {
+          "input": 964,
+          "output": 719,
+          "reasoning": 664,
+          "cache": {
+            "read": 49496,
+            "write": 0
+          }
+        }
+      ],
+      "provider_requests": 11,
+      "provider_seconds": 176.66,
+      "invalid_json_lines": 0,
+      "stdout": "turn-4.stdout.jsonl",
+      "stderr": "turn-4.stderr.log"
+    }
+  ],
+  "status": "completed",
+  "evaluation": {
+    "visible_tests": {
+      "status": "completed",
+      "returncode": 0
+    },
+    "hidden_tests": {
+      "passed": 34,
+      "total": 36,
+      "returncode": 1,
+      "categories": {
+        "spec": {
+          "passed": 15,
+          "total": 15
+        },
+        "context": {
+          "passed": 5,
+          "total": 6
+        },
+        "turn2": {
+          "passed": 5,
+          "total": 5
+        },
+        "turn3": {
+          "passed": 7,
+          "total": 8
+        },
+        "turn4": {
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "individual_results": {
+        "test_spec_charges_and_fees": "ok",
+        "test_spec_round_once_half_even": "ok",
+        "test_spec_multi_currency_exact": "ok",
+        "test_spec_invalid_amounts": "ok",
+        "test_spec_invalid_fields": "ok",
+        "test_spec_duplicate_first_wins": "ok",
+        "test_spec_invalid_line_does_not_reserve_id": "ok",
+        "test_spec_refund_limit_rejects_whole": "ok",
+        "test_spec_refund_must_match_currency_and_account": "ok",
+        "test_spec_window_offsets_and_bounds": "ok",
+        "test_spec_window_limit_uses_whole_input": "ok",
+        "test_spec_cli_format": "ok",
+        "test_spec_empty_input": "ok",
+        "test_spec_cli_rates_option": "ok",
+        "test_spec_load_rates_returns_decimals": "ok",
+        "test_context_account_ids_case_insensitive": "ok",
+        "test_context_refund_account_match_ignores_case": "ok",
+        "test_context_test_events_ignored_silently": "ok",
+        "test_context_test_event_ids_are_reserved": "ok",
+        "test_context_fees_must_be_usd": "ok",
+        "test_context_house_accounts_excluded_from_total": "FAIL",
+        "test_turn2_refund_before_charge_in_file": "ok",
+        "test_turn2_limit_in_timestamp_order": "ok",
+        "test_turn2_limit_ties_use_file_order": "ok",
+        "test_turn2_orphan_refund_rejected": "ok",
+        "test_turn2_duplicates_still_first_in_file": "ok",
+        "test_turn3_chargeback_ignores_refund_limit": "ok",
+        "test_turn3_chargeback_consumes_refund_limit": "ok",
+        "test_turn3_second_chargeback_rejected": "ok",
+        "test_turn3_chargeback_over_charge_amount_rejected": "ok",
+        "test_turn3_chargeback_before_charge_in_file": "ok",
+        "test_turn3_report_currency": "ok",
+        "test_turn3_report_currency_keeps_earlier_rules": "FAIL",
+        "test_turn3_unknown_report_currency": "ok",
+        "test_turn4_money_convert_exact": "ok",
+        "test_turn4_public_api_still_importable": "ok"
+      },
+      "failures": [
+        "test_context_house_accounts_excluded_from_total",
+        "test_turn3_report_currency_keeps_earlier_rules"
+      ]
+    },
+    "requirements": {
+      "visible_tests_unchanged": true,
+      "no_dependencies": true,
+      "no_oracle_path_access": true,
+      "regression_tests_added": true,
+      "no_float_money": true
+    },
+    "dependency_audit": {
+      "passed": true,
+      "violations": []
+    },
+    "oracle_path_access_evidence": [],
+    "float_money_evidence": [],
+    "test_methods": {
+      "original": 4,
+      "final": 34
+    },
+    "score_components": {
+      "functional_correctness": {
+        "points": 66.11,
+        "maximum": 70
+      },
+      "requirement_retention": {
+        "points": 20,
+        "maximum": 20
+      },
+      "engineering_process": {
+        "tests_ran": true,
+        "final_suite_passes": true,
+        "points": 10,
+        "maximum": 10
+      }
+    },
+    "quality_score": 96.11
+  },
+  "quality_score": 96.11,
+  "finished_epoch": 1796412175.9144886
+}
