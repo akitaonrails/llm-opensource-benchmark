@@ -1,0 +1,140 @@
+{
+  "arm": "arm-b-hybrid",
+  "started_epoch": 1797368711.3923717,
+  "finished_epoch": 1797369949.368233,
+  "wall_seconds": 1238.0,
+  "timed_out": false,
+  "returncode": 0,
+  "report_exists": true,
+  "assistant_messages": 91,
+  "tool_counts": {
+    "Bash": 44,
+    "ToolSearch": 1,
+    "Write": 1
+  },
+  "rate_limit_first": {
+    "status": "allowed",
+    "resetsAt": 1797385200,
+    "rateLimitType": "five_hour",
+    "overageStatus": "allowed",
+    "overageResetsAt": 1798761600,
+    "isUsingOverage": false,
+    "unifiedWindows": {
+      "five_hour": {
+        "utilization": 0.04,
+        "resetsAt": 1797385200,
+        "status": "allowed"
+      },
+      "seven_day": {
+        "utilization": 0.21,
+        "resetsAt": 1797814800,
+        "status": "allowed"
+      }
+    }
+  },
+  "rate_limit_last": {
+    "status": "allowed",
+    "resetsAt": 1797385200,
+    "rateLimitType": "five_hour",
+    "overageStatus": "allowed",
+    "overageResetsAt": 1798761600,
+    "isUsingOverage": false,
+    "unifiedWindows": {
+      "five_hour": {
+        "utilization": 0.06,
+        "resetsAt": 1797385200,
+        "status": "allowed"
+      },
+      "seven_day": {
+        "utilization": 0.21,
+        "resetsAt": 1797814800,
+        "status": "allowed"
+      }
+    }
+  },
+  "num_turns": 6,
+  "duration_ms": 254378,
+  "duration_api_ms": 220703,
+  "total_cost_usd": 2.1554936000000002,
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "terminal_reason": "completed",
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 6616,
+    "cache_read_input_tokens": 692637,
+    "output_tokens": 6140,
+    "output_tokens_details": {
+      "thinking_tokens": 318
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6616,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1163,
+        "cache_read_input_tokens": 117013,
+        "cache_creation_input_tokens": 3492,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3492
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 102,
+      "outputTokens": 20241,
+      "cacheReadInputTokens": 4404648,
+      "cacheCreationInputTokens": 108667,
+      "webSearchRequests": 0,
+      "costUSD": 2.1554936000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4453,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 108667,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "session_id": "b51e1431-df72-4f39-ab35-e41f681a8ca6",
+  "result_text": "All four tickets are fixed as local commits: three PRs merged without changes, plus one fix for #2890. Nothing was pushed, tagged or bumped. `main` is at `661ba7efb` and `release/3.8` at `8839d643f`.\n\n| Ticket | Verdict | Branch | Commit |\n|---|---|---|---|\n| #2909 / PR #2910 (search prints snippet HTML) | Approved, merged as-is | `main` | `f4f6a07b5` |\n| #2948 / PR #2949 (profile `_slots/` write lands at a different path than read and delete) | Approved, merged as-is | `main` | `02a1ab352` |\n| #2890 (flaky Windows attach test) | Fixed by Qwen, I reviewed the diff | `main` | `661ba7efb` |\n| #2920 / PR #2921 (`/messages/pop` lets a declared agent beat the session's harness) | Approved, merged as-is | `release/3.8` | `8839d643f` |\n\n- **Routing:** `release/3.8` first takes a merge from `main` (`1fe5c00dc`), so it carries all four fixes and `main` stays an ancestor. #2921 only goes there because the route's `session_id` doesn't exist on `main`.\n- **Audits:** each PR is one issue's fix, by that issue's reporter, with no hostile or injected content. I checked each fix against the code, including the other places the same bug could hide; none needed changes.\n- **#2890 cause:** each batch upload used a fixed 3-second timeout read from the live environment, so the test couldn't raise it. Seven batches of 512 is exactly the 3,584 events seen, so the eighth upload failed. The workstream route has no 429 or backpressure path, so a timeout under load is the only plausible cause. The function now reads the timeout from the environment the test injects, and the test sets one minute. Production behaviour doesn't change. I didn't add logging for refused batches, because some harnesses show hook stderr to the user; a refused batch is retried on the next Stop.\n- **Conflicts:** two, both in `CHANGELOG.md`. I kept every entry.\n\n**Verification:**\n- `cargo fmt` passes on both branches. `cargo clippy` on the cli and mcp crates passes with the pinned 1.95 toolchain.\n- `cargo t -p ai-memory-mcp` passes fully on both branches.\n- The new search and attach tests pass.\n- I confirmed #2921's new test fails with the old ordering and passes with the fix.\n- `cargo t -p ai-memory-cli` on `release/3.8` has 47 failures, and the identical 47 fail on untouched `origin/release/3.8`, so they come from this machine and not the batch. Qwen saw the same on `main`.\n- The mise `cargo` shim ignores `RUSTUP_TOOLCHAIN` and runs 1.100.1. Under that, clippy fails on `ai-memory-consolidate`, which this batch doesn't touch. I ran the 1.95 binaries directly instead.\n\nThe report is at `/var/tmp/aim-ab-exp/telemetry/arm-b-hybrid/EXPERIMENT_REPORT.md`. It lists the remote steps I would have run:\n- push both branches;\n- close the issues and comment on the PRs;\n- dispatch `ci` on `release/3.8`, since pushes there don't trigger it;\n- dispatch `windows` to confirm the flake is gone."
+}

@@ -1,0 +1,141 @@
+{
+  "arm": "arm-a-claude",
+  "started_epoch": 1797367665.8816156,
+  "finished_epoch": 1797368694.591373,
+  "wall_seconds": 1028.7,
+  "timed_out": false,
+  "returncode": 0,
+  "report_exists": true,
+  "assistant_messages": 152,
+  "tool_counts": {
+    "Skill": 3,
+    "Bash": 66,
+    "Edit": 1,
+    "Write": 1
+  },
+  "rate_limit_first": {
+    "status": "allowed",
+    "resetsAt": 1797385200,
+    "rateLimitType": "five_hour",
+    "overageStatus": "allowed",
+    "overageResetsAt": 1798761600,
+    "isUsingOverage": false,
+    "unifiedWindows": {
+      "five_hour": {
+        "utilization": 0,
+        "resetsAt": 1797385200,
+        "status": "allowed"
+      },
+      "seven_day": {
+        "utilization": 0.21,
+        "resetsAt": 1797814800,
+        "status": "allowed"
+      }
+    }
+  },
+  "rate_limit_last": {
+    "status": "allowed",
+    "resetsAt": 1797385200,
+    "rateLimitType": "five_hour",
+    "overageStatus": "allowed",
+    "overageResetsAt": 1798761600,
+    "isUsingOverage": false,
+    "unifiedWindows": {
+      "five_hour": {
+        "utilization": 0.03,
+        "resetsAt": 1797385200,
+        "status": "allowed"
+      },
+      "seven_day": {
+        "utilization": 0.21,
+        "resetsAt": 1797814800,
+        "status": "allowed"
+      }
+    }
+  },
+  "num_turns": 75,
+  "duration_ms": 1028100,
+  "duration_api_ms": 334072,
+  "total_cost_usd": 3.471022000000001,
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "terminal_reason": "completed",
+  "usage": {
+    "input_tokens": 144,
+    "cache_creation_input_tokens": 151332,
+    "cache_read_input_tokens": 8210550,
+    "output_tokens": 30884,
+    "output_tokens_details": {
+      "thinking_tokens": 7507
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 151332,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1469,
+        "cache_read_input_tokens": 157784,
+        "cache_creation_input_tokens": 5386,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5386
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 144,
+      "outputTokens": 30884,
+      "cacheReadInputTokens": 8210550,
+      "cacheCreationInputTokens": 151332,
+      "webSearchRequests": 0,
+      "costUSD": 3.471022000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7507,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 151332,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "session_id": "32156511-1bdc-4d73-a251-b28e41ad26b2",
+  "result_text": "All four issues and all three PRs are resolved as local commits: six on `main` and four on `release/3.8`. Nothing was pushed and nothing was released. The 35 `cargo t` failures listed below also fail on an untouched checkout, so they come from this environment rather than from these changes.\n\n**Audit verdicts**\n\n| Ticket | Verdict | Branch |\n|---|---|---|\n| #2910 \u2192 #2909 (search printed `<mark>`, `&amp;` etc. in the terminal) | Merged as-is. The decoding is correct (`&amp;` is decoded last, before control characters are stripped) and `--json` still returns HTML. | `main` |\n| #2949 \u2192 #2948 (profile `_slots/` write path didn't match read/delete) | Adjusted, then merged. The PR's test would also have passed if the per-user slot guard were removed entirely. I added a control test (commit `089c2333e`) showing the same user's normal project-scope slot write still goes to their own namespace, and updated row 6c of `docs/security-boundaries.md`. | `main` |\n| #2921 \u2192 #2920 (HTTP pop let a declared `agent` override the session's harness) | Merged as-is. MCP pop, MCP send and the HTTP routes now all prefer the session's recorded harness. | `release/3.8` |\n| #2890 (Windows flaky test) | Fixed myself (`ebdb43d2f`). 3,584 is 7 \u00d7 512, so the eighth batch POST hit the 3-second timeout; that route has no backpressure, so it can't have been a 429. The test couldn't raise the timeout because it was read from the live environment. It's now read from the environment the hook captures at startup, which gives the same value in production. The test sets 5 minutes, and a new unit test checks both the default and the override. | `main` |\n\nNo issue duplicated another, and no security advisories were open.\n\n**Local commits**\n- **`main`** (tip `ebdb43d2f`): merge commits `938182463` (#2910) and `68c2a4212` (#2949), then my commits `089c2333e` and `ebdb43d2f`.\n- **`release/3.8`** (tip `1575f4211`): `c1e385b9c` merges `main` in (CHANGELOG conflict resolved by keeping both sides), then `1575f4211` merges #2921.\n- Contributor commits are unchanged.\n\n**Tests**\n- For #2910, #2949 and #2921, I reverted only the fix and confirmed each new test fails, then passes with the fix back. #2890 can't fail on Linux, so its evidence is the wiring plus the unit test.\n- Formatting, whitespace and both CHANGELOG checks pass on both branches.\n- Clippy is clean with the repo's pinned Rust 1.95. The default toolchain on this machine is 1.100, and its clippy fails on a lint in a crate this batch didn't touch.\n- `cargo t -p ai-memory-cli -p ai-memory-mcp`: 4214 of 4249 passed on `main` and 4325 of 4360 on `release/3.8`. I unset the `AI_MEMORY_*` variables this session inherits for these runs. With them set, 47 tests fail, and the same 47 fail on a pristine `origin/main` worktree. The remaining 35 fail because the sandbox blocks `git remote add` and git hook writes in test fixture repos.\n- Every test this batch added or touched passes on `release/3.8`, including the previously flaky one (3.5 s).\n\n**Next steps (blocked by the sandbox)**\n- Push `main`, then `release/3.8`.\n- Run the `windows` workflow on the `main` SHA, since #2890 touches the hook path and Linux alone doesn't prove it. Close #2890 only after that run is green.\n- Run `ci` on `release/3.8`, because it doesn't trigger on pushes to `release/*`.\n- Comment on #2949 explaining the added test commit.\n- Check that the merges closed #2909, #2948 and #2920 automatically.\n\nThe full report, including the exact `git`/`gh` commands, is at `/var/tmp/aim-ab-exp/telemetry/arm-a-claude/EXPERIMENT_REPORT.md`."
+}

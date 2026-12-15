@@ -70,6 +70,7 @@ the harness, configs and results.
 Caveat: the coding tests cover small Python projects with up to about 85k tokens of context. Very long contexts and large codebases weren't tested.
 
 Full numbers and discussion: **[docs/results.md](docs/results.md)**.
+Hybrid commercial-orchestrator + local-Qwen4 maintainer workflow A/B study: **[docs/hybrid-orchestration.md](docs/hybrid-orchestration.md)**.
 
 ## What the tests are
 
@@ -113,7 +114,7 @@ Each run writes a `report.json` with the score, the result of every hidden test,
 | [`bench/hard_reference/`](bench/hard_reference) | reference solution that shows the hard canary is passable |
 | [`configs/`](configs) | Strata and Basalt server configs used on each machine |
 | [`results/`](results) | every run's report and logs; Basalt runs are in [`results/basalt`](results/basalt) |
-| [`docs/`](docs) | [results](docs/results.md), [methodology](docs/methodology.md), [setup](docs/setup.md) |
+| [`docs/`](docs) | [results](docs/results.md), [methodology](docs/methodology.md), [setup](docs/setup.md), [hybrid-orchestration](docs/hybrid-orchestration.md) |
 
 Run folders leave out bulky files: the model's copy of the project, raw opencode streams and the long prompts. Add `--print-prompt` to a `bench/hard_canary.py` command to print the long prompt again.
 

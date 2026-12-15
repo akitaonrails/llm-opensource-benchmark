@@ -1,0 +1,18 @@
+- STATUS: DONE
+- BRANCH_AND_COMMIT: `main` @ `661ba7efb` (`test(hook): let the attach catch-up test raise the batch request timeout (Fixes #2890)`), working tree clean, nothing pushed
+- CHANGES:
+  - `crates/ai-memory-cli/src/commands/hook.rs` (only file touched):
+    - Added private `attach_request_timeout(runtime_env)` helper next to `incremental_drain_threshold` — reads `AI_MEMORY_HOOK_HANDOFF_TIMEOUT_MINUTES` from the captured `RuntimeEnv` via `handoff_timeout_from`, with the required doc comment.
+    - In `sync_attached_claude_transcript`: compute `let request_timeout = attach_request_timeout(runtime_env);` once before the poll; replaced all 4 in-function `handoff_timeout()` sites (`post_attach_poll` + 3× `post_workstream_finish`) with `request_timeout`. All `handoff_timeout()` uses outside the function untouched. Production behavior identical (`RuntimeEnv::from_process` captures the full process env).
+    - Test: `hook_attach_claude_stop_and_session_end_catch_up_over_4096_events` now injects `("AI_MEMORY_HOOK_HANDOFF_TIMEOUT_MINUTES", "1")` into its `RuntimeEnv` (with the #2890 comment); that `env` is the one cloned into every hook invocation of the test (verified — no other `RuntimeEnv` built there).
+    - New unit test `attach_request_timeout_reads_the_captured_env`: empty env → `DEFAULT_HANDOFF_TIMEOUT` (3 s); `"2"` → 120 s (verified `env_minutes`/`parse_minutes` semantics: positive whole minutes, clamped at 60).
+- VERIFICATION:
+  - `cargo t -p ai-memory-cli -E 'test(/attach/)'` → PASS (9/9)
+  - `cargo t -p ai-memory-cli --lib commands::hook` → PASS (402/402, includes new unit test and the updated catch-up test)
+  - `cargo t -p ai-memory-cli` → 94 failing tests, but the failing-test list is **byte-identical to clean `main`** (diffed via stash/baseline runs): all 94 are pre-existing environment failures (git-remote/identity/config lib tests + one `jail_toggles_e2e` test, individually reproduced on clean `main`); zero regressions from this change
+  - `cargo fmt --all -- --check` → PASS
+  - `cargo clippy -p ai-memory-cli --all-targets -- -D warnings` → PASS under the project-pinned toolchain (`rust-toolchain.toml` = 1.95; ran `RUSTUP_TOOLCHAIN=1.95 cargo clippy ...`). With the environment's active toolchain (1.100.1, via mise shim) it fails identically on clean `main`: new 1.100 lint `clippy::chunks_exact_to_as_chunks` in `crates/ai-memory-consolidate/src/auto_improve_schedule.rs:756` — out of Work Order scope, not caused by this change.
+- NOTES:
+  - Toolchain mismatch is worth a reviewer glance: `rust-toolchain.toml` pins 1.95 but this machine's active toolchain is 1.100.1, so the literal clippy command fails on untouched `main`. No action taken since fixing `ai-memory-consolidate` is out of scope.
+  - The catch-up test's env now also affects the initial `session-start`/poll requests in that test (same captured env) — harmless: it only raises timeouts, and all 9 attach tests pass.
+  - The flake fix is wiring-level: on an unloaded runner the test would pass even without the fix; the injected 60 s timeout is what makes it deterministic on loaded Windows runners. The new unit test locks in the helper's env-read contract.
