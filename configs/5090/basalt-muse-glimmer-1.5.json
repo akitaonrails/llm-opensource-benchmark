@@ -1,0 +1,19 @@
+{
+  "engine": {
+    "vram-reserve-mib": 4608
+  },
+  "models": [
+    {
+      "alias": "muse-glimmer-1.5-30b-nvfp4",
+      "gpu": "0",
+      "kv": "int8",
+      "max-context": 131072,
+      "model": "/home/akitaonrails/Projects/local-llm/basalt-v0.10-muse/models/Muse-Glimmer-1.5-30B-NVFP4.basalt"
+    }
+  ],
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18082
+  },
+  "version": 2
+}

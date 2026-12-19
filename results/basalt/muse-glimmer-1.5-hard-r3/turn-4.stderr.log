@@ -1,0 +1,3 @@
+2026/12/19 14:08:38 socat[101] E read(6, 0x56417a9ea000, 8192): Connection reset by peer
+2026/12/19 14:08:45 socat[113] E read(6, 0x56417a9ea000, 8192): Connection reset by peer
+2026/12/19 14:08:55 socat[2] W exiting on signal 15

@@ -38,6 +38,8 @@ def toolchain_binds() -> tuple[list[tuple[Path, str]], list[str], dict[str, str]
         path_parts.append("/opt/ruby/bin")
 
     go_dir = Path.home() / ".local/share/mise/installs/go/1.27.4"
+    if not go_dir.is_dir():
+        go_dir = Path.home() / ".local/share/mise/installs/go/1.27"
     if go_dir.is_dir():
         binds.append((go_dir, "/opt/go"))
         path_parts.append("/opt/go/bin")

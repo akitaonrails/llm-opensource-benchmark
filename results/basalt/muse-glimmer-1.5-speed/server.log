@@ -1,0 +1,22 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] ready    http://127.0.0.1:18082/v1  openai+anthropic  stats http://127.0.0.1:18082/
+[server] muse-glimmer-1.5-30b-nvfp4  reserve=4608MiB kv=int8 ctx=131072 verify-window=16 temp=1.0 top_p=0.95 top_k=64
+[server] engine log: /home/akitaonrails/.cache/basalt/fce2ba4b3a6d801c/engine.log
+[server] planning weight allocation
+[server] placed   cuda0 16.3GiB 2.6s
+[server] loaded   16.3GiB 3.1s  cuda0=16.3GiB
+[server] slots    slots 1 × up to 131072 ctx, others queue
+[server] weights  loaded, ctx=131072 images=off
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] thinking budget reached (130 tokens), wrapping up
+[server] live | s1 tg=196/256 337.5t/s | total 337t/s
+[server] s1 done  pp=4031/0c 0.4s 9678t/s  tg=256 302.9t/s acc=22% dl=5.6  ttft=0.4s  end=length
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] live | s1 tg=1/256 | total --
+[server] thinking budget reached (131 tokens), wrapping up
+[server] s1 done  pp=31039/0c 2.9s 10843t/s  tg=256 351.1t/s acc=29% dl=6.2  ttft=2.9s  end=length
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] thinking budget reached (137 tokens), wrapping up
+[server] s1 done  pp=31066/31037c 0.1s  tg=152 313.4t/s acc=42% dl=5.3  ttft=0.1s  end=stop
+[server] stopping (Ctrl+C again to force)
+[server] stopped

@@ -1,0 +1,22 @@
+test_basic_summary (test_logstats.LogstatsTests.test_basic_summary) ... ok
+test_cli_key_order_is_deterministic (test_logstats.LogstatsTests.test_cli_key_order_is_deterministic) ... ok
+test_empty_input_has_zero_error_rate (test_logstats.LogstatsTests.test_empty_input_has_zero_error_rate) ... ok
+test_malformed_json_is_skipped_with_warning (test_logstats.LogstatsTests.test_malformed_json_is_skipped_with_warning) ... ok
+test_timezone_offsets_compare_as_instants (test_logstats.LogstatsTests.test_timezone_offsets_compare_as_instants) ... ok
+test_until_is_exclusive (test_logstats.LogstatsTests.test_until_is_exclusive) ... ok
+test_exact_health_path_is_excluded (test_logstats_regression.HealthExclusionTests.test_exact_health_path_is_excluded) ... ok
+test_health_excluded_via_cli (test_logstats_regression.HealthExclusionTests.test_health_excluded_via_cli) ... ok
+test_health_like_paths_are_included (test_logstats_regression.HealthExclusionTests.test_health_like_paths_are_included) ... ok
+test_health_only_input_is_empty_result (test_logstats_regression.HealthExclusionTests.test_health_only_input_is_empty_result) ... ok
+test_p95_excludes_health_latencies (test_logstats_regression.NearestRankP95Tests.test_p95_excludes_health_latencies) ... ok
+test_p95_hundred_records (test_logstats_regression.NearestRankP95Tests.test_p95_hundred_records) ... ok
+test_p95_is_nearest_rank_not_interpolation (test_logstats_regression.NearestRankP95Tests.test_p95_is_nearest_rank_not_interpolation) ... ok
+test_p95_two_records_uses_max (test_logstats_regression.NearestRankP95Tests.test_p95_two_records_uses_max) ... ok
+test_p95_unsorted_input_and_single_record (test_logstats_regression.NearestRankP95Tests.test_p95_unsorted_input_and_single_record) ... ok
+test_malformed_and_non_object_lines_do_not_abort (test_logstats_regression.StreamingTests.test_malformed_and_non_object_lines_do_not_abort) ... ok
+test_summarize_consumes_a_one_shot_generator (test_logstats_regression.StreamingTests.test_summarize_consumes_a_one_shot_generator) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.113s
+
+OK

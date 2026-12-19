@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "task": "16-repo-order-service",
+  "category": "repository-scale",
+  "language": "python",
+  "correctness": 100.0,
+  "passed": null,
+  "total": null,
+  "by_tag": {
+    "pricing": "20/20",
+    "inventory": "11/11",
+    "validation": "12/12",
+    "idempotency": "6/6",
+    "atomicity": "5/5",
+    "receipt": "5/5"
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 93.74,
+  "provider_requests": 23,
+  "completion_tokens": 25552,
+  "prompt_tokens": 457781
+}

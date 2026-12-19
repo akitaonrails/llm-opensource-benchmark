@@ -142,3 +142,12 @@ Arm B took `20.6 min` vs Arm A's `17.1 min` (`+20.3%`). Claude's own API time dr
    - **Standalone OpenCode config (`--standalone --archived --auto` with `mcp: {}`):** Prevents global MCP schemas from bloating Qwen4's prompt (`3.5k` vs `19k` cold tokens) and prevents worker sessions from polluting live `ai-memory` or interactive session lists.
    - **Exclusive GPU lock (`flock`):** Serializes local workers so `llama-server`'s single 380K KV slot (`--parallel 1`) is never thrashed.
    - **Audit-rigor firewall:** Instruct the orchestrator never to skimp on `pr-audit` / `iss-audit` checks, and to route `[SHOULD-FIX]` test/doc polish commits to Qwen4 rather than skipping them.
+
+---
+
+## 6. Subsequent Local Worker Upgrade: `Muse Glimmer 1.5` (`30B NVFP4` + `DFlash-2`, Basalt `v0.10-dev`)
+
+After completing this experiment, we benchmarked Meta's **`Muse Glimmer 1.5` (`30B` dense `NVFP4` + `DFlash-2` 16-token block speculation)** on Basalt `v0.10-dev` and replaced the live `127.0.0.1:8080` `Qwen4-35B-A3B` container with `local/basalt:muse-glimmer-1.5` ([`results.md`](results.md)). That upgrade directly shifts two bottlenecks measured in Section 4:
+
+1. **Closing the `+3.5 min` local worker wall-clock gap:** `Muse Glimmer 1.5` decodes at `297–343 tok/s` (`371–437 tok/s` peak on code/tool turns vs Qwen4's `198–239 tok/s`), emits **`61–74%` fewer reasoning/output tokens** (`30.7 min` / `292k` tok vs Qwen4's `63.0 min` / `747k` tok across `benchmark-v3`; `4.2 min` vs `18.7 min` on the hard canary), and scored **`100.0` (`99.96` unrounded)** across all 18 `benchmark-v3` tasks.
+2. **Coarser Work Orders & medium-horizon resilience:** Because `Muse Glimmer 1.5` activates all `30B` dense parameters on every token (`10×` Qwen4's `3B` active MoE slice), keeps 13 full global NoPE attention layers in **`524,288` (`512K`) `int8` KV** (`~715K` Qwen4-equivalent tokens given its `26.7%` denser 202k BPE tokenizer), and runs **4 concurrent continuous-batching slots (`max-running: 4`)**, it holds multi-file invariants significantly longer before compaction (`100.0` [59/59] on the 16-file `16-repo-order-service`, `99.3` [144/145] in `2.5 min` on the 37-file `17-marketplace-app`). Frontier models (Opus, Codex, Gemini Pro) still own untrusted audit judgment and 10-ticket cross-branch triage, while `delegate_qwen.py` now dispatches to `basalt-5090/muse-glimmer-1.5-30b-nvfp4` on `127.0.0.1:8080/v1` and can accept larger multi-file Work Orders per turn.

@@ -1,0 +1,16 @@
+{
+  "label": "basalt-muse-glimmer-1.5",
+  "model": "muse-glimmer-1.5-30b-nvfp4",
+  "base_url": "http://127.0.0.1:18082/v1",
+  "command": [
+    "/home/akitaonrails/Projects/local-llm/basalt-v0.10-muse/bin/basalt",
+    "serve",
+    "--config",
+    "/home/akitaonrails/Projects/llm-opensource-benchmark/configs/5090/basalt-muse-glimmer-1.5.json"
+  ],
+  "started_epoch": 1797688300.2828612,
+  "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+  "python": "3.12.12",
+  "reserve_mib": 4096,
+  "status": "starting"
+}
