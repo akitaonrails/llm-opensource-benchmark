@@ -118,8 +118,7 @@ The `jesdga/Qwen3.8-Flash-Next-Basalt` packs already embed the vision projector 
 - `"vision": "dynamic"` — the image encoder runs inside the engine on the main GPU, borrowing expert-cache
   slots only while it reads an image (no resident VRAM cost; load is per-image). `"cpu"` or a GPU number
   (sidecar via `bin/basalt-vision`) are the other modes; booleans are refused.
-- `"lazy": false` — **`lazy: true` turns vision off** (it brings up a text-only API and loads on first
-  request). `idle-unload` is fine: it re-spawns the engine with the same `--vision` setting.
+- `"lazy": false` on Basalt `v0.2.x`–`v0.5.x` (where `lazy: true` dropped image input). **On Basalt `v0.10+`, `"lazy": true` preserves `"vision": "dynamic"` (images + FFmpeg video)** while starting unloaded at `0 MB` VRAM and waking on the first request (`--lazy` only drops external sidecar encoders). `idle-unload` also preserves `--vision` across unload/reload cycles.
 
 A minimal vision-enabled serving config (`~/.config/basalt/qwen-iq3_s.json` on this box, port 8080, also
 carrying the refusal-direction control vector):
@@ -137,7 +136,12 @@ This survives `idle-unload`: after the engine unloads and the next request reloa
 
 ### Running it as a user service
 
-Live serving on this machine now runs `Qwen4-35B-A3B UD-IQ4_NL` + Vision (`mmproj-BF16.gguf`) in the hardened `local/llamacpp:qwen4` Docker container managed by `~/Projects/local-llm/llamacpp/compose.yaml` and supervised by `~/.config/systemd/user/llamacpp.service` (`docker compose up -d`). Configured via `~/.config/llamacpp/qwen4.ini` (`llama-server --models-preset`), it serves `qwen4-35b-a3b-ud-iq4_nl` on `127.0.0.1:8080` at **380K (`389,120`) context** (`q4_0` KV, `n-cpu-moe = 1`, `--no-mmproj-offload`; ~29.6 GiB VRAM total after load, ~30.4 GiB peak on a 361K-token needle test that answered correctly at ~4.3K tok/s prompt processing; raised from 256K on 2026-12-06), starts unloaded at boot (`load-on-startup = false`), and sleeps/frees VRAM after 30 idle minutes (`sleep-idle-seconds = 1800`). See `~/Projects/local-llm/README.md` for the container recipe and hardening details.
+Live serving on this machine now runs **`Muse Glimmer 1.5` (`30B NVFP4` + `DFlash-2` + 50-layer ViT-G/14 vision/video)** in the hardened `local/basalt:muse-glimmer-1.5` Docker container (Basalt `v0.10-dev` `3119e43` + CUDA 13 + FFmpeg 9) managed by `~/Projects/local-llm/basalt/compose.yaml` and supervised by `~/.config/systemd/user/basalt.service` (`docker compose up -d`, replacing the earlier `llamacpp.service` / `local/llamacpp:qwen4` container). Configured via `~/.config/basalt/muse-glimmer-1.5.json` (`version: 2`), it serves `muse-glimmer-1.5-30b-nvfp4` on `127.0.0.1:8080` (`/v1/chat/completions`, `/v1/responses`, `/v1/messages`) with:
+
+- **`524,288` (`512K`) `int8` KV cache** (`~715K` Qwen4-equivalent tokens via its 202k BPE tokenizer; `6.9 KiB/tok` across the 13 global NoPE layers + fixed `156 MiB` across the 39 sliding-window layers), **`4` concurrent continuous-batching slots** (`max-running: 4`), `spec: 16` (`DFlash-2`), `fit-max-tokens: true`, `answer-room: "auto"`, and `vram-reserve-mib: 4608` (**`~9.7 GiB` free desktop VRAM** while loaded, `0 GB` host RAM offload).
+- **Dynamic image + video vision** (`vision: "dynamic"`, `media-cache: true`, `0 MB` standing ViT VRAM between media requests).
+- **On-demand lifecycle:** `lazy: true` (`0 MB` VRAM and `0 MB` model RAM at boot; wakes on first request in `~3–6 s`) and `idle-unload: 1800` (unloads back to `0 MB` VRAM/RAM after 30 idle minutes).
+- **OpenCode integration (`~/.config/opencode/opencode.json`):** exposed under provider `basalt-5090` as `basalt-5090/muse-glimmer-1.5-30b-nvfp4` (`524,288` context, `32,768` output, `text`/`image`/`video` input modalities, `low`/`medium`/`high`/`xhigh` reasoning variants), and set as the default local worker for `/local-qwen` (`delegate_qwen.py`). See `~/Projects/local-llm/README.md` for the container recipe and network/filesystem hardening details.
 
 ## Building packs
 
@@ -206,7 +210,7 @@ The Strix normally hosts the non-coding benchmark's IQ3_S server on port 18081. 
 - **Out-of-memory killer:** `systemd-oomd` kills the whole tmux scope under memory pressure. Run long batches detached with `setsid nohup`.
 - **Remote launches:** `cd dir && setsid server &` over ssh keeps ssh's pipes open, so ssh never returns. Use `cd dir; setsid server > log 2>&1 < /dev/null &`.
 - **Killing processes:** `pkill -f pattern` can match the shell that runs it. Kill by PID or process group instead.
-- **"server was started without image input (--vision)":** the server is text-only. Vision is off by default and `lazy: true` disables it outright; set `"vision": "dynamic"` and `"lazy": false` (see [Image input](#image-input-vision)). The projector is already in the pack, so no `--vision-mmproj` is needed.
+- **"server was started without image input (--vision)":** the server is text-only. Vision is off by default; set `"vision": "dynamic"` (on Basalt `v0.2.x`–`v0.5.x`, also set `"lazy": false`; on Basalt `v0.10+`, `"lazy": true` works alongside `"vision": "dynamic"` — see [Image input](#image-input-vision)). The projector is already in the pack, so no `--vision-mmproj` is needed.
 - **`.basalt version 1, this build reads version 2`:** the engine was upgraded across the format bump (v0.2.x) but the pack is still v1. Migrate it with `tools/migrations/basalt_v1_to_v2.py` (see [Engine version / pack format](#basalt-on-the-5090)); it does not re-quantize.
 - **`hf download --include "UD-IQ4_NL/*" "mmproj-BF16.gguf"` skips `--include`:** `huggingface_hub` treats extra arguments after `--include <pattern>` as explicit positional filenames and logs `Ignoring '--include' since filenames have been explicitly set`. Pass `--include` once per pattern (`--include "UD-IQ4_NL/*" --include "mmproj-BF16.gguf"`) or run separate commands.
 - **`llama-server` auto-parallel slots & Qwen4 `reasoning_effort`:** pass `-np 1` explicitly so `-c 131072` allocates the full 131k context to a single slot rather than splitting across auto-parallel slots; also avoid sending `{"chat_template_kwargs": {"reasoning_effort": "off"}}` alone to Qwen4's Jinja template (causes HTTP 500 in `llama-server`).
