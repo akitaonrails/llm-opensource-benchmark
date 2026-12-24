@@ -107,7 +107,13 @@ def run_task_in_sandbox(task_dir: Path, out_dir: Path, *, base_url: str, model: 
             "bench": {
                 "npm": "@ai-sdk/openai-compatible",
                 "name": "bench",
-                "options": {"baseURL": f"http://127.0.0.1:{sandbox.BRIDGE_PORT}/v1", "apiKey": "local"},
+                "options": {
+                    "baseURL": f"http://127.0.0.1:{sandbox.BRIDGE_PORT}/v1",
+                    "apiKey": "local",
+                    "timeout": int(timeout * 1000),
+                    "headerTimeout": int(timeout * 1000),
+                    "chunkTimeout": int(min(timeout, 600) * 1000),
+                },
                 "models": {
                     model: {
                         "name": model,

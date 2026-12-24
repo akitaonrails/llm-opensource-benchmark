@@ -1,0 +1,25 @@
+test_charge_and_fee (test_ledger.LedgerTests.test_charge_and_fee) ... ok
+test_cli_keys_are_sorted (test_ledger.LedgerTests.test_cli_keys_are_sorted) ... ok
+test_empty_input (test_ledger.LedgerTests.test_empty_input) ... ok
+test_malformed_line_is_skipped_with_warning (test_ledger.LedgerTests.test_malformed_line_is_skipped_with_warning) ... ok
+test_charge_accepts_at_most_one_chargeback (test_regressions.ChargebackTests.test_charge_accepts_at_most_one_chargeback) ... ok
+test_chargeback_before_charge_matches_later_charge (test_regressions.ChargebackTests.test_chargeback_before_charge_matches_later_charge) ... ok
+test_chargeback_consumes_refundable_amount_for_later_refunds (test_regressions.ChargebackTests.test_chargeback_consumes_refundable_amount_for_later_refunds) ... ok
+test_chargeback_exceeding_charge_is_rejected (test_regressions.ChargebackTests.test_chargeback_exceeding_charge_is_rejected) ... ok
+test_chargeback_must_match_and_reference_known_charge (test_regressions.ChargebackTests.test_chargeback_must_match_and_reference_known_charge) ... ok
+test_chargeback_not_limited_by_remaining_refundable_amount (test_regressions.ChargebackTests.test_chargeback_not_limited_by_remaining_refundable_amount) ... ok
+test_refund_and_chargeback_evaluated_in_timestamp_order (test_regressions.ChargebackTests.test_refund_and_chargeback_evaluated_in_timestamp_order) ... ok
+test_timestamp_tie_broken_by_file_order (test_regressions.ChargebackTests.test_timestamp_tie_broken_by_file_order) ... ok
+test_convert_exact_terminating_result (test_regressions.MoneyConversionTests.test_convert_exact_terminating_result) ... ok
+test_convert_returns_unrounded_decimal_with_at_least_40_digits (test_regressions.MoneyConversionTests.test_convert_returns_unrounded_decimal_with_at_least_40_digits) ... ok
+test_engine_uses_money_module_conversion (test_regressions.MoneyConversionTests.test_engine_uses_money_module_conversion) ... ok
+test_cli_supports_report_currency (test_regressions.ReportCurrencyTests.test_cli_supports_report_currency) ... ok
+test_cli_unknown_report_currency_fails_without_stdout (test_regressions.ReportCurrencyTests.test_cli_unknown_report_currency_fails_without_stdout) ... ok
+test_reconcile_rejects_unknown_report_currency (test_regressions.ReportCurrencyTests.test_reconcile_rejects_unknown_report_currency) ... ok
+test_reports_balances_in_target_currency (test_regressions.ReportCurrencyTests.test_reports_balances_in_target_currency) ... ok
+test_target_currency_rounds_once_half_even (test_regressions.ReportCurrencyTests.test_target_currency_rounds_once_half_even) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.105s
+
+OK

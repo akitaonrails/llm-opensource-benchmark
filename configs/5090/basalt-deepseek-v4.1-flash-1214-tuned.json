@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18082,
+    "totals-file": "/home/akitaonrails/Projects/llm-opensource-benchmark/results/basalt/deepseek-v4.1-flash-1214.totals.json"
+  },
+  "engine": {
+    "vram-reserve-mib": 4608,
+    "ram-reserve-mib": 8192,
+    "fit-max-tokens": true,
+    "answer-room": "auto",
+    "conversation-cache-mib": 1024,
+    "conversation-cache-page-lock": "off"
+  },
+  "models": [
+    {
+      "alias": "deepseek-v4.1-flash-1214",
+      "model": "/home/akitaonrails/Projects/local-llm/basalt/models/DeepSeek-V4.1-Flash-1214-STQ-1.750bpw-v2.basalt",
+      "gpu": "0",
+      "kv": "fp8",
+      "ple-io": "direct",
+      "max-context": 262144,
+      "max-running": 2,
+      "route-prior": 0.1,
+      "route-tail-skip": 5
+    }
+  ]
+}

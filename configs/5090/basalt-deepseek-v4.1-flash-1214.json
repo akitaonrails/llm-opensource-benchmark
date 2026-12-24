@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18082
+  },
+  "engine": {
+    "vram-reserve-mib": 4608,
+    "ram-reserve-mib": 10240
+  },
+  "models": [
+    {
+      "alias": "deepseek-v4.1-flash-1214",
+      "model": "/home/akitaonrails/Projects/local-llm/basalt/models/DeepSeek-V4.1-Flash-1214-STQ-1.750bpw-v2.basalt",
+      "gpu": "0",
+      "kv": "fp8",
+      "ple-io": "direct",
+      "max-context": 131072
+    }
+  ]
+}

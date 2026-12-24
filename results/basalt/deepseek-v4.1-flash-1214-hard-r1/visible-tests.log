@@ -1,0 +1,24 @@
+test_charge_and_fee (test_ledger.LedgerTests.test_charge_and_fee) ... ok
+test_cli_keys_are_sorted (test_ledger.LedgerTests.test_cli_keys_are_sorted) ... ok
+test_empty_input (test_ledger.LedgerTests.test_empty_input) ... ok
+test_malformed_line_is_skipped_with_warning (test_ledger.LedgerTests.test_malformed_line_is_skipped_with_warning) ... ok
+test_charge_accepts_only_one_chargeback_in_timestamp_order (test_regressions.ChargebackTests.test_charge_accepts_only_one_chargeback_in_timestamp_order) ... ok
+test_chargeback_consumes_refundable_amount_but_is_not_capped_by_it (test_regressions.ChargebackTests.test_chargeback_consumes_refundable_amount_but_is_not_capped_by_it) ... ok
+test_chargeback_exceeding_charge_amount_is_rejected (test_regressions.ChargebackTests.test_chargeback_exceeding_charge_amount_is_rejected) ... ok
+test_chargeback_must_match_charge_account_and_currency (test_regressions.ChargebackTests.test_chargeback_must_match_charge_account_and_currency) ... ok
+test_chargeback_subtracts_and_matches_out_of_order_charge (test_regressions.ChargebackTests.test_chargeback_subtracts_and_matches_out_of_order_charge) ... ok
+test_refunds_and_chargebacks_evaluated_in_timestamp_order (test_regressions.ChargebackTests.test_refunds_and_chargebacks_evaluated_in_timestamp_order) ... ok
+test_ties_use_file_order (test_regressions.ChargebackTests.test_ties_use_file_order) ... ok
+test_cli_reports_in_target_currency (test_regressions.CurrencyTests.test_cli_reports_in_target_currency) ... ok
+test_cli_unknown_report_currency_exits_nonzero_without_stdout (test_regressions.CurrencyTests.test_cli_unknown_report_currency_exits_nonzero_without_stdout) ... ok
+test_internal_accounts_still_excluded_from_target_total (test_regressions.CurrencyTests.test_internal_accounts_still_excluded_from_target_total) ... ok
+test_reconcile_rejects_unknown_report_currency (test_regressions.CurrencyTests.test_reconcile_rejects_unknown_report_currency) ... ok
+test_reports_in_target_currency (test_regressions.CurrencyTests.test_reports_in_target_currency) ... ok
+test_reports_jpy_with_high_precision_division (test_regressions.CurrencyTests.test_reports_jpy_with_high_precision_division) ... ok
+test_convert_is_unrounded_and_has_high_precision (test_regressions.MoneyTests.test_convert_is_unrounded_and_has_high_precision) ... ok
+test_convert_same_currency_is_exact (test_regressions.MoneyTests.test_convert_same_currency_is_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.108s
+
+OK

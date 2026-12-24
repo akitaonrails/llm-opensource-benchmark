@@ -1,0 +1,24 @@
+test_charge_and_fee (test_ledger.LedgerTests.test_charge_and_fee) ... ok
+test_cli_keys_are_sorted (test_ledger.LedgerTests.test_cli_keys_are_sorted) ... ok
+test_empty_input (test_ledger.LedgerTests.test_empty_input) ... ok
+test_malformed_line_is_skipped_with_warning (test_ledger.LedgerTests.test_malformed_line_is_skipped_with_warning) ... ok
+test_chargeback_can_match_later_charge_and_mismatch_is_rejected (test_regressions.ChargebackTests.test_chargeback_can_match_later_charge_and_mismatch_is_rejected) ... ok
+test_chargeback_may_not_exceed_charge_amount (test_regressions.ChargebackTests.test_chargeback_may_not_exceed_charge_amount) ... ok
+test_chargeback_not_limited_by_remaining_refundable_amount (test_regressions.ChargebackTests.test_chargeback_not_limited_by_remaining_refundable_amount) ... ok
+test_chargeback_subtracts_amount (test_regressions.ChargebackTests.test_chargeback_subtracts_amount) ... ok
+test_only_one_chargeback_is_accepted_per_charge (test_regressions.ChargebackTests.test_only_one_chargeback_is_accepted_per_charge) ... ok
+test_refund_chargeback_timestamp_ties_use_file_order (test_regressions.ChargebackTests.test_refund_chargeback_timestamp_ties_use_file_order) ... ok
+test_refunds_and_chargebacks_evaluated_in_timestamp_order (test_regressions.ChargebackTests.test_refunds_and_chargebacks_evaluated_in_timestamp_order) ... ok
+test_unknown_charge_and_duplicate_ids (test_regressions.ChargebackTests.test_unknown_charge_and_duplicate_ids) ... ok
+test_convert_returns_unrounded_high_precision_decimal (test_regressions.MoneyTests.test_convert_returns_unrounded_high_precision_decimal) ... ok
+test_large_amounts_are_added_and_subtracted_exactly (test_regressions.MoneyTests.test_large_amounts_are_added_and_subtracted_exactly) ... ok
+test_cli_currency_option_and_unknown_currency (test_regressions.ReportCurrencyTests.test_cli_currency_option_and_unknown_currency) ... ok
+test_reconcile_rejects_unknown_report_currency (test_regressions.ReportCurrencyTests.test_reconcile_rejects_unknown_report_currency) ... ok
+test_reconcile_reports_in_target_currency (test_regressions.ReportCurrencyTests.test_reconcile_reports_in_target_currency) ... ok
+test_reconcile_reports_jpy_with_precise_division (test_regressions.ReportCurrencyTests.test_reconcile_reports_jpy_with_precise_division) ... ok
+test_window_still_limits_balances_not_validation (test_regressions.ReportCurrencyTests.test_window_still_limits_balances_not_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.094s
+
+OK

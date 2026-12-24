@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "task": "15-observation-median",
+  "category": "algorithm-observation",
+  "language": "python",
+  "correctness": 100.0,
+  "passed": null,
+  "total": null,
+  "by_tag": {
+    "small": "46/46",
+    "big_correct": true,
+    "timed_out": false,
+    "ref_time_s": 0.1304,
+    "cand_time_s": 0.1174,
+    "perf": 100.0
+  },
+  "capped_by": null,
+  "load_error": null,
+  "failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 133.43,
+  "provider_requests": 4,
+  "completion_tokens": 2427,
+  "prompt_tokens": 28543
+}

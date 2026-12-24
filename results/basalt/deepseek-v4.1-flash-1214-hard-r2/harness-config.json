@@ -1,0 +1,44 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "bench/deepseek-v4.1-flash-1214",
+  "small_model": "bench/deepseek-v4.1-flash-1214",
+  "enabled_providers": [
+    "bench"
+  ],
+  "share": "disabled",
+  "autoupdate": false,
+  "permission": {
+    "*": "allow",
+    "task": "deny",
+    "webfetch": "deny",
+    "websearch": "deny"
+  },
+  "provider": {
+    "bench": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "bench",
+      "options": {
+        "baseURL": "http://127.0.0.1:18080/v1",
+        "apiKey": "local",
+        "timeout": 1800000,
+        "headerTimeout": 1800000,
+        "chunkTimeout": 600000
+      },
+      "models": {
+        "deepseek-v4.1-flash-1214": {
+          "name": "deepseek-v4.1-flash-1214",
+          "tool_call": true,
+          "reasoning": false,
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          }
+        }
+      }
+    }
+  }
+}

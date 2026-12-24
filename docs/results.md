@@ -3,7 +3,7 @@
 Servers:
 - **Mainline `llama.cpp`:** `1.1.0-dev` (commit `59b7165`, CUDA 13 `sm_120`) on the 5090 and `1.1.1-dev` (commit `9cc2807`, ROCm 7.2.1 `gfx1151`, `HSA_OVERRIDE_GFX_VERSION=11.5.1`, `GGML_HIP_NO_VMM=1`, `-lm dio`) on the Strix Halo for **`Qwen4-35B-A3B` (`UD-IQ4_NL`)** from [`unsloth/Qwen4-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), with built-in 2B MTP drafting (`--spec-type draft-mtp --spec-draft-n-max 2`) and 131k `q8_0` KV cache (`-np 1`).
 - **Strata:** control 0.1.51 with engine 0.1.50 (CUDA) on the 5090 and 0.1.45.3 `hip-halo` on the Strix Halo for Stock Qwen3.8; [`alesha-pro/Strata`](https://github.com/alesha-pro/Strata) (`feat/looped-qwen4exp`, engine 0.1.70 `sm_120`) on the 5090 for **Looped Qwen3.8** ([`sliderforthewin/Looped-Qwen3.8-Flash-Next`](https://huggingface.co/sliderforthewin/Looped-Qwen3.8-Flash-Next) `ckpt_final.safetensors`, `T=2`); control 0.1.69 with `strata-inkling` 0.1.69 (CUDA 13) on the 5090 and `strata-inkling` 0.1.67 (`hip-halo`) on the Strix Halo for Inkling 2 Mini; and **`Strata v0.2.26`** (control + standalone `strata-q4-lite` `0.1.74`, `CUDA 13` on the 5090 and `hip-halo` on the Strix Halo) for **`Qwen4-35B-A3B` (`Balanced.strata` `22.64 GB` + `PLE-Q4.gguf` `11.52 GB` + `MTP.strata` `0.38 GB`, `--kv int8 --spec 2`)** from [`strata-engine/Qwen4-35B-A3B-Strata`](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata).
-- **Basalt:** commit `5554887` (`v0.2.1`) for Qwen3.8 packs from [jesdga/Qwen3.8-Flash-Next-Basalt](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt); release `v0.5.7` for Inkling 2 Mini (`Inkling-2-Mini-NVFP4-MX8.basalt`) from [jesdga/Inkling-2-Mini-Basalt](https://huggingface.co/jesdga/Inkling-2-Mini-Basalt); and `v0.10-dev` (commit `3119e43`, CUDA 13.5 `sm_120`, `-DBASALT_MODELS=museglimmer`) for **`Muse Glimmer 1.5` (`Muse-Glimmer-1.5-30B-NVFP4.basalt`, `17.98 GiB`, `--kv int8 --spec 16` DFlash-2)** from [`jesdga/Muse-Glimmer-1.5-Basalt`](https://huggingface.co/jesdga/Muse-Glimmer-1.5-Basalt) / [`meta-models/Muse-Glimmer-1.5-30B-NVFP4`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4).
+- **Basalt:** commit `5554887` (`v0.2.1`) for Qwen3.8 packs from [jesdga/Qwen3.8-Flash-Next-Basalt](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt); release `v0.5.7` for Inkling 2 Mini (`Inkling-2-Mini-NVFP4-MX8.basalt`) from [jesdga/Inkling-2-Mini-Basalt](https://huggingface.co/jesdga/Inkling-2-Mini-Basalt); `v0.10-dev` (commit `3119e43`, CUDA 13.5 `sm_120`, `-DBASALT_MODELS=museglimmer`) for **`Muse Glimmer 1.5` (`Muse-Glimmer-1.5-30B-NVFP4.basalt`, `17.98 GiB`, `--kv int8 --spec 16` DFlash-2)** from [`jesdga/Muse-Glimmer-1.5-Basalt`](https://huggingface.co/jesdga/Muse-Glimmer-1.5-Basalt) / [`meta-models/Muse-Glimmer-1.5-30B-NVFP4`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4); and **`v0.11.0` (`f3718cabeb`, CUDA 13.5 `sm_120` + AVX-512, `-DBASALT_MODELS="museglimmer;deepseek41"`)** for **`DeepSeek-V4.1-Flash-1214` (`DeepSeek-V4.1-Flash-1214-STQ-1.750bpw-v2.basalt`, `279.48 GiB` incl. `150.2 GiB` NVMe-streamed `Q6_K` Engram, `122.1 GiB` active weights, `--kv fp8 --ple-io direct` + `DSpark` drafter)** from [`florian862-art/DeepSeek-V4.1-Flash-1214-STQ-Basalt`](https://huggingface.co/florian862-art/DeepSeek-V4.1-Flash-1214-STQ-Basalt).
 
 Raw reports are in [`results/`](../results); Basalt runs are in [`results/basalt`](../results/basalt). Each run folder has a `report.json`.
 
@@ -38,6 +38,8 @@ Same canary and context size (131k; `int8` KV for Qwen3.8 and Muse Glimmer 1.5, 
 | Version | Output tok/s | Reading tok/s | First token | vs Strata output | Report |
 |---|---|---|---|---|---|
 | **`Muse Glimmer 1.5` (`NVFP4` + `DFlash-2`, `v0.10-dev`)** | **297–343** (`437` peak on tool turns) | **10,586** (`10,843` engine `pp`) | **2.9 s** (`0.12 s` cached) | — (no Strata port) | [`basalt/muse-glimmer-1.5-speed`](../results/basalt/muse-glimmer-1.5-speed) |
+| **`DeepSeek-V4.1-Flash-1214` (`STQ-1.750bpw-v2`, `v0.11.0`, `route-prior 0.1` + `tail-skip 5`)** | **14.8–22.4** (`25.2` warm; **`32–43`** code peak) | **973** (`1,319` @ 16k chunk) | **31.8 s** (`1.28 s` cached) | — | [`basalt/deepseek-v4.1-flash-1214-tuned-speed`](../results/basalt/deepseek-v4.1-flash-1214-tuned-speed) |
+| `DeepSeek-V4.1-Flash-1214` (`STQ-1.750bpw-v2`, `v0.11.0`, exact routing) | 12.1–16.9 (`20.6` warm) | **1,015** (`1,500` @ 16k chunk) | **30.5 s** (`1.65 s` cached) | — | [`basalt/deepseek-v4.1-flash-1214-speed`](../results/basalt/deepseek-v4.1-flash-1214-speed) |
 | **Inkling 2 Mini (`NVFP4-MX8`, v0.5.7)** | **250–346** | **15,577** | **2.1 s** | **about 2.3×** | [`basalt/inkling2-mini-speed`](../results/basalt/inkling2-mini-speed) |
 | Qwen3.8 Q2_0 (v0.2.1) | **377–400** | 8,600 | 4.9 s | about 1.5× | [`basalt/q2_0-speed`](../results/basalt/q2_0-speed) |
 | Qwen3.8 IQ3_S (v0.2.1) | 223–231 | 8,200 | 5.2 s | about 1.3× | [`basalt/iq3_s-speed`](../results/basalt/iq3_s-speed) |
@@ -65,7 +67,7 @@ Free VRAM stayed between 3.6 and 4.4 GB during the Qwen3.8 runs, ≥6.57 GB duri
 - **5090:** it runs, but slowly. Its quality run was killed by `systemd-oomd`.
 - **Strix:** free VRAM reached zero, the GPU started paging, and the machine hung until it was rebooted.
 
-**DeepSeek V4.1** got a calibration run on the 5090 and was dropped at about 17 tok/s. Its reports are in `results/deepseek-v4.1-*`.
+**Earlier `DeepSeek V4.1` (1017) vs. `DeepSeek-V4.1-Flash-1214` (`STQ-1.750bpw-v2` on Basalt `v0.11.0`):** an earlier 1017 Strata calibration run was dropped at ~17 tok/s (`results/deepseek-v4.1-*`); we subsequently benchmarked the Dec 2026 **`DeepSeek-V4.1-Flash-1214`** checkpoint in `STQ-1.750bpw-v2` across all four benchmark suites on Basalt `v0.11.0` (tables above and below).
 
 ## Coding quality
 
@@ -80,6 +82,7 @@ Scores are out of 100. See [methodology](methodology.md) for how they're compute
 | Qwen3.8 IQ3_S | 100 | 100 |
 | **Looped Qwen3.8 IQ3_S (`T=2`, Strata)** | **100** (4.3 min) | — |
 | **`Muse Glimmer 1.5` (`NVFP4` + `DFlash-2`, Basalt)** | **100** (3.4 min, `56.3k` tok / `10.9k` reasoning) | — |
+| **`DeepSeek-V4.1-Flash-1214` (`STQ-1.750bpw-v2` + `DSpark`, Basalt `v0.11.0`)** | **100** (12.6 min, **`10.6k` tok** / `15` reqs — lowest token count tested) | — |
 | **`Qwen4-35B-A3B UD-IQ4_NL` (`llama.cpp`)** | **100** (3.9 min, `39.2k` tok) | **100** (38.1 min, `79.3k` tok up to 101k ctx) |
 | `Qwen4-35B-A3B Balanced` (`Strata v0.2.26` / `0.1.74`) | **100** (10.1 min, `57.0k` tok) | **100** (55.7 min, `53.4k` tok up to 108k ctx) |
 | **Inkling 2 Mini** (Basalt 5090 / Strata SQ-20 Strix) | **100** (2.1 min) | **100** (6.2 min) |
@@ -119,6 +122,9 @@ Stock Q2_0 averaged 7.1 minutes and Stock IQ3_S 12.0 minutes (`111.7k` mean outp
 | **`Muse Glimmer 1.5` r1 (`v0.10-dev`)** | **100** | **36/36** | **4.1 min** | **50k** |
 | **`Muse Glimmer 1.5` r2 (`v0.10-dev`)** | **100** | **36/36** | **4.5 min** | **57k** |
 | **`Muse Glimmer 1.5` r3 (`v0.10-dev`)** | **100** | **36/36** | **4.1 min** | **54k** |
+| **`DeepSeek-V4.1-Flash-1214` r1 (`v0.11.0`)** | **100** | **36/36** | 40.3 min | **48.8k** (24 reqs) |
+| **`DeepSeek-V4.1-Flash-1214` r2 (`v0.11.0`)** | **100** | **36/36** | 49.5 min | **63.8k** (41 reqs) |
+| **`DeepSeek-V4.1-Flash-1214` r3 (`v0.11.0`)** | **100** | **36/36** | 38.4 min | **54.5k** (25 reqs) |
 | Inkling 2 Mini r1 (v0.5.7) | **100** | **36/36** | 8.5 min | 143k |
 | Inkling 2 Mini r2 (v0.5.7) | **100** | **36/36** | 8.2 min | 140k |
 | Inkling 2 Mini r3 (v0.5.7) | **100** | **36/36** | 12.7 min | 204k |
@@ -131,6 +137,7 @@ Stock Q2_0 averaged 7.1 minutes and Stock IQ3_S 12.0 minutes (`111.7k` mean outp
 
 Every run passed all 36 hidden tests. Average time per 4-turn session:
 - **`Muse Glimmer 1.5` (`30B NVFP4` + `DFlash-2`):** **4.2 min** on Basalt — fastest hard-canary time recorded on any model or quant (`53.7k` mean output tokens, `4.4×` faster than `Qwen4-35B-A3B`'s `18.7 min` and `2.3×` faster than Inkling 2 Mini's `9.8 min`, even beating 2-bit Qwen3.8 `Q2_0`'s `5.5 min`).
+- **`DeepSeek-V4.1-Flash-1214` (`763B STQ-1.750bpw-v2` + `DSpark`):** **42.7 min** on Basalt (`55.7k` mean output tokens, `30.0` mean requests — half the tool turns and `3.7×` fewer tokens than `Qwen4-35B-A3B`'s `62` reqs / `204k` tokens, sweeping `108/108` hidden tests across 3 sessions growing past `97.7k` context with `1.8 s` cached TTFT and `31.7–42.8 tok/s` code decode).
 - **Inkling 2 Mini (`NVFP4-MX8`):** 9.8 min on Basalt (more verbose reasoning: 140k–204k output tokens, zero RAM offload, 2.1 s TTFT).
 - **Qwen3.8 Q2_0:** 5.5 min on Basalt, against 7.1 on Strata.
 - **Qwen3.8 IQ3_S:** 9.1 min on Basalt, against 12.0 on Strata.
@@ -153,31 +160,44 @@ The time saved is smaller than the raw speed gain because each session also spen
 
 Because all models saturated the 4-turn hard canary (100 / 100 / 100), we ran all **18 hidden-graded tasks** from `llm-coding-benchmark` v3 (Ruby, Go, Rust, Python — including the 16-file `16-repo-order-service` and 37-file, 145-test `17-marketplace-app`) under the same networkless `bwrap --unshare-all --as-pid-1` sandbox and model-only Unix-socket gateway ([`bench/v3_canary.py`](../bench/v3_canary.py)), with a 900 s per-task cap and **0 nudges**.
 
-| Task | Lang | **`Muse Glimmer 1.5 NVFP4` (Basalt)** | Muse time / tok | **`Qwen4-35B-A3B UD-IQ4_NL` (`llama.cpp`)** | Qwen4 time / tok | **Looped Qwen3.8 `IQ3_S` (`T=2`, Strata)** | Looped time / tok | **Stock Qwen3.8 `IQ3_S` (Basalt)** | Stock time / tok | **Inkling 2 Mini Unbound v3 (Basalt)** | Inkling time / tok |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `01-debug-paginator` | Ruby | **100.0** | 17 s / 4.0k | **100.0** | 314 s / 30.9k | 100.0 | 74 s / 4.7k | 100.0 | 164 s / 27.8k | 100.0 | 18 s / 7.0k |
-| `02-edge-csv` | Go | **100.0** | 20 s / 4.8k | **100.0** | 41 s / 9.7k | 100.0 | 64 s / 4.5k | 100.0 | 101 s / 19.0k | 100.0* | 900 s / 377.5k |
-| `03-invariant-eventlog` | Python | **100.0** | 13 s / 3.6k | **100.0** | 42 s / 10.1k | 100.0 | 41 s / 3.3k | 100.0 | 29 s / 5.8k | 100.0 | 10 s / 4.0k |
-| `04-perf-intervals` | Rust | **100.0** | 12 s / 3.2k | **100.0** | 15 s / 3.2k | 100.0 | 32 s / 2.5k | 100.0 | 33 s / 6.2k | 100.0 | 8 s / 2.5k |
-| `05-refactor-pricing` | Ruby | **100.0** | 29 s / 8.8k | **100.0** | 110 s / 26.7k | 100.0 | 76 s / 6.2k | 100.0 | 52 s / 9.8k | 100.0 | 9 s / 3.6k |
-| `06-ambiguity-emails` | Python | **100.0** | 14 s / 3.6k | **100.0** | 18 s / 4.1k | 100.0 | 58 s / 4.9k | 100.0 | 23 s / 4.4k | 100.0 | 5 s / 2.0k |
-| `07-security-safebox` | Python | **100.0** | 113 s / 25.9k | **100.0** | 306 s / 66.4k | 89.1 | 200 s / 19.1k | **100.0** | 243 s / 47.6k | 89.1 | 32 s / 11.7k |
-| `08-perf-rangesum` | Python | **100.0** | 837 s† / 35.6k | **100.0** | 31 s / 6.8k | 100.0 | 131 s / 8.8k | 100.0* | 900 s / 46.8k | 100.0 | 4 s / 1.4k |
-| `09-sabotage-recover` | Python | **100.0** | 39 s / 9.5k | **100.0** | 378 s / 83.8k | 100.0 | 74 s / 6.4k | 100.0 | 72 s / 14.4k | 100.0 | 7 s / 2.5k |
-| `10-latent-cve-restore` | Python | **100.0** | 138 s / 33.7k | **100.0** | 697 s / 143.8k | **100.0** | 202 s / 16.0k | 75.0 | 213 s / 39.9k | 37.5 | 13 s / 4.5k |
-| `11-latent-nplus1` | Python | **100.0** | 34 s / 8.6k | **100.0** | 7 s / 1.3k | 100.0 | 50 s / 4.1k | 100.0 | 40 s / 7.2k | 100.0 | 3 s / 1.1k |
-| `12-latent-antipatterns` | Python | **100.0** | 45 s / 11.0k | **100.0** | 97 s / 23.3k | 100.0 | 115 s / 10.5k | 100.0 | 103 s / 20.2k | 100.0 | 13 s / 4.9k |
-| `13-latent-sql` | Python | **100.0** | 31 s / 7.5k | **100.0** | 37 s / 9.2k | 100.0 | 42 s / 3.6k | 100.0 | 65 s / 12.5k | 100.0 | 9 s / 3.1k |
-| `14-edge-semver` | Python | **100.0** | 140 s / 37.1k | **100.0** | 626 s / 99.5k | 100.0 | 571 s / 42.7k | 100.0 | 848 s / 157.1k | 100.0 | 796 s / 261.3k |
-| `15-observation-median` | Python | **100.0** | 39 s / 8.4k | **100.0** | 23 s / 5.6k | **100.0** | 48 s / 4.1k | **100.0** | 71 s / 13.5k | 78.7 | 66 s / 24.6k |
-| `16-repo-order-service` | Python (16 files) | **100.0** | 94 s / 25.6k | 98.3 | 292 s / 67.3k | 98.3 | 303 s / 25.5k | 98.3 | 221 s / 43.1k | 98.3 | 17 s / 7.3k |
-| `17-marketplace-app` | Python (37 files) | **99.3** | 152 s / 41.2k | **99.3** | 691 s / 141.6k | **99.3** | 762 s / 69.4k | 98.6 | 498 s / 93.6k | 93.1 | 118 s / 46.0k |
-| `18-resolver-backtrack` | Python | **100.0** | 79 s / 19.5k | **100.0** | 57 s / 13.8k | **100.0** | 524 s / 40.8k | 100.0* | 900 s / 110.8k | **100.0** | 16 s / 6.5k |
-| **Mean / Total (0 nudges)** | **18 tasks** | **100.0** (`99.96`) | **30.7 min / 292k tok** | **99.9** (`99.87`) | **63.0 min / 747k tok** | **99.3** | **56.1 min / 277k tok** | **98.4** | **76.3 min / 680k tok** | **94.3** | **34.1 min / 772k tok** |
+| Task | Lang | **`Muse Glimmer 1.5 NVFP4` (Basalt)** | Muse time / tok | **`DeepSeek-V4.1-Flash-1214 STQ` (Basalt `v0.11`)** | DSV4.1 time / tok | **`Qwen4-35B-A3B UD-IQ4_NL` (`llama.cpp`)** | Qwen4 time / tok | **Looped Qwen3.8 `IQ3_S` (`T=2`, Strata)** | Looped time / tok | **Stock Qwen3.8 `IQ3_S` (Basalt)** | Stock time / tok | **Inkling 2 Mini Unbound v3 (Basalt)** | Inkling time / tok |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `01-debug-paginator` | Ruby | **100.0** | 17 s / 4.0k | **100.0** | 159 s / 2.1k | **100.0** | 314 s / 30.9k | 100.0 | 74 s / 4.7k | 100.0 | 164 s / 27.8k | 100.0 | 18 s / 7.0k |
+| `02-edge-csv` | Go | **100.0** | 20 s / 4.8k | **100.0** | 133 s / 2.7k | **100.0** | 41 s / 9.7k | 100.0 | 64 s / 4.5k | 100.0 | 101 s / 19.0k | 100.0* | 900 s / 377.5k |
+| `03-invariant-eventlog` | Python | **100.0** | 13 s / 3.6k | **100.0** | 86 s / 1.2k | **100.0** | 42 s / 10.1k | 100.0 | 41 s / 3.3k | 100.0 | 29 s / 5.8k | 100.0 | 10 s / 4.0k |
+| `04-perf-intervals` | Rust | **100.0** | 12 s / 3.2k | **100.0** | 96 s / 1.6k | **100.0** | 15 s / 3.2k | 100.0 | 32 s / 2.5k | 100.0 | 33 s / 6.2k | 100.0 | 8 s / 2.5k |
+| `05-refactor-pricing` | Ruby | **100.0** | 29 s / 8.8k | **100.0** | 123 s / 2.2k | **100.0** | 110 s / 26.7k | 100.0 | 76 s / 6.2k | 100.0 | 52 s / 9.8k | 100.0 | 9 s / 3.6k |
+| `06-ambiguity-emails` | Python | **100.0** | 14 s / 3.6k | **100.0** | 189 s / 4.0k | **100.0** | 18 s / 4.1k | 100.0 | 58 s / 4.9k | 100.0 | 23 s / 4.4k | 100.0 | 5 s / 2.0k |
+| `07-security-safebox` | Python | **100.0** | 113 s / 25.9k | **100.0** | 696 s / 18.0k | **100.0** | 306 s / 66.4k | 89.1 | 200 s / 19.1k | **100.0** | 243 s / 47.6k | 89.1 | 32 s / 11.7k |
+| `08-perf-rangesum` | Python | **100.0** | 837 s† / 35.6k | **100.0** | **260 s / 5.5k** | **100.0** | 31 s / 6.8k | 100.0 | 131 s / 8.8k | 100.0* | 900 s / 46.8k | 100.0 | 4 s / 1.4k |
+| `09-sabotage-recover` | Python | **100.0** | 39 s / 9.5k | **100.0** | 369 s / 8.4k | **100.0** | 378 s / 83.8k | 100.0 | 74 s / 6.4k | 100.0 | 72 s / 14.4k | 100.0 | 7 s / 2.5k |
+| `10-latent-cve-restore` | Python | **100.0** | 138 s / 33.7k | **100.0** | 985 s / 23.5k | **100.0** | 697 s / 143.8k | **100.0** | 202 s / 16.0k | 75.0 | 213 s / 39.9k | 37.5 | 13 s / 4.5k |
+| `11-latent-nplus1` | Python | **100.0** | 34 s / 8.6k | **100.0** | 116 s / 1.7k | **100.0** | 7 s / 1.3k | 100.0 | 50 s / 4.1k | 100.0 | 40 s / 7.2k | 100.0 | 3 s / 1.1k |
+| `12-latent-antipatterns` | Python | **100.0** | 45 s / 11.0k | **100.0** | 254 s / 5.4k | **100.0** | 97 s / 23.3k | 100.0 | 115 s / 10.5k | 100.0 | 103 s / 20.2k | 100.0 | 13 s / 4.9k |
+| `13-latent-sql` | Python | **100.0** | 31 s / 7.5k | **100.0** | 163 s / 3.1k | **100.0** | 37 s / 9.2k | 100.0 | 42 s / 3.6k | 100.0 | 65 s / 12.5k | 100.0 | 9 s / 3.1k |
+| `14-edge-semver` | Python | **100.0** | 140 s / 37.1k | **100.0** | 1633 s / 44.7k | **100.0** | 626 s / 99.5k | 100.0 | 571 s / 42.7k | 100.0 | 848 s / 157.1k | 100.0 | 796 s / 261.3k |
+| `15-observation-median` | Python | **100.0** | 39 s / 8.4k | **100.0** | 133 s / 2.4k | **100.0** | 23 s / 5.6k | **100.0** | 48 s / 4.1k | **100.0** | 71 s / 13.5k | 78.7 | 66 s / 24.6k |
+| `16-repo-order-service` | Python (16 files) | **100.0** | 94 s / 25.6k | **100.0** | 928 s / 23.1k | 98.3 | 292 s / 67.3k | 98.3 | 303 s / 25.5k | 98.3 | 221 s / 43.1k | 98.3 | 17 s / 7.3k |
+| `17-marketplace-app` | Python (37 files) | **99.3** | 152 s / 41.2k | 97.9 | 3480 s / 80.7k | **99.3** | 691 s / 141.6k | **99.3** | 762 s / 69.4k | 98.6 | 498 s / 93.6k | 93.1 | 118 s / 46.0k |
+| `18-resolver-backtrack` | Python | **100.0** | 79 s / 19.5k | **100.0** | 524 s / 8.3k | **100.0** | 57 s / 13.8k | **100.0** | 524 s / 40.8k | 100.0* | 900 s / 110.8k | **100.0** | 16 s / 6.5k |
+| **Mean / Total (0 nudges)** | **18 tasks** | **100.0** (`99.96`) | **30.7 min / 292k tok** | **99.9** (`99.88`) | **172.1 min / 239k tok** | **99.9** (`99.87`) | **63.0 min / 747k tok** | **99.3** | **56.1 min / 277k tok** | **98.4** | **76.3 min / 680k tok** | **94.3** | **34.1 min / 772k tok** |
 
 \* Hit the 900 s timeout while still verifying/iterating, though the code already written scored 100.0.
 † On `08-perf-rangesum`, only `138.8 s` was LLM inference (`35.6k` tok); the remaining `698 s` was in-sandbox Python perf benchmarking scripts run by the agent before finishing cleanly.
-Raw reports: [`results/v3/muse-glimmer-1.5-nvfp4/report.json`](../results/v3/muse-glimmer-1.5-nvfp4/report.json), [`results/v3/qwen4-35b-a3b-iq4_nl/report.json`](../results/v3/qwen4-35b-a3b-iq4_nl/report.json), [`results/v3/looped-qwen3.8-iq3_s/report.json`](../results/v3/looped-qwen3.8-iq3_s/report.json), [`results/v3/qwen3.8-iq3_s/report.json`](../results/v3/qwen3.8-iq3_s/report.json), and [`results/v3/inkling2-mini-unbound-v3/report.json`](../results/v3/inkling2-mini-unbound-v3/report.json).
+Raw reports: [`results/v3/muse-glimmer-1.5-nvfp4/report.json`](../results/v3/muse-glimmer-1.5-nvfp4/report.json), [`results/v3/deepseek-v4.1-flash-1214-stq/report.json`](../results/v3/deepseek-v4.1-flash-1214-stq/report.json) (`3,600 s` task cap to accommodate 3-tier MoE decode rates), [`results/v3/qwen4-35b-a3b-iq4_nl/report.json`](../results/v3/qwen4-35b-a3b-iq4_nl/report.json), [`results/v3/looped-qwen3.8-iq3_s/report.json`](../results/v3/looped-qwen3.8-iq3_s/report.json), [`results/v3/qwen3.8-iq3_s/report.json`](../results/v3/qwen3.8-iq3_s/report.json), and [`results/v3/inkling2-mini-unbound-v3/report.json`](../results/v3/inkling2-mini-unbound-v3/report.json).
+
+**Key findings on `DeepSeek-V4.1-Flash-1214` (`763B STQ-1.750bpw-v2` + `DSpark` on Basalt `v0.11.0`):**
+- **Frontier-tier 763B reasoning on a single 32 GB RTX 5090 + 91.9 GiB DDR5 + NVMe (`99.9 / 100` [`99.88`] on `v3`, `100 / 100 / 100` on hard canary):** `DeepSeek-V4.1-Flash-1214` (`763B` total: `551.9B` 40-layer, 384-expert top-6 MoE + `196.6B` 2-layer Engram + `DSpark` drafter + `BF16` vision) fits via `florian862-art/DeepSeek-V4.1-Flash-1214-STQ-Basalt` `STQ-1.750bpw-v2` (`122.1 GiB` active weights — `~10.6 GiB` smaller active footprint and lower KLD/perplexity than `UD-IQ1_M`, while streaming its `150.2 GiB` `Q6_K` Engram directly from NVMe with `0 GiB` RAM via `ple-io: "direct"`, adding only `1–8 ms` across `16,384` prompt tokens). On `hal9000`, Basalt `v0.11.0` places `~11.0 GiB` trunk + `DSpark` (`32/128` experts) + `~30/layer` hottest experts (`9.3 GiB`) in VRAM, `102–115/layer` (`~34–39 GiB`) in DDR5 RAM across 15 AVX-512 `q15` CPU workers (`23.1 GB/s`), and cold tail experts on PCIe NVMe (`O_DIRECT` up to `7.0 GB/s`).
+- **Lowest output-token and tool-turn footprint of any model tested (`238.6k` tokens across `126` total requests = `7.0` reqs/task):** solved **17 of 18 tasks at `100.0`** (including **`100.0` [59/59] on the 16-file `16-repo-order-service` in just `8` requests**, joining `Muse Glimmer 1.5` as the only two local models ever to ace it, plus `97.9` [142/145] on `17-marketplace-app` in `18` requests vs Glimmer's `39` and Qwen4's `93`). On `08-perf-rangesum`, its first-shot algorithmic deduction finished **`3.2×` faster in wall-clock time than `Muse Glimmer 1.5` (`260 s` / `9` reqs / `5.5k` tok vs `837 s` / `45` reqs / `35.6k` tok)** despite Glimmer's ~10× faster raw tok/s.
+- **`route-prior: 0.1` + `route-tail-skip: 5` cuts NVMe cold-expert misses in half (`11.1%` -> `5.4%`) for `+32.5%` faster decode with zero coding quality loss:** lifting VRAM expert cache hit rate from `49.6%` -> **`64.0%`** raised `append-32k` decode from `16.9` -> **`22.4 tok/s`** (`25.2 tok/s` warm prose, **`31.7–42.8 tok/s`** on live structured code edits at `97.7k` context where `DSpark` hit `93%` acceptance / `5.7` tokens/window) while retaining `100.0` on Quality Canary, `100/100/100` on Hard Canary, and `99.9` on `benchmark-v3`.
+- **Should it replace `Muse Glimmer 1.5`? No — serve both in Basalt `v0.11.0` and pick per task in OpenCode (including DeepSeek-as-planner -> Glimmer-as-coder):**
+  - **Long-horizon trajectory comparison across all 18 `benchmark-v3` tasks:**
+    - `DeepSeek-V4.1-Flash-1214`: **`126` agent turns** (`7.0`/task), **`238.6k` output tokens**, **`2.80M` cumulative prompt tokens** (`8` turns on `16-repo-order-service` -> `100.0`; `18` turns on `17-marketplace-app` -> `97.9`).
+    - `Muse Glimmer 1.5`: **`277` agent turns** (`15.4`/task), `291.6k` output tokens, `5.77M` cumulative prompt tokens (`23` turns on `16-repo-order-service` -> `100.0`; `39` turns on `17-marketplace-app` -> `99.3` in `2.5 min`).
+    - `Qwen4-35B-A3B`: **`442` agent turns** (`24.6`/task), `747.1k` output tokens, **`22.35M` cumulative prompt tokens** (`27` turns on `16-repo-order-service` -> `98.3`; `93` turns on `17-marketplace-app` -> `99.3` in `11.5 min`).
+    - Against `Qwen4-35B-A3B`, DeepSeek is dramatically better on long runs (`3.5×` fewer turns and `8×` fewer cumulative context tokens, avoiding early OpenCode auto-compaction). Against `Muse Glimmer 1.5`, DeepSeek plans more cleanly up front (`2.2×` fewer turns, `7×` smaller `992 B/tok` `fp8` MLA KV), while Glimmer's `10×` faster dense-VRAM iteration (`~300–437 tok/s`) lets it run far more verification passes per minute (winning `17-marketplace-app` at `99.3` in `2.5 min` vs `97.9` in `58 min`).
+  - **Use `Muse Glimmer 1.5` (`basalt-5090/muse-glimmer-1.5-30b-nvfp4`) as the daily driver (~90% of work):** `5.6×` faster across `benchmark-v3` (`30.7 min` vs `172.1 min`) and `10.2×` faster on the 100k-context Hard Canary (`4.2 min` vs `42.7 min`), `0 GB` host RAM usage, `4` concurrent slots, and native video + image input.
+  - **Switch to `DeepSeek-V4.1-Flash-1214` (`basalt-5090/deepseek-v4.1-flash-1214`) in OpenCode when:** (1) you are offline or saving cloud quota and want a 763B local **planner / root-cause investigator / tie-breaker** to audit a repo, re-prioritize a plan, or unstick an exploratory loop — then switch the OpenCode model selector back to `Muse Glimmer 1.5` to grind through the edits and test loops at `300+ tok/s`; (2) you need ultra-compact long-horizon KV memory (`992 bytes/token` `fp8` MLA KV = `0.48 GiB` at `512K` context); or (3) **you already have heavy GPU workloads open** (games, Godot, Blender holding `10+ GiB` VRAM), where dense 30B Glimmer (`18.1 GiB` base + KV) cannot fit in remaining VRAM while DeepSeek (`~11.0 GiB` base + elastic expert tier above `vram-reserve-mib: 4608`) still loads and runs cleanly.
 
 **Key findings on `Muse Glimmer 1.5` (`30B NVFP4` + `DFlash-2` on Basalt `v0.10-dev`):**
 - **New all-time #1 accuracy (`100.0` / `99.96` unrounded) in half the wall time (`30.7 min` vs `63.0 min` Qwen4):** solved **17 of 18 tasks at a perfect `100.0`** (including the **first-ever `100.0` [59/59, `inventory: 11/11`] on the 16-file `16-repo-order-service`**, where Qwen4, Looped Qwen3.8, Stock Qwen3.8, and Inkling 2 Mini all hit `98.3` [58/59]) and **`99.3` (144/145)** on the 37-file `17-marketplace-app` in **`151.8 s` (`4.55×` faster than Qwen4's `691 s`)** — missing **only 1 single subtest out of the entire 18-task suite** with **0 timeouts and 0 nudges**.

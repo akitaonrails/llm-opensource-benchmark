@@ -1,0 +1,60 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] ready    http://127.0.0.1:18082/v1  openai+anthropic  stats http://127.0.0.1:18082/
+[server] deepseek-v4.1-flash-1214  reserve=4608MiB ram-reserve=10240MiB kv=fp8 ple-io=direct ctx=131072 verify-window=8 temp=1.0 top_p=1.0
+[server] engine log: /home/akitaonrails/.cache/basalt/74ccb124f701d5a7/engine.log
+[server] planning weight allocation
+[server] auto     ram-experts=41.5GB pool=15
+[server] ram      floor 18.4 GiB of 57.5 GiB free
+[server] warning: 11280 experts on SSD (106.8 GiB) · free 106.8 GiB RAM, or --gpu 0,1 --gpu-mode peer
+[server] placed   cuda0 10.7GiB 1.8s
+[server] placed   ram 30.7GiB 6.2s
+[server] loaded   41.4GiB 12.7s  cuda0=10.7GiB ram=30.7GiB
+[server] kv       0.0/0.1GiB cuda0 elastic ceiling=131072
+[server] slots    slots 1 × up to 131072 ctx, others queue
+[server] weights  loaded, ctx=131072 images=off
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] s1 read  pp=977/3909 182t/s 5s
+[server] s1 read  pp=2149/3909 201t/s 11s
+[server] s1 read  pp=3321/3909 204t/s 16s
+[server] live | s1 tg=1/256 | total --
+[server] live | s1 tg=15/256 6.6t/s | total 7t/s
+[server] live | s1 tg=39/256 10.8t/s | total 11t/s
+[server] live | s1 tg=70/256 15.4t/s | total 15t/s
+[server] live | s1 tg=99/256 12.2t/s | total 12t/s
+[server] live | s1 tg=127/256 13.3t/s | total 13t/s
+[server] thinking budget reached (128 tokens), wrapping up
+[server] live | s1 tg=147/256 8.5t/s | total 8t/s
+[server] live | s1 tg=174/256 13.6t/s | total 14t/s
+[server] live | s1 tg=207/256 14.0t/s | total 14t/s
+[server] live | s1 tg=239/256 13.9t/s | total 14t/s
+[server] s1 done  pp=3909/0c 18.9s 207t/s  tg=256 12.3t/s acc=65% dl=2.3  ttft=19.2s  end=length  hit=33.5%  pcie=0.0%  ssd=15.5%
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] s1 read  pp=7021/30917 1286t/s 5s
+[server] s1 read  pp=14823/30917 1375t/s 11s
+[server] s1 read  pp=20017/30917 1232t/s 16s
+[server] s1 read  pp=23650/30917 1103t/s 21s
+[server] s1 read  pp=28009/30917 1048t/s 27s
+[server] live | s1 tg=1/256 | total --
+[server] live | s1 tg=18/256 8.6t/s | total 9t/s
+[server] live | s1 tg=49/256 13.6t/s | total 14t/s
+[server] live | s1 tg=72/256 11.1t/s | total 11t/s
+[server] live | s1 tg=97/256 11.3t/s | total 11t/s
+[server] thinking budget reached (128 tokens), wrapping up
+[server] live | s1 tg=130/256 17.2t/s | total 17t/s
+[server] live | s1 tg=151/256 10.1t/s | total 10t/s
+[server] live | s1 tg=176/256 11.8t/s | total 12t/s
+[server] live | s1 tg=207/256 13.6t/s | total 14t/s
+[server] live | s1 tg=245/256 16.8t/s | total 17t/s
+[server] s1 done  pp=30917/0c 30.2s 1022t/s  tg=256 12.7t/s acc=73% dl=2.0  ttft=30.5s  end=length  hit=30.6%  pcie=0.0%  ssd=14.8%
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] live | s1 tg=1/256 | total --
+[server] live | s1 tg=28/256 13.0t/s | total 13t/s
+[server] live | s1 tg=71/256 20.6t/s | total 21t/s
+[server] live | s1 tg=113/256 20.0t/s | total 20t/s
+[server] thinking budget reached (128 tokens), wrapping up
+[server] live | s1 tg=151/256 16.6t/s | total 17t/s
+[server] live | s1 tg=190/256 19.0t/s | total 19t/s
+[server] live | s1 tg=220/256 13.6t/s | total 14t/s
+[server] s1 done  pp=30938/30916c 1.6s  tg=256 17.2t/s acc=69% dl=2.2  ttft=1.6s  end=length  hit=49.6%  pcie=0.0%  ssd=11.1%
+[server] stopping (Ctrl+C again to force)
+[server] stopped

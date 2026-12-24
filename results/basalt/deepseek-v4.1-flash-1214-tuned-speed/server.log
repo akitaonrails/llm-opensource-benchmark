@@ -1,0 +1,73 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] ready    http://127.0.0.1:18082/v1  openai+anthropic  stats http://127.0.0.1:18082/
+[server] deepseek-v4.1-flash-1214  reserve=4608MiB ram-reserve=6144MiB kv=fp8 ple-io=direct ctx=131072 route-prior=0.1 route-tail-skip=5 verify-window=8 temp=1.0 top_p=1.0
+[server] engine log: /home/akitaonrails/.cache/basalt/74ccb124f701d5a7/engine.log
+[server] warning: lossy flags enabled, these flags will affect the accuracy of the served model
+[server] warning: --route-prior 0.1 changes expert routing
+[server] warning: --route-tail-skip 5 drops low-ranked missed experts
+[server] planning weight allocation
+[server] auto     ram-experts=46.4GB pool=15
+[server] ram      floor 14.3 GiB of 58.2 GiB free
+[server] warning: 10800 experts on SSD (102.3 GiB) · free 102.3 GiB RAM, or --gpu 0,1 --gpu-mode peer
+[server] placed   cuda0 10.7GiB 1.8s
+[server] placed   ram 34.2GiB 6.7s
+[server] loaded   44.9GiB 12.4s  cuda0=10.7GiB ram=34.2GiB
+[server] kv       0.0/0.1GiB cuda0 elastic ceiling=131072
+[server] slots    slots 1 × up to 131072 ctx, others queue
+[server] weights  loaded, ctx=131072 images=off
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] s1 read  pp=365/3909 68t/s 5s
+[server] s1 read  pp=828/3909 79t/s 10s
+[server] s1 read  pp=1164/3909 75t/s 15s
+[server] s1 read  pp=1408/3909 67t/s 21s
+[server] s1 read  pp=1638/3909 62t/s 26s
+[server] s1 read  pp=1830/3909 57t/s 32s
+[server] s1 read  pp=1996/3909 53t/s 38s
+[server] s1 read  pp=2227/3909 52t/s 43s
+[server] s1 read  pp=2444/3909 50t/s 48s
+[server] s1 read  pp=2649/3909 49t/s 54s
+[server] s1 read  pp=2854/3909 49t/s 59s
+[server] s1 read  pp=3033/3909 47t/s 64s
+[server] s1 read  pp=3238/3909 47t/s 70s
+[server] s1 read  pp=3417/3909 46t/s 75s
+[server] s1 read  pp=3592/3909 45t/s 80s
+[server] s1 read  pp=3737/3909 44t/s 85s
+[server] s1 read  pp=3867/3909 43t/s 91s
+[server] live | s1 tg=1/256 | total --
+[server] live | s1 tg=18/256 8.8t/s | total 9t/s
+[server] live | s1 tg=40/256 10.8t/s | total 11t/s
+[server] live | s1 tg=72/256 14.2t/s | total 14t/s
+[server] live | s1 tg=107/256 16.5t/s | total 17t/s
+[server] thinking budget reached (128 tokens), wrapping up
+[server] live | s1 tg=142/256 14.9t/s | total 15t/s
+[server] live | s1 tg=168/256 12.1t/s | total 12t/s
+[server] live | s1 tg=213/256 20.7t/s | total 21t/s
+[server] live | s1 tg=251/256 18.8t/s | total 19t/s
+[server] s1 done  pp=3909/0c 92.1s 42t/s  tg=256 15.0t/s acc=70% dl=1.8  ttft=92.3s  end=length  hit=45.2%  pcie=0.0%  ssd=10.8%
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] s1 read  pp=6241/30917 1245t/s 5s
+[server] s1 read  pp=13263/30917 1319t/s 10s
+[server] s1 read  pp=18563/30917 1216t/s 15s
+[server] s1 read  pp=22196/30917 1072t/s 21s
+[server] s1 read  pp=26556/30917 1014t/s 26s
+[server] s1 read  pp=30552/30917 979t/s 31s
+[server] live | s1 tg=5/256 7.8t/s | total 8t/s
+[server] live | s1 tg=30/256 11.3t/s | total 11t/s
+[server] live | s1 tg=71/256 18.8t/s | total 19t/s
+[server] live | s1 tg=108/256 16.9t/s | total 17t/s
+[server] thinking budget reached (128 tokens), wrapping up
+[server] live | s1 tg=137/256 15.3t/s | total 15t/s
+[server] live | s1 tg=167/256 14.6t/s | total 15t/s
+[server] live | s1 tg=207/256 18.0t/s | total 18t/s
+[server] live | s1 tg=254/256 21.8t/s | total 22t/s
+[server] s1 done  pp=30917/0c 31.6s 978t/s  tg=256 16.8t/s acc=79% dl=2.2  ttft=31.8s  end=length  hit=37.8%  pcie=0.0%  ssd=9.7%
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] live | s1 tg=21/256 17.8t/s | total 18t/s
+[server] live | s1 tg=73/256 25.2t/s | total 25t/s
+[server] live | s1 tg=128/256 24.5t/s | total 25t/s
+[server] thinking budget reached (128 tokens), wrapping up
+[server] live | s1 tg=167/256 19.1t/s | total 19t/s
+[server] live | s1 tg=213/256 22.1t/s | total 22t/s
+[server] s1 done  pp=30938/30916c 1.2s  tg=256 22.9t/s acc=67% dl=1.9  ttft=1.3s  end=length  hit=64.0%  pcie=0.0%  ssd=5.4%
+[server] stopping (Ctrl+C again to force)
+[server] stopped

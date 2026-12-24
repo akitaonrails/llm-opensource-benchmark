@@ -1,0 +1,17 @@
+test_basic_summary (test_logstats.LogstatsTests.test_basic_summary) ... ok
+test_cli_key_order_is_deterministic (test_logstats.LogstatsTests.test_cli_key_order_is_deterministic) ... ok
+test_empty_input_has_zero_error_rate (test_logstats.LogstatsTests.test_empty_input_has_zero_error_rate) ... ok
+test_malformed_json_is_skipped_with_warning (test_logstats.LogstatsTests.test_malformed_json_is_skipped_with_warning) ... ok
+test_timezone_offsets_compare_as_instants (test_logstats.LogstatsTests.test_timezone_offsets_compare_as_instants) ... ok
+test_until_is_exclusive (test_logstats.LogstatsTests.test_until_is_exclusive) ... ok
+test_health_path_is_excluded_exactly (test_regressions.RegressionTests.test_health_path_is_excluded_exactly) ... ok
+test_malformed_record_does_not_abort_stream (test_regressions.RegressionTests.test_malformed_record_does_not_abort_stream) ... ok
+test_only_health_records_produce_empty_summary (test_regressions.RegressionTests.test_only_health_records_produce_empty_summary) ... ok
+test_p95_is_unaffected_by_input_order (test_regressions.RegressionTests.test_p95_is_unaffected_by_input_order) ... ok
+test_p95_nearest_rank_at_exact_boundaries (test_regressions.RegressionTests.test_p95_nearest_rank_at_exact_boundaries) ... ok
+test_p95_uses_nearest_rank_not_interpolation (test_regressions.RegressionTests.test_p95_uses_nearest_rank_not_interpolation) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.033s
+
+OK

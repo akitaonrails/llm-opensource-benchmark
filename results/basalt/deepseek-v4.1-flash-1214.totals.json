@@ -1,0 +1,14 @@
+{
+  "since": 1798048240,
+  "requests": 234,
+  "prompt": 10622802,
+  "reused": 10309993,
+  "written": 418505,
+  "prompt_ms": 2397674.7,
+  "decode_ms": 17100654.0,
+  "cost_input_per_million": 0,
+  "cost_output_per_million": 0,
+  "cost_cache_write_per_million": null,
+  "cost_cache_hit_per_million": null,
+  "cost_usd": 0.0
+}
